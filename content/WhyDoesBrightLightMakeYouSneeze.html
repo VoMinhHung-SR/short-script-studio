@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Why Does Bright Light Make You Sneeze? | Everyday Mysteries</title>
+    <style>
+      :root {
+        --bg: #f8f5ed;
+        --panel: #fffdf8;
+        --text: #242424;
+        --muted: #77736b;
+        --line: #ded9ce;
+        --accent: #f5a524;
+        --soft: #fff0d2;
+      }
+      [data-theme="dark"] {
+        --bg: #191919;
+        --panel: #242424;
+        --text: #f4f1e9;
+        --muted: #aaa49a;
+        --line: #414141;
+        --accent: #f5a524;
+        --soft: #49371c;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Inter, system-ui, sans-serif;
+        line-height: 1.6;
+      }
+      .container {
+        max-width: 900px;
+        margin: auto;
+        padding: 24px 18px 60px;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 16px;
+      }
+      .brand {
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+      }
+      .brand span {
+        color: var(--accent);
+      }
+      button {
+        cursor: pointer;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 8px 12px;
+        background: var(--panel);
+        color: var(--text);
+        font: inherit;
+        font-size: 13px;
+      }
+      button:hover {
+        border-color: var(--accent);
+      }
+      .hero {
+        padding: 48px 0 32px;
+      }
+      .eyebrow {
+        color: #bd7b0b;
+        font-weight: 800;
+        font-size: 12px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+      h1 {
+        font-size: clamp(32px, 6vw, 52px);
+        line-height: 1.1;
+        margin: 12px 0;
+      }
+      .subtitle {
+        color: var(--muted);
+        font-size: 17px;
+        max-width: 650px;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 20px;
+      }
+      .tag {
+        background: var(--soft);
+        color: var(--text);
+        border-radius: 20px;
+        padding: 5px 12px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      section {
+        margin-top: 34px;
+      }
+      h2 {
+        font-size: 21px;
+        margin-bottom: 14px;
+      }
+      h3 {
+        font-size: 16px;
+        margin: 0 0 8px;
+      }
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 20px;
+        margin-bottom: 14px;
+      }
+      .muted {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .prompt {
+        white-space: pre-wrap;
+        font-size: 13px;
+        line-height: 1.65;
+        background: var(--bg);
+        border-radius: 9px;
+        padding: 13px;
+        margin: 10px 0;
+      }
+      .scene-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+      .time {
+        color: #bd7b0b;
+        font-size: 12px;
+        font-weight: 800;
+      }
+      .scene p {
+        margin: 8px 0;
+      }
+      .scene-label {
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+      .scene + .scene {
+        margin-top: 14px;
+      }
+      .narration {
+        font-size: 15px;
+        line-height: 1.8;
+        white-space: pre-wrap;
+      }
+      .checklist {
+        display: grid;
+        gap: 11px;
+      }
+      .checklist label {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        font-size: 14px;
+      }
+      .checklist input {
+        accent-color: var(--accent);
+        margin-top: 5px;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .source {
+        margin: 12px 0;
+        font-size: 13px;
+      }
+      a {
+        color: #bd7b0b;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        margin-top: 42px;
+        padding-top: 18px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .toast {
+        position: fixed;
+        bottom: 22px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #242424;
+        color: white;
+        padding: 10px 16px;
+        border-radius: 9px;
+        font-size: 13px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s;
+      }
+      .toast.show {
+        opacity: 1;
+      }
+      @media (max-width: 600px) {
+        .container {
+          padding: 16px 13px 45px;
+        }
+        .hero {
+          padding-top: 35px;
+        }
+        .panel {
+          padding: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="brand">
+          SHORT-SCRIPT-STUDIO <span>/ EVERYDAY MYSTERIES</span>
+        </div>
+        <button id="themeToggle">☾ Theme</button>
+      </header>
+
+      <main>
+        <div class="hero">
+          <div class="eyebrow">Episode 20 · Brain & Human Body</div>
+          <h1>Why Does Bright Light Make You Sneeze?</h1>
+          <p class="subtitle">
+            Step outside into the sunshine... and suddenly, ACHOO! Why does
+            light trigger a sneeze?
+          </p>
+          <div class="tags">
+            <span class="tag">50–55 Seconds</span>
+            <span class="tag">6 Scenes</span>
+            <span class="tag">9:16 Vertical</span>
+            <span class="tag">Science Explained</span>
+          </div>
+        </div>
+
+        <section>
+          <h2>01 — Character Reference</h2>
+          <div class="panel">
+            <p class="muted">
+              Use this consistent character description for every generated
+              image.
+            </p>
+            <div class="prompt" id="characterPrompt">
+              Hiro is a minimalist friendly stick-figure character. A simple
+              round white head with a thick black outline, tiny expressive black
+              eyes, a small simple mouth, thin black line arms and legs.
+              Consistent proportions and appearance in every scene. Flat 2D
+              hand-drawn line art, clean simple shapes, pale warm cream
+              background (#F8F5ED), amber-orange accent (#F5A524). Minimalist
+              educational explainer aesthetic. No gradients, no shadows, no 3D,
+              no realistic human anatomy, no text, no letters, no watermark.
+              Vertical 9:16 composition.
+            </div>
+            <button onclick="copyText('characterPrompt')">
+              Copy Character Prompt
+            </button>
+          </div>
+        </section>
+
+        <section>
+          <h2>02 — Storyboard</h2>
+          <div id="scenes"></div>
+        </section>
+
+        <section>
+          <h2>03 — Full Narration</h2>
+          <div class="panel">
+            <div class="narration" id="fullNarration"></div>
+            <div class="actions">
+              <button onclick="copyNarration()">Copy Full Narration</button>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>04 — CapCut Editing Checklist</h2>
+          <div class="panel checklist" id="checklist">
+            <label
+              ><input type="checkbox" /> Set project ratio to 9:16 (1080 ×
+              1920).</label
+            >
+            <label
+              ><input type="checkbox" /> Generate all six scenes using the same
+              Hiro reference.</label
+            >
+            <label
+              ><input type="checkbox" /> Add English voiceover and synchronize
+              each scene.</label
+            >
+            <label
+              ><input type="checkbox" /> Animate the transition from darkness to
+              bright sunlight.</label
+            >
+            <label
+              ><input type="checkbox" /> Add English subtitles and highlight key
+              words in amber.</label
+            >
+            <label
+              ><input type="checkbox" /> Add a quick sneeze sound effect and
+              subtle outdoor ambience.</label
+            >
+            <label
+              ><input type="checkbox" /> Export at 1080p, 30fps, and check the
+              opening hook.</label
+            >
+          </div>
+        </section>
+
+        <section>
+          <h2>05 — Publishing Kit</h2>
+          <div class="panel">
+            <h3>Shorts / Reels Title</h3>
+            <p id="postTitle">Why Does the Sun Make You Sneeze? ☀️</p>
+            <button onclick="copyValue('postTitle')">Copy Title</button>
+            <hr
+              style="
+                border: 0;
+                border-top: 1px solid var(--line);
+                margin: 18px 0;
+              "
+            />
+            <h3>Caption</h3>
+            <p id="postCaption">
+              Ever stepped into bright sunlight and suddenly sneezed? It's
+              called the photic sneeze reflex, and scientists are still figuring
+              out exactly why it happens!
+            </p>
+            <button onclick="copyValue('postCaption')">Copy Caption</button>
+            <hr
+              style="
+                border: 0;
+                border-top: 1px solid var(--line);
+                margin: 18px 0;
+              "
+            />
+            <h3>Hashtags</h3>
+            <p id="hashtags">
+              #EverydayMysteries #PhoticSneeze #HumanBody #BrainFacts
+              #ScienceExplained #DidYouKnow
+            </p>
+            <button onclick="copyValue('hashtags')">Copy Hashtags</button>
+          </div>
+        </section>
+
+        <section>
+          <h2>06 — Scientific Notes & Sources</h2>
+          <div class="panel">
+            <h3>What actually happens?</h3>
+            <p>
+              This phenomenon is called the
+              <strong>photic sneeze reflex</strong>. It is an involuntary sneeze
+              triggered by exposure to bright light, often when someone moves
+              from a darker place into bright daylight.
+            </p>
+            <p>
+              It is not an allergy to sunlight. Researchers estimate that it
+              affects roughly one in four people, although estimates vary.
+            </p>
+            <p>
+              The exact mechanism is still uncertain. One leading theory
+              suggests that strong visual signals traveling through the optic
+              nerve may interact with nearby neural pathways involved in the
+              sneeze reflex, including the trigeminal system.
+            </p>
+            <p>
+              Other explanations have also been proposed, including unusual
+              sensitivity or co-activation within the autonomic nervous system.
+              None has been conclusively proven.
+            </p>
+            <p>
+              <strong>In short:</strong> Bright light can trigger a sneeze in
+              some people, but scientists have not fully worked out the precise
+              neural pathway.
+            </p>
+            <div class="source">
+              <strong>Sources:</strong><br />
+              •
+              <a
+                href="https://www.harvardhealth.org/ear-nose-and-throat/does-sneezing-when-i-step-into-the-sunlight-mean-im-allergic-to-it"
+                target="_blank"
+                rel="noopener"
+                >Harvard Health — Does sneezing in sunlight mean you're allergic
+                to it?</a
+              ><br />
+              •
+              <a
+                href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11787254/"
+                target="_blank"
+                rel="noopener"
+                >Experimental Brain Research — Stimulus conditions eliciting
+                sneezing in response to bright light (2025)</a
+              ><br />
+              •
+              <a
+                href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6707313/"
+                target="_blank"
+                rel="noopener"
+                >Eye — Management of the photic sneeze reflex (2019)</a
+              ><br />
+              •
+              <a
+                href="https://my.clevelandclinic.org/health/diseases/sneezing"
+                target="_blank"
+                rel="noopener"
+                >Cleveland Clinic — Sneezing: Causes and How to Make It Stop</a
+              >
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        EVERYDAY MYSTERIES · HIRO<br />
+        Small questions. Fascinating answers.
+      </footer>
+    </div>
+
+    <div class="toast" id="toast">Copied to clipboard!</div>
+
+    <script id="content" type="application/json">
+      {
+        "scenes": [
+          {
+            "time": "00:00–00:07",
+            "name": "The Sunshine Sneeze",
+            "narration": "Ever walked out of a dark room into bright sunlight... and suddenly sneezed? You're not imagining it!",
+            "visual": "Hiro stands inside a dim room near an open doorway. Outside is a bright sunny day. Hiro steps into the sunlight, squints, and suddenly prepares to sneeze. Use simple amber sun rays around the doorway.",
+            "direction": "Start with a dark indoor shot, then reveal the bright outdoor scene. Add a quick pause before Hiro sneezes to create a funny hook."
+          },
+          {
+            "time": "00:07–00:15",
+            "name": "It's a Real Reflex",
+            "narration": "It's called the photic sneeze reflex, and it happens to roughly one in four people.",
+            "visual": "Show Hiro sneezing with a small burst of motion lines. Around him, show a simple group of four stick figures, with one figure sneezing after sunlight appears.",
+            "direction": "Use a simple four-character visual to represent the approximate one-in-four estimate. Add the term PHOTIC SNEEZE REFLEX as an editing overlay."
+          },
+          {
+            "time": "00:15–00:24",
+            "name": "Your Eyes Detect the Light",
+            "narration": "When bright light hits your eyes, signals travel through the optic nerve toward your brain.",
+            "visual": "Show a simplified side view of Hiro's head. Amber rays enter the eyes, and a clear amber signal travels from the eyes toward a simple brain illustration.",
+            "direction": "Zoom into the eye, then animate the signal moving toward the brain. Keep the optic nerve illustration simple and easy to follow."
+          },
+          {
+            "time": "00:24–00:34",
+            "name": "A Possible Neural Mix-Up",
+            "narration": "One theory suggests those visual signals may interact with nearby nerve pathways involved in sneezing.",
+            "visual": "Show a simplified brainstem area with two distinct signal paths: one coming from the optic pathway and another representing the trigeminal system. The two paths approach each other and briefly overlap.",
+            "direction": "Use two different line styles to distinguish the pathways. Add a subtle overlap animation, but do not portray the connection as a proven direct pathway."
+          },
+          {
+            "time": "00:34–00:45",
+            "name": "The Sneeze Reflex Activates",
+            "narration": "That interaction may help trigger the sneeze reflex, even though there's no dust or pepper in your nose.",
+            "visual": "Hiro's face is shown in close-up. A small signal moves toward the nose area, followed by a classic sneeze pose with eyes closed and motion lines. A few amber sun rays remain in the background.",
+            "direction": "Build a short pause before the sneeze. Use a quick camera movement and a playful sneeze sound effect."
+          },
+          {
+            "time": "00:45–00:55",
+            "name": "A Mystery Still Being Studied",
+            "narration": "Scientists still don't know the exact mechanism. So if sunlight makes you sneeze, you've got a pretty unusual reflex!",
+            "visual": "Hiro stands outside in the sunshine, looking curious. Beside him is a simple brain illustration with a question mark-shaped visual made from abstract dots, not written text. Hiro gives a friendly shrug.",
+            "direction": "End with a curious expression rather than a definitive scientific explanation. Slowly zoom out, then transition back to the doorway opening for a seamless loop."
+          }
+        ]
+      }
+    </script>
+
+    <script>
+      const content = JSON.parse(
+        document.getElementById("content").textContent,
+      );
+      const scenesRoot = document.getElementById("scenes");
+
+      content.scenes.forEach((scene, index) => {
+        const card = document.createElement("div");
+        card.className = "panel scene";
+        card.innerHTML = `
+    <div class="scene-head">
+      <h3>Scene ${index + 1} — ${scene.name}</h3>
+      <span class="time">${scene.time}</span>
+    </div>
+    <div class="scene-label">Voiceover</div>
+    <p class="narration"></p>
+    <div class="scene-label">Image Generation Prompt</div>
+    <div class="prompt" id="imagePrompt${index}"></div>
+    <div class="scene-label">Editing Direction</div>
+    <p class="muted"></p>
+    <button onclick="copyText('imagePrompt${index}')">Copy Image Prompt</button>
+  `;
+        card.querySelector(".narration").textContent = scene.narration;
+        card.querySelector(".muted").textContent = scene.direction;
+        scenesRoot.appendChild(card);
+
+        document.getElementById(`imagePrompt${index}`).textContent =
+          document.getElementById("characterPrompt").textContent +
+          "\n\nScene-specific composition: " +
+          scene.visual;
+      });
+
+      document.getElementById("fullNarration").textContent = content.scenes
+        .map((scene) => scene.narration)
+        .join("\n\n");
+
+      function showToast(message = "Copied to clipboard!") {
+        const toast = document.getElementById("toast");
+        toast.textContent = message;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 1800);
+      }
+
+      async function copyText(id) {
+        const el = document.getElementById(id);
+        await navigator.clipboard.writeText(el.innerText || el.textContent);
+        showToast();
+      }
+      async function copyValue(id) {
+        await navigator.clipboard.writeText(
+          document.getElementById(id).textContent,
+        );
+        showToast();
+      }
+      async function copyNarration() {
+        await navigator.clipboard.writeText(
+          document.getElementById("fullNarration").textContent,
+        );
+        showToast();
+      }
+
+      const themeToggle = document.getElementById("themeToggle");
+      const savedTheme = localStorage.getItem("hiro-theme") || "light";
+      document.documentElement.dataset.theme = savedTheme;
+      themeToggle.textContent = savedTheme === "dark" ? "☀ Light" : "☾ Dark";
+
+      themeToggle.addEventListener("click", () => {
+        const next =
+          document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem("hiro-theme", next);
+        themeToggle.textContent = next === "dark" ? "☀ Light" : "☾ Dark";
+      });
+
+      const checklist = document.querySelectorAll("#checklist input");
+      const storageKey = "hiro-episode-20-checklist";
+      const savedChecks = JSON.parse(localStorage.getItem(storageKey) || "[]");
+
+      checklist.forEach((item, index) => {
+        item.checked = Boolean(savedChecks[index]);
+        item.addEventListener("change", () => {
+          const values = [...checklist].map((input) => input.checked);
+          localStorage.setItem(storageKey, JSON.stringify(values));
+        });
+      });
+    </script>
+  </body>
+</html>
