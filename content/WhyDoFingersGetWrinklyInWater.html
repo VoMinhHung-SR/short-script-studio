@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Why Do Your Fingers Get Wrinkly in Water? | Everyday Mysteries
+    </title>
+    <style>
+      :root {
+        --bg: #f7f3e9;
+        --panel: #fffdf7;
+        --text: #242424;
+        --muted: #77736b;
+        --line: #ded8ca;
+        --accent: #f5a524;
+        --accent-soft: #fff0ce;
+        --code: #282828;
+      }
+      [data-theme="dark"] {
+        --bg: #191919;
+        --panel: #242424;
+        --text: #f3f0e8;
+        --muted: #aaa49a;
+        --line: #414141;
+        --accent: #f5a524;
+        --accent-soft: #493719;
+        --code: #111;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          sans-serif;
+        line-height: 1.6;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      .container {
+        max-width: 1000px;
+        margin: auto;
+        padding: 28px 20px 60px;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 18px;
+        margin-bottom: 34px;
+      }
+      .brand {
+        font-weight: 850;
+        letter-spacing: -0.5px;
+      }
+      .brand span {
+        color: var(--accent);
+      }
+      button {
+        cursor: pointer;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 9px 13px;
+        background: var(--panel);
+        color: var(--text);
+        font: inherit;
+        font-size: 13px;
+        font-weight: 650;
+      }
+      button:hover {
+        border-color: var(--accent);
+      }
+      .hero {
+        padding: 24px 0 30px;
+      }
+      .eyebrow {
+        color: #bd790e;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+      h1 {
+        font-size: clamp(32px, 6vw, 54px);
+        line-height: 1.08;
+        letter-spacing: -2px;
+        margin: 12px 0;
+      }
+      .subtitle {
+        color: var(--muted);
+        font-size: 17px;
+        max-width: 650px;
+      }
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin-top: 20px;
+      }
+      .pill {
+        background: var(--accent-soft);
+        color: var(--text);
+        padding: 6px 11px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      section {
+        margin-top: 35px;
+      }
+      h2 {
+        font-size: 21px;
+        letter-spacing: -0.5px;
+        margin: 0 0 14px;
+      }
+      h3 {
+        font-size: 16px;
+        margin: 0 0 8px;
+      }
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        padding: 20px;
+        margin-top: 12px;
+      }
+      .prompt {
+        background: var(--code);
+        color: #f2eee6;
+        padding: 16px;
+        border-radius: 10px;
+        font-size: 13px;
+        white-space: pre-wrap;
+        line-height: 1.65;
+        margin: 10px 0 12px;
+      }
+      .scene {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        padding: 20px;
+        margin: 14px 0;
+      }
+      .scene-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .scene-number {
+        color: #bd790e;
+        font-size: 12px;
+        font-weight: 850;
+        letter-spacing: 1px;
+      }
+      .timestamp {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .scene p {
+        margin: 8px 0;
+        font-size: 14px;
+      }
+      .scene strong {
+        color: var(--text);
+      }
+      .scene-label {
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 850;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-top: 16px;
+      }
+      .narration {
+        border-left: 3px solid var(--accent);
+        padding: 9px 13px;
+        background: var(--accent-soft);
+        border-radius: 0 8px 8px 0;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .copy-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .copy-btn {
+        background: var(--accent);
+        color: #242424;
+        border-color: var(--accent);
+      }
+      .full-script {
+        font-size: 15px;
+        line-height: 1.85;
+        white-space: pre-line;
+      }
+      .checklist {
+        display: grid;
+        gap: 12px;
+      }
+      .check-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 14px;
+      }
+      .check-item input {
+        accent-color: var(--accent);
+        margin-top: 5px;
+        width: 16px;
+        height: 16px;
+      }
+      .source-list {
+        padding-left: 20px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .source-list li {
+        margin: 10px 0;
+      }
+      a {
+        color: #c17d10;
+        overflow-wrap: anywhere;
+      }
+      .note {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        margin-top: 45px;
+        padding-top: 18px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .toast {
+        position: fixed;
+        bottom: 22px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--code);
+        color: white;
+        padding: 10px 16px;
+        border-radius: 30px;
+        font-size: 13px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s;
+      }
+      .toast.show {
+        opacity: 1;
+      }
+      @media (max-width: 600px) {
+        .container {
+          padding: 18px 14px 45px;
+        }
+        .scene,
+        .panel {
+          padding: 15px;
+        }
+        h1 {
+          letter-spacing: -1.3px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="brand">EVERYDAY <span>MYSTERIES</span> / HIRO</div>
+        <button id="themeToggle">☾ Toggle theme</button>
+      </header>
+
+      <main>
+        <div class="hero">
+          <div class="eyebrow">Episode 21 · Brain & Human Body</div>
+          <h1>Why Do Your Fingers Get Wrinkly in Water?</h1>
+          <p class="subtitle">
+            Your fingers aren't simply soaking up water. Your nervous system may
+            be actively changing their shape.
+          </p>
+          <div class="meta">
+            <span class="pill">50–55 seconds</span>
+            <span class="pill">6 scenes</span>
+            <span class="pill">9:16 vertical</span>
+            <span class="pill">Science explained</span>
+          </div>
+        </div>
+
+        <section>
+          <h2>01 — Character reference</h2>
+          <div class="panel">
+            <p class="note">
+              Keep Hiro visually consistent in every generated scene. Use this
+              as the base character prompt.
+            </p>
+            <div class="prompt" id="characterPrompt">
+              A minimalist friendly stick figure character named Hiro. Round
+              white head with a thick clean black outline, tiny expressive black
+              eyes and a simple mouth. Thin black line arms and legs. Minimal
+              body proportions, simple readable poses. Flat 2D illustration,
+              warm pale cream background (#F7F3E9), amber-orange accent
+              (#F5A524), clean black line art. Consistent character design in
+              every scene. No gradients, no shadows, no 3D, no text, no letters,
+              no watermark. Vertical 9:16 composition.
+            </div>
+            <button class="copy-btn" onclick="copyElement('characterPrompt')">
+              Copy character prompt
+            </button>
+          </div>
+        </section>
+
+        <section>
+          <h2>02 — Scene-by-scene storyboard</h2>
+          <p class="note">
+            Six scenes with narration, image-generation prompts, and editing
+            directions.
+          </p>
+          <div id="scenes"></div>
+        </section>
+
+        <section>
+          <h2>03 — Full voiceover script</h2>
+          <div class="panel">
+            <div class="full-script" id="fullScript"></div>
+            <div class="copy-row">
+              <button class="copy-btn" onclick="copyElement('fullScript')">
+                Copy full narration
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>04 — CapCut editing checklist</h2>
+          <div class="panel checklist" id="checklist">
+            <label class="check-item"
+              ><input type="checkbox" data-key="1" /> Import all six vertical
+              scene images and arrange them in order.</label
+            >
+            <label class="check-item"
+              ><input type="checkbox" data-key="2" /> Record or generate the
+              English voiceover and align it with each scene.</label
+            >
+            <label class="check-item"
+              ><input type="checkbox" data-key="3" /> Add subtle zooms and
+              simple motion to keep still images engaging.</label
+            >
+            <label class="check-item"
+              ><input type="checkbox" data-key="4" /> Add accurate English
+              subtitles with readable contrast.</label
+            >
+            <label class="check-item"
+              ><input type="checkbox" data-key="5" /> Add light water, bath, and
+              soft whoosh sound effects where appropriate.</label
+            >
+            <label class="check-item"
+              ><input type="checkbox" data-key="6" /> Keep background music
+              quiet under the narration.</label
+            >
+            <label class="check-item"
+              ><input type="checkbox" data-key="7" /> Check pacing, audio
+              levels, and export in 1080 × 1920.</label
+            >
+          </div>
+        </section>
+
+        <section>
+          <h2>05 — Publishing kit</h2>
+          <div class="panel">
+            <h3>Shorts / Reels title</h3>
+            <p id="publishTitle">
+              Why Do Your Fingers Get Wrinkly in Water? 🖐️
+            </p>
+            <button class="copy-btn" onclick="copyElement('publishTitle')">
+              Copy title
+            </button>
+            <div class="scene-label">Caption</div>
+            <p id="caption">
+              Ever noticed your fingertips turning into tiny wrinkles after a
+              bath? It's not just water soaking into your skin. Your nervous
+              system is involved in this strange little reaction. 🧠💧
+            </p>
+            <button class="copy-btn" onclick="copyElement('caption')">
+              Copy caption
+            </button>
+            <div class="scene-label">Hashtags</div>
+            <p id="hashtags">
+              #EverydayMysteries #HumanBody #ScienceFacts #DidYouKnow
+              #BrainFacts #HiroExplains #Shorts
+            </p>
+            <button class="copy-btn" onclick="copyElement('hashtags')">
+              Copy hashtags
+            </button>
+            <div class="scene-label">Thumbnail text</div>
+            <p><strong>WHY DO FINGERS WRINKLE?</strong></p>
+          </div>
+        </section>
+
+        <section>
+          <h2>06 — Scientific notes & sources</h2>
+          <div class="panel">
+            <h3>What is happening?</h3>
+            <ul class="source-list">
+              <li>
+                Water-induced wrinkling is an active physiological response, not
+                simply the outer skin swelling from absorbed water.
+              </li>
+              <li>
+                The autonomic nervous system is involved. Blood vessels in the
+                fingertip pulp constrict, reducing its volume and changing how
+                the skin above it sits.
+              </li>
+              <li>
+                One proposed explanation is that the resulting grooves help
+                channel water away and improve grip on wet objects.
+              </li>
+              <li>
+                Research on the grip advantage is mixed. A 2013 study and a 2021
+                study found evidence supporting better handling or grip
+                efficiency, while a 2014 study did not find improved dexterity
+                or touch sensitivity in its tasks. So the proposed function is
+                plausible, not settled fact.
+              </li>
+            </ul>
+            <h3>Sources</h3>
+            <ol class="source-list">
+              <li>
+                Kareklas et al. (2013),
+                <em
+                  >Water-induced finger wrinkles improve handling of wet
+                  objects</em
+                >, Biology Letters. <br /><a
+                  href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3639753/"
+                  target="_blank"
+                  rel="noopener"
+                  >Read the study</a
+                >
+              </li>
+              <li>
+                Davis (2021),
+                <em
+                  >Water-immersion finger-wrinkling improves grip efficiency in
+                  handling wet objects</em
+                >, PLOS ONE. <br /><a
+                  href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0253185"
+                  target="_blank"
+                  rel="noopener"
+                  >Read the study</a
+                >
+              </li>
+              <li>
+                Haseleu et al. (2014),
+                <em
+                  >Water-induced finger wrinkles do not affect touch acuity or
+                  dexterity in handling wet objects</em
+                >, PLOS ONE. <br /><a
+                  href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3885627/"
+                  target="_blank"
+                  rel="noopener"
+                  >Read the study</a
+                >
+              </li>
+            </ol>
+            <p class="note">
+              Accuracy note: Avoid saying scientists have proven that wrinkled
+              fingers evolved specifically to improve grip. The mechanism is
+              better established than the evolutionary explanation.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        EVERYDAY MYSTERIES / HIRO · Episode 21<br />
+        Small questions. Fascinating explanations.
+      </footer>
+    </div>
+    <div class="toast" id="toast">Copied to clipboard!</div>
+
+    <script id="content" type="application/json">
+      {
+        "scenes": [
+          {
+            "time": "00:00–00:08",
+            "name": "The Strange Transformation",
+            "narration": "Ever stayed in the bath too long and noticed your fingertips turn into tiny wrinkles?",
+            "visual": "Hiro sits beside a bathtub, holding one hand up and staring at visibly wrinkled fingertips with a surprised expression. Show a clear contrast between smooth fingers on one hand and wrinkled fingertips on the other. A few simple water ripples surround the tub.",
+            "direction": "Open with a quick close-up of smooth fingertips transforming into wrinkled ones. Add a soft water-drop sound. Make the question immediate and visually obvious."
+          },
+          {
+            "time": "00:08–00:16",
+            "name": "Not Just a Sponge",
+            "narration": "You might think your skin is simply soaking up water, swelling like a sponge. But that's not the whole story.",
+            "visual": "Hiro imagines a fingertip as a tiny sponge absorbing water and expanding. Then the imaginary sponge fades away, revealing a real fingertip cross-section with skin layers and a surprised Hiro pointing at it. Keep the diagram simple and non-graphic.",
+            "direction": "Use a playful sponge visual, then a quick visual switch to signal the misconception. Add a subtle pop or rewind sound."
+          },
+          {
+            "time": "00:16–00:25",
+            "name": "Your Nervous System Takes Action",
+            "narration": "Water triggers a response involving your autonomic nervous system, which controls things your body does automatically.",
+            "visual": "Show Hiro's hand underwater. A simple glowing amber signal travels from the fingertip toward a minimal brain-and-nerve illustration, then back toward tiny blood vessels inside the fingertip. Keep the nervous system symbolic and friendly, not medically detailed.",
+            "direction": "Animate the amber signal traveling along the nerve pathway. Use a gentle electronic pulse sound. Keep the explanation easy to follow."
+          },
+          {
+            "time": "00:25–00:34",
+            "name": "The Finger Changes Shape",
+            "narration": "Tiny blood vessels in your fingertips constrict. The tissue underneath loses a little volume, pulling the surface into those familiar grooves.",
+            "visual": "Show a clean side-by-side fingertip cross-section. First, a smooth fingertip with fuller tissue underneath. Then, tiny blood vessels narrow and the underlying fingertip pulp slightly reduces in volume, creating visible ridges and valleys on the surface. Hiro points at the transformation.",
+            "direction": "Use a simple before-and-after transition. Highlight the narrowing vessels in amber. Avoid making the finger look damaged or painful."
+          },
+          {
+            "time": "00:34–00:45",
+            "name": "A Possible Grip Advantage",
+            "narration": "One idea is that these grooves help move water away, making wet objects easier to grip. Some studies support this, though the evidence isn't unanimous.",
+            "visual": "Hiro tries to pick up a smooth wet pebble. Show water between a fingertip and the pebble, then illustrate the wrinkled fingertip grooves as tiny drainage channels. Hiro holds the pebble more securely. Add a small balanced-scales symbol to hint that scientists are still studying the explanation.",
+            "direction": "Make the water-channel metaphor visually clear. Do not show the grip benefit as a proven universal fact. Use a small pause before the final qualification."
+          },
+          {
+            "time": "00:45–00:54",
+            "name": "Your Body's Tiny Mystery",
+            "narration": "So those bathtub wrinkles may be more than a weird side effect. Your body could be adjusting your grip, one fingertip at a time.",
+            "visual": "Hiro holds the wet pebble confidently, then raises a wrinkled hand toward the camera. Transition to a close-up of the fingertip grooves, which visually resemble tiny branching streams. End with Hiro looking curious at his own hand.",
+            "direction": "Finish with a gentle zoom into the fingertip grooves. Let the final image visually echo the opening close-up, creating a satisfying loop."
+          }
+        ]
+      }
+    </script>
+
+    <script>
+      const data = JSON.parse(document.getElementById("content").textContent);
+      const sceneContainer = document.getElementById("scenes");
+
+      function escapeHTML(value) {
+        return value.replace(
+          /[&<>"']/g,
+          (char) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#039;",
+            })[char],
+        );
+      }
+
+      data.scenes.forEach((scene, index) => {
+        const prompt = `Vertical 9:16 image for a minimalist educational short video. ${scene.visual} Character consistency: Hiro is a minimalist friendly stick figure with a round white head, thick black outline, tiny expressive eyes, simple mouth, thin black line arms and legs. Flat 2D line art, warm pale cream background (#F7F3E9), amber-orange accent (#F5A524), clean composition, readable silhouette, simple visual metaphor. No gradients, no shadows, no 3D, no text, no letters, no watermark.`;
+        const card = document.createElement("article");
+        card.className = "scene";
+        card.innerHTML = `
+    <div class="scene-top">
+      <span class="scene-number">SCENE ${String(index + 1).padStart(2, "0")}</span>
+      <span class="timestamp">${escapeHTML(scene.time)}</span>
+    </div>
+    <h3>${escapeHTML(scene.name)}</h3>
+    <div class="scene-label">Voiceover</div>
+    <div class="narration">${escapeHTML(scene.narration)}</div>
+    <div class="scene-label">Visual concept</div>
+    <p>${escapeHTML(scene.visual)}</p>
+    <div class="scene-label">Image generation prompt</div>
+    <div class="prompt" id="prompt-${index}">${escapeHTML(prompt)}</div>
+    <div class="scene-label">Editing direction</div>
+    <p>${escapeHTML(scene.direction)}</p>
+    <div class="copy-row">
+      <button class="copy-btn" onclick="copyElement('prompt-${index}')">Copy image prompt</button>
+      <button onclick="copyText(${JSON.stringify(scene.narration)})">Copy narration</button>
+    </div>`;
+        sceneContainer.appendChild(card);
+      });
+
+      document.getElementById("fullScript").textContent = data.scenes
+        .map((scene) => scene.narration)
+        .join("\n\n");
+
+      function copyText(text) {
+        navigator.clipboard
+          .writeText(text)
+          .then(showToast)
+          .catch(() => {
+            const area = document.createElement("textarea");
+            area.value = text;
+            document.body.appendChild(area);
+            area.select();
+            document.execCommand("copy");
+            area.remove();
+            showToast();
+          });
+      }
+      function copyElement(id) {
+        const element = document.getElementById(id);
+        copyText(element.innerText || element.textContent);
+      }
+      function showToast() {
+        const toast = document.getElementById("toast");
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 1600);
+      }
+
+      const themeToggle = document.getElementById("themeToggle");
+      const savedTheme = localStorage.getItem("hiro-episode-21-theme");
+      if (savedTheme)
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      themeToggle.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme");
+        const next = current === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("hiro-episode-21-theme", next);
+      });
+
+      document.querySelectorAll("#checklist input").forEach((input) => {
+        const key = `hiro-episode-21-checklist-${input.dataset.key}`;
+        input.checked = localStorage.getItem(key) === "true";
+        input.addEventListener("change", () => {
+          localStorage.setItem(key, String(input.checked));
+        });
+      });
+    </script>
+  </body>
+</html>
