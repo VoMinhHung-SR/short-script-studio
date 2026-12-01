@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Why Does Your Body Jerk When Falling Asleep? | Everyday Mysteries
+    </title>
+    <style>
+      :root {
+        --bg: #f7f3e9;
+        --panel: #fffdf7;
+        --text: #242424;
+        --muted: #77736b;
+        --line: #ded8ca;
+        --accent: #f5a524;
+        --accent-soft: #fff0ce;
+        --code: #282828;
+      }
+      [data-theme="dark"] {
+        --bg: #191919;
+        --panel: #242424;
+        --text: #f3f0e8;
+        --muted: #aaa49a;
+        --line: #414141;
+        --accent: #f5a524;
+        --accent-soft: #493719;
+        --code: #111;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          sans-serif;
+        line-height: 1.6;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      .container {
+        max-width: 1000px;
+        margin: auto;
+        padding: 28px 20px 60px;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 18px;
+        margin-bottom: 34px;
+      }
+      .brand {
+        font-weight: 850;
+        letter-spacing: -0.5px;
+      }
+      .brand span {
+        color: var(--accent);
+      }
+      button {
+        cursor: pointer;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 9px 13px;
+        background: var(--panel);
+        color: var(--text);
+        font: inherit;
+        font-size: 13px;
+        font-weight: 650;
+      }
+      button:hover {
+        border-color: var(--accent);
+      }
+      .hero {
+        padding: 24px 0 30px;
+      }
+      .eyebrow {
+        color: #bd790e;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+      h1 {
+        font-size: clamp(32px, 6vw, 54px);
+        line-height: 1.08;
+        letter-spacing: -2px;
+        margin: 12px 0;
+      }
+      .subtitle {
+        color: var(--muted);
+        font-size: 17px;
+        max-width: 650px;
+      }
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin-top: 20px;
+      }
+      .pill {
+        background: var(--accent-soft);
+        color: var(--text);
+        padding: 6px 11px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      section {
+        margin-top: 35px;
+      }
+      h2 {
+        font-size: 21px;
+        letter-spacing: -0.5px;
+        margin: 0 0 14px;
+      }
+      h3 {
+        font-size: 16px;
+        margin: 0 0 8px;
+      }
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        padding: 20px;
+        margin-top: 12px;
+      }
+      .prompt {
+        background: var(--code);
+        color: #f2eee6;
+        padding: 16px;
+        border-radius: 10px;
+        font-size: 13px;
+        white-space: pre-wrap;
+        line-height: 1.65;
+        margin: 10px 0 12px;
+      }
+      .scene {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        padding: 20px;
+        margin: 14px 0;
+      }
+      .scene-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .scene-number {
+        color: #bd790e;
+        font-size: 12px;
+        font-weight: 850;
+        letter-spacing: 1px;
+      }
+      .timestamp {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .scene p {
+        margin: 8px 0;
+        font-size: 14px;
+      }
+      .scene-label {
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 850;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-top: 16px;
+      }
+      .narration {
+        border-left: 3px solid var(--accent);
+        padding: 9px 13px;
+        background: var(--accent-soft);
+        border-radius: 0 8px 8px 0;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .copy-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .copy-btn {
+        background: var(--accent);
+        color: #242424;
+        border-color: var(--accent);
+      }
+      .full-script {
+        font-size: 15px;
+        line-height: 1.85;
+        white-space: pre-line;
+      }
+      .checklist {
+        display: grid;
+        gap: 12px;
+      }
+      .check-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 14px;
+      }
+      .check-item input {
+        accent-color: var(--accent);
+        margin-top: 5px;
+        width: 16px;
+        height: 16px;
+      }
+      .source-list {
+        padding-left: 20px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .source-list li {
+        margin: 10px 0;
+      }
+      a {
+        color: #c17d10;
+        overflow-wrap: anywhere;
+      }
+      .note {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        margin-top: 45px;
+        padding-top: 18px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .toast {
+        position: fixed;
+        bottom: 22px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--code);
+        color: white;
+        padding: 10px 16px;
+        border-radius: 30px;
+        font-size: 13px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s;
+      }
+      .toast.show {
+        opacity: 1;
+      }
+      @media (max-width: 600px) {
+        .container {
+          padding: 18px 14px 45px;
+        }
+        .scene,
+        .panel {
+          padding: 15px;
+        }
+        h1 {
+          letter-spacing: -1.3px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="brand">EVERYDAY <span>MYSTERIES</span> / HIRO</div>
+        <button id="themeToggle">☾ Toggle theme</button>
+      </header>
+
+      <main>
+        <div class="hero">
+          <div class="eyebrow">Episode 23 · Brain & Human Body</div>
+          <h1>Why Does Your Body Jerk When Falling Asleep?</h1>
+          <p class="subtitle">
+            You're almost asleep… then suddenly your whole body jumps. What just
+            happened?
+          </p>
+          <div class="meta">
+            <span class="pill">50–55 seconds</span>
+            <span class="pill">6 scenes</span>
+            <span class="pill">9:16 vertical</span>
+            <span class="pill">Science explained</span>
+          </div>
+        </div>
+
+        <section>
+          <h2>01 — Character reference</h2>
+          <div class="panel">
+            <p class="note">
+              Keep Hiro visually consistent in every generated scene. Use this
+              as the base character prompt.
+            </p>
+            <div class="prompt" id="characterPrompt">
+              A minimalist friendly stick figure character named Hiro. Round
+              white head with a thick clean black outline, tiny expressive black
+              eyes and a simple mouth. Thin black line arms and legs. Minimal
+              body proportions, simple readable poses. Flat 2D illustration,
+              warm pale cream background (#F7F3E9), amber-orange accent
+              (#F5A524), clean black line art. Consistent character design in
+              every scene. No gradients, no shadows, no 3D, no text, no letters,
+              no watermark. Vertical 9:16 composition.
+            </div>
+            <button class="copy-btn" onclick="copyElement('characterPrompt')">
+              Copy character prompt
+            </button>
+          </div>
+        </section>
+
+        <section>
+          <h2>02 — Scene-by-scene storyboard</h2>
+          <p class="note">
+            Six scenes with narration, image-generation prompts, and editing
+            directions.
+          </p>
+          <div id="scenes"></div>
+        </section>
+
+        <section>
+          <h2>03 — Full voiceover script</h2>
+          <div class="panel">
+            <div class="full-script" id="fullScript"></div>
+            <div class="copy-row">
+              <button class="copy-btn" onclick="copyElement('fullScript')">
+                Copy full narration
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>04 — CapCut editing checklist</h2>
+          <div class="panel checklist" id="checklist">
+            <label class="check-item"
+              ><input type="checkbox" data-key="1" /> Import all six vertical
+              scene images and arrange them in order.</label
+            >
+            <label class="check-item"
+              ><input type="checkbox" data-key="2" /> Record or generate the
+              English voiceover and align it with each scene.</label
+            >
+            <label class="check-item"
+              ><input type="checkbox" data-key="3" /> Add subtle zooms and
+              simple motion to keep still images engaging.</label
+            >
+            <label class="check-item"
+              ><input type="checkbox" data-key="4" /> Add accurate English
+              subtitles with readable contrast.</label
+            >
+            <label class="check-item"
+              ><input type="checkbox" data-key="5" /> Add a soft sleep ambience,
+              sudden whoosh, and gentle impact sound.</label
+            >
+            <label class="check-item"
+              ><input type="checkbox" data-key="6" /> Keep background music
+              quiet under the narration.</label
+            >
+            <label class="check-item"
+              ><input type="checkbox" data-key="7" /> Check pacing, audio
+              levels, and export in 1080 × 1920.</label
+            >
+          </div>
+        </section>
+
+        <section>
+          <h2>05 — Publishing kit</h2>
+          <div class="panel">
+            <h3>Shorts / Reels title</h3>
+            <p id="publishTitle">
+              Why Does Your Body Jerk When Falling Asleep? 😳
+            </p>
+            <button class="copy-btn" onclick="copyElement('publishTitle')">
+              Copy title
+            </button>
+            <div class="scene-label">Caption</div>
+            <p id="caption">
+              Ever felt like you were falling just as you were about to sleep?
+              That sudden jump has a name: a hypnic jerk. And scientists are
+              still investigating exactly why it happens. 💤
+            </p>
+            <button class="copy-btn" onclick="copyElement('caption')">
+              Copy caption
+            </button>
+            <div class="scene-label">Hashtags</div>
+            <p id="hashtags">
+              #EverydayMysteries #HypnicJerk #SleepScience #BrainFacts
+              #HumanBody #DidYouKnow #Shorts
+            </p>
+            <button class="copy-btn" onclick="copyElement('hashtags')">
+              Copy hashtags
+            </button>
+            <div class="scene-label">Thumbnail text</div>
+            <p><strong>WHY DID MY BODY JUST JUMP?!</strong></p>
+          </div>
+        </section>
+
+        <section>
+          <h2>06 — Scientific notes & sources</h2>
+          <div class="panel">
+            <h3>What is happening?</h3>
+            <ul class="source-list">
+              <li>
+                A hypnic jerk, also called a sleep start, is a sudden,
+                involuntary muscle contraction that happens as a person
+                transitions from wakefulness into sleep.
+              </li>
+              <li>
+                It may affect one limb or several muscles, and can sometimes
+                come with a sensation of falling or a brief dream-like image.
+              </li>
+              <li>
+                The exact cause is not fully understood. One theory involves a
+                brief disruption or misfire in neural activity during the
+                transition between wakefulness and sleep.
+              </li>
+              <li>
+                Stress, sleep deprivation, fatigue, caffeine, and vigorous
+                exercise close to bedtime may make these episodes more likely
+                for some people.
+              </li>
+              <li>
+                Occasional hypnic jerks are common and generally harmless. If
+                movements are frequent, occur while fully awake, or seriously
+                disrupt sleep, medical advice may be appropriate.
+              </li>
+            </ul>
+            <h3>Sources</h3>
+            <ol class="source-list">
+              <li>
+                Sleep Foundation,
+                <em>Hypnic Jerk: Why You Twitch When You Sleep</em> (updated
+                July 25, 2025). <br /><a
+                  href="https://www.sleepfoundation.org/parasomnias/hypnic-jerks"
+                  target="_blank"
+                  rel="noopener"
+                  >Read the explanation</a
+                >
+              </li>
+              <li>
+                Cleveland Clinic,
+                <em
+                  >Why Do I Feel Like I'm Falling or Twitching As I'm Falling
+                  Asleep?</em
+                >
+                <br /><a
+                  href="https://health.clevelandclinic.org/why-do-i-feel-like-im-falling-when-im-falling-asleep-video"
+                  target="_blank"
+                  rel="noopener"
+                  >Read the explanation</a
+                >
+              </li>
+              <li>
+                University of the Sunshine Coast,
+                <em
+                  >A big, convulsive twitch while dozing off? Sleep experts
+                  explain the hypnic jerk</em
+                >
+                (2025). <br /><a
+                  href="https://www.unisc.edu.au/about/unisc-news/news-archive/2025/september/a-big-convulsive-twitch-while-dozing-off-sleep-experts-explain-the-hypnic-jerk"
+                  target="_blank"
+                  rel="noopener"
+                  >Read the article</a
+                >
+              </li>
+              <li>
+                StatPearls, <em>Myoclonus</em>, National Library of Medicine.
+                <br /><a
+                  href="https://www.ncbi.nlm.nih.gov/books/NBK537015/"
+                  target="_blank"
+                  rel="noopener"
+                  >Read the medical overview</a
+                >
+              </li>
+            </ol>
+            <p class="note">
+              Accuracy note: Do not claim that the brain definitely mistakes
+              relaxation for falling. This is one proposed explanation, not a
+              proven mechanism. The precise cause of hypnic jerks remains
+              uncertain.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        EVERYDAY MYSTERIES / HIRO · Episode 23<br />
+        Small questions. Fascinating explanations.
+      </footer>
+    </div>
+
+    <div class="toast" id="toast">Copied to clipboard!</div>
+
+    <script id="content" type="application/json">
+      {
+        "scenes": [
+          {
+            "time": "00:00–00:08",
+            "name": "The Sudden Jump",
+            "narration": "You're almost asleep when suddenly—BAM! Your whole body jumps. What was that?",
+            "visual": "Hiro lies comfortably in bed with eyes closed, looking peaceful. Suddenly his entire body jolts upward, arms and legs flying into the air. His eyes are wide open with a shocked expression. Keep the bedroom minimal with a warm cream background.",
+            "direction": "Begin with a calm, quiet shot. Suddenly zoom in and make Hiro jump with a quick impact sound. The contrast should create an immediate attention-grabbing hook."
+          },
+          {
+            "time": "00:08–00:16",
+            "name": "The Falling Feeling",
+            "narration": "Sometimes it even feels like you're falling off a cliff, even though you're perfectly safe in bed.",
+            "visual": "Show Hiro dreaming that he is floating above a simple cartoon staircase or stepping off a small ledge. He suddenly drops through the air, arms waving. Transition back to Hiro safely lying in bed, looking confused.",
+            "direction": "Use a brief falling-camera effect followed by a fast cut back to the bedroom. Add a soft falling whoosh, then a tiny thud."
+          },
+          {
+            "time": "00:16–00:25",
+            "name": "Meet the Hypnic Jerk",
+            "narration": "It's called a hypnic jerk, or sleep start: a sudden, involuntary muscle twitch as you drift from being awake into sleep.",
+            "visual": "Hiro stands beside a simple horizontal sleep-transition illustration. On one side he is awake and alert; on the other he is peacefully asleep. In the middle, a small amber lightning-like movement symbol appears around his arm and leg to represent the sudden twitch.",
+            "direction": "Introduce the term clearly with a visual transition from awake to asleep. Keep the graphic simple. Avoid presenting the jerk as a dangerous electrical shock."
+          },
+          {
+            "time": "00:25–00:34",
+            "name": "Your Brain Is Changing States",
+            "narration": "As sleep begins, your brain and nervous system are shifting into a different state. Sometimes, that transition comes with a sudden burst of muscle activity.",
+            "visual": "Show Hiro's head as a simple transparent outline containing a friendly stylized brain. Soft amber signals move through a few neural pathways, then briefly brighten as Hiro's arm makes a small involuntary twitch. Use a clean educational illustration.",
+            "direction": "Animate the signals gently, then show one short burst coinciding with the twitch. Keep the scene symbolic rather than implying scientists know the exact mechanism."
+          },
+          {
+            "time": "00:34–00:44",
+            "name": "Why Does It Happen?",
+            "narration": "Scientists aren't completely sure why. One theory is that changing muscle activity during sleep onset can trigger a brief startle-like response.",
+            "visual": "Hiro looks at a simple question-mark-shaped cloud. Inside it, show two small visual ideas: muscles gradually relaxing, and a tiny brain signal triggering a sudden movement. Hiro studies both possibilities with a curious expression.",
+            "direction": "Use a split-screen or two simple visual bubbles to represent a scientific theory. Add a small pause after 'aren't completely sure' to emphasize uncertainty."
+          },
+          {
+            "time": "00:44–00:54",
+            "name": "Usually Nothing to Worry About",
+            "narration": "Stress, exhaustion, and caffeine may make them more likely. But occasional sleep starts are usually harmless. So… good night, hopefully!",
+            "visual": "Hiro puts away a coffee cup, switches off a bedside lamp, and settles under a blanket. A tiny comic twitch makes one foot pop out from the blanket. Hiro gives the viewer a sleepy, embarrassed smile.",
+            "direction": "Use quick visual cuts for coffee, tiredness, and bedtime. End with the tiny foot twitch and a playful pause. Match the final bed composition to the opening for a loop."
+          }
+        ]
+      }
+    </script>
+
+    <script>
+      const data = JSON.parse(document.getElementById("content").textContent);
+      const sceneContainer = document.getElementById("scenes");
+
+      function escapeHTML(value) {
+        return value.replace(
+          /[&<>"']/g,
+          (char) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#039;",
+            })[char],
+        );
+      }
+
+      data.scenes.forEach((scene, index) => {
+        const prompt = `Vertical 9:16 image for a minimalist educational short video. ${scene.visual} Character consistency: Hiro is a minimalist friendly stick figure with a round white head, thick black outline, tiny expressive eyes, simple mouth, thin black line arms and legs. Flat 2D line art, warm pale cream background (#F7F3E9), amber-orange accent (#F5A524), clean composition, readable silhouette, simple visual metaphor. No gradients, no shadows, no 3D, no text, no letters, no watermark.`;
+
+        const card = document.createElement("article");
+        card.className = "scene";
+        card.innerHTML = `
+    <div class="scene-top">
+      <span class="scene-number">SCENE ${String(index + 1).padStart(2, "0")}</span>
+      <span class="timestamp">${escapeHTML(scene.time)}</span>
+    </div>
+    <h3>${escapeHTML(scene.name)}</h3>
+    <div class="scene-label">Voiceover</div>
+    <div class="narration">${escapeHTML(scene.narration)}</div>
+    <div class="scene-label">Visual concept</div>
+    <p>${escapeHTML(scene.visual)}</p>
+    <div class="scene-label">Image generation prompt</div>
+    <div class="prompt" id="prompt-${index}">${escapeHTML(prompt)}</div>
+    <div class="scene-label">Editing direction</div>
+    <p>${escapeHTML(scene.direction)}</p>
+    <div class="copy-row">
+      <button class="copy-btn" onclick="copyElement('prompt-${index}')">Copy image prompt</button>
+      <button onclick="copyText(${JSON.stringify(scene.narration)})">Copy narration</button>
+    </div>`;
+        sceneContainer.appendChild(card);
+      });
+
+      document.getElementById("fullScript").textContent = data.scenes
+        .map((scene) => scene.narration)
+        .join("\n\n");
+
+      function copyText(text) {
+        navigator.clipboard
+          .writeText(text)
+          .then(showToast)
+          .catch(() => {
+            const area = document.createElement("textarea");
+            area.value = text;
+            document.body.appendChild(area);
+            area.select();
+            document.execCommand("copy");
+            area.remove();
+            showToast();
+          });
+      }
+
+      function copyElement(id) {
+        const element = document.getElementById(id);
+        copyText(element.innerText || element.textContent);
+      }
+
+      function showToast() {
+        const toast = document.getElementById("toast");
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 1600);
+      }
+
+      const themeToggle = document.getElementById("themeToggle");
+      const savedTheme = localStorage.getItem("hiro-episode-23-theme");
+
+      if (savedTheme) {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+
+      themeToggle.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme");
+        const next = current === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("hiro-episode-23-theme", next);
+      });
+
+      document.querySelectorAll("#checklist input").forEach((input) => {
+        const key = `hiro-episode-23-checklist-${input.dataset.key}`;
+        input.checked = localStorage.getItem(key) === "true";
+
+        input.addEventListener("change", () => {
+          localStorage.setItem(key, String(input.checked));
+        });
+      });
+    </script>
+  </body>
+</html>
