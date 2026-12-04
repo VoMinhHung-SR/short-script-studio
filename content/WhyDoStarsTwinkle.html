@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Why Do Stars Twinkle? | Everyday Mysteries</title>
+    <style>
+      :root {
+        --bg: #f7f3e9;
+        --panel: #fffdf7;
+        --text: #242424;
+        --muted: #77736b;
+        --line: #ded8ca;
+        --accent: #f5a524;
+        --accent-soft: #fff0ce;
+        --code: #282828;
+      }
+      [data-theme="dark"] {
+        --bg: #191919;
+        --panel: #242424;
+        --text: #f3f0e8;
+        --muted: #aaa49a;
+        --line: #414141;
+        --accent: #f5a524;
+        --accent-soft: #493719;
+        --code: #111;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          sans-serif;
+        line-height: 1.6;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      .container {
+        max-width: 1000px;
+        margin: auto;
+        padding: 28px 20px 60px;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 18px;
+        margin-bottom: 34px;
+      }
+      .brand {
+        font-weight: 850;
+        letter-spacing: -0.5px;
+      }
+      .brand span {
+        color: var(--accent);
+      }
+      button {
+        cursor: pointer;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 9px 13px;
+        background: var(--panel);
+        color: var(--text);
+        font: inherit;
+        font-size: 13px;
+        font-weight: 650;
+      }
+      button:hover {
+        border-color: var(--accent);
+      }
+      .hero {
+        padding: 24px 0 30px;
+      }
+      .eyebrow {
+        color: #bd790e;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+      h1 {
+        font-size: clamp(32px, 6vw, 54px);
+        line-height: 1.08;
+        letter-spacing: -2px;
+        margin: 12px 0;
+      }
+      .subtitle {
+        color: var(--muted);
+        font-size: 17px;
+        max-width: 650px;
+      }
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin-top: 20px;
+      }
+      .pill {
+        background: var(--accent-soft);
+        color: var(--text);
+        padding: 6px 11px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      section {
+        margin-top: 35px;
+      }
+      h2 {
+        font-size: 21px;
+        letter-spacing: -0.5px;
+        margin: 0 0 14px;
+      }
+      h3 {
+        font-size: 16px;
+        margin: 0 0 8px;
+      }
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        padding: 20px;
+        margin-top: 12px;
+      }
+      .prompt {
+        background: var(--code);
+        color: #f2eee6;
+        padding: 16px;
+        border-radius: 10px;
+        font-size: 13px;
+        white-space: pre-wrap;
+        line-height: 1.65;
+        margin: 10px 0 12px;
+      }
+      .scene {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        padding: 20px;
+        margin: 14px 0;
+      }
+      .scene-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .scene-number {
+        color: #bd790e;
+        font-size: 12px;
+        font-weight: 850;
+        letter-spacing: 1px;
+      }
+      .timestamp {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .scene p {
+        margin: 8px 0;
+        font-size: 14px;
+      }
+      .scene-label {
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 850;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-top: 16px;
+      }
+      .narration {
+        border-left: 3px solid var(--accent);
+        padding: 9px 13px;
+        background: var(--accent-soft);
+        border-radius: 0 8px 8px 0;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .copy-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .copy-btn {
+        background: var(--accent);
+        color: #242424;
+        border-color: var(--accent);
+      }
+      .full-script {
+        font-size: 15px;
+        line-height: 1.85;
+        white-space: pre-line;
+      }
+      .checklist {
+        display: grid;
+        gap: 12px;
+      }
+      .check-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 14px;
+      }
+      .check-item input {
+        accent-color: var(--accent);
+        margin-top: 5px;
+        width: 16px;
+        height: 16px;
+      }
+      .source-list {
+        padding-left: 20px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .source-list li {
+        margin: 10px 0;
+      }
+      a {
+        color: #c17d10;
+        overflow-wrap: anywhere;
+      }
+      .note {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        margin-top: 45px;
+        padding-top: 18px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .toast {
+        position: fixed;
+        bottom: 22px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--code);
+        color: white;
+        padding: 10px 16px;
+        border-radius: 30px;
+        font-size: 13px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s;
+      }
+      .toast.show {
+        opacity: 1;
+      }
+      @media (max-width: 600px) {
+        .container {
+          padding: 18px 14px 45px;
+        }
+        .scene,
+        .panel {
+          padding: 15px;
+        }
+        h1 {
+          letter-spacing: -1.3px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="brand">EVERYDAY <span>MYSTERIES</span> / HIRO</div>
+        <button id="themeToggle">☾ Toggle theme</button>
+      </header>
+
+      <main>
+        <div class="hero">
+          <div class="eyebrow">Episode 26 · Space & Everyday Science</div>
+          <h1>Why Do Stars Twinkle?</h1>
+          <p class="subtitle">
+            Stars look like tiny blinking lights in the night sky. But are they
+            really changing their brightness?
+          </p>
+          <div class="meta">
+            <span class="pill">50–55 seconds</span>
+            <span class="pill">6 scenes</span>
+            <span class="pill">9:16 vertical</span>
+            <span class="pill">Science explained</span>
+          </div>
+        </div>
+
+        <section>
+          <h2>01 — Character reference</h2>
+          <div class="panel">
+            <p class="note">
+              Keep Hiro visually consistent in every generated scene. Use this
+              as the base character prompt.
+            </p>
+            <div class="prompt" id="characterPrompt">
+              A minimalist friendly stick figure character named Hiro. Round
+              white head with a thick clean black outline, tiny expressive black
+              eyes and a simple mouth. Thin black line arms and legs. Minimal
+              body proportions, simple readable poses. Flat 2D illustration,
+              warm pale cream background (#F7F3E9), amber-orange accent
+              (#F5A524), clean black line art. Consistent character design in
+              every scene. No gradients, no shadows, no 3D, no text, no letters,
+              no watermark. Vertical 9:16 composition.
+            </div>
+            <button class="copy-btn" onclick="copyElement('characterPrompt')">
+              Copy character prompt
+            </button>
+          </div>
+        </section>
+
+        <section>
+          <h2>02 — Scene-by-scene storyboard</h2>
+          <p class="note">
+            Six scenes with narration, image-generation prompts, and editing
+            directions.
+          </p>
+          <div id="scenes"></div>
+        </section>
+
+        <section>
+          <h2>03 — Full voiceover script</h2>
+          <div class="panel">
+            <div class="full-script" id="fullScript"></div>
+            <div class="copy-row">
+              <button class="copy-btn" onclick="copyElement('fullScript')">
+                Copy full narration
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>04 — CapCut editing checklist</h2>
+          <div class="panel checklist" id="checklist">
+            <label class="check-item"
+              ><input type="checkbox" data-key="1" /> Import all six vertical
+              scene images and arrange them in order.</label
+            >
+            <label class="check-item"
+              ><input type="checkbox" data-key="2" /> Record or generate the
+              English voiceover and align it with each scene.</label
+            >
+            <label class="check-item"
+              ><input type="checkbox" data-key="3" /> Add subtle star flickers
+              and atmospheric distortion effects.</label
+            >
+            <label class="check-item"
+              ><input type="checkbox" data-key="4" /> Add accurate English
+              subtitles with readable contrast.</label
+            >
+            <label class="check-item"
+              ><input type="checkbox" data-key="5" /> Add gentle nighttime
+              ambience and subtle sparkle sound effects.</label
+            >
+            <label class="check-item"
+              ><input type="checkbox" data-key="6" /> Keep background music
+              quiet under the narration.</label
+            >
+            <label class="check-item"
+              ><input type="checkbox" data-key="7" /> Check pacing, audio
+              levels, and export in 1080 × 1920.</label
+            >
+          </div>
+        </section>
+
+        <section>
+          <h2>05 — Publishing kit</h2>
+          <div class="panel">
+            <h3>Shorts / Reels title</h3>
+            <p id="publishTitle">Why Do Stars Twinkle? ✨</p>
+            <button class="copy-btn" onclick="copyElement('publishTitle')">
+              Copy title
+            </button>
+            <div class="scene-label">Caption</div>
+            <p id="caption">
+              Stars don't actually blink! Their light gets bent and disturbed as
+              it travels through Earth's atmosphere. That's why they seem to
+              twinkle in the night sky. ✨
+            </p>
+            <button class="copy-btn" onclick="copyElement('caption')">
+              Copy caption
+            </button>
+            <div class="scene-label">Hashtags</div>
+            <p id="hashtags">
+              #EverydayMysteries #SpaceFacts #Astronomy #Stars #ScienceExplained
+              #NightSky #Shorts
+            </p>
+            <button class="copy-btn" onclick="copyElement('hashtags')">
+              Copy hashtags
+            </button>
+            <div class="scene-label">Thumbnail text</div>
+            <p><strong>WHY DO STARS BLINK?</strong></p>
+          </div>
+        </section>
+
+        <section>
+          <h2>06 — Scientific notes & sources</h2>
+          <div class="panel">
+            <h3>What is happening?</h3>
+            <ul class="source-list">
+              <li>
+                Stars are so far away that they appear as tiny points of light
+                when viewed from Earth.
+              </li>
+              <li>
+                As starlight travels through Earth's atmosphere, it passes
+                through moving regions of air with different temperatures and
+                densities.
+              </li>
+              <li>
+                These variations bend the light in changing ways, making the
+                star appear to shift and fluctuate in brightness. This effect is
+                called atmospheric scintillation.
+              </li>
+              <li>
+                Planets usually appear steadier because their visible disks
+                contain light from many points. The atmospheric fluctuations
+                affecting different parts can average out.
+              </li>
+              <li>
+                Stars generally twinkle more when they are close to the horizon
+                because their light passes through a longer path in the
+                atmosphere.
+              </li>
+              <li>
+                From above Earth's atmosphere, stars do not show this
+                atmospheric twinkling effect.
+              </li>
+            </ul>
+            <h3>Sources</h3>
+            <ol class="source-list">
+              <li>
+                NASA, <em>Why Stars Twinkle</em>. <br /><a
+                  href="https://science.nasa.gov/image-article/apod-2000-july-25-why-stars-twinkle/"
+                  target="_blank"
+                  rel="noopener"
+                  >Read NASA's explanation</a
+                >
+              </li>
+              <li>
+                NASA, Imagine the Universe!, <em>Why do stars twinkle?</em>
+                <br /><a
+                  href="https://imagine.gsfc.nasa.gov/ask_astro/night_sky.html"
+                  target="_blank"
+                  rel="noopener"
+                  >Read the astronomy Q&A</a
+                >
+              </li>
+              <li>
+                Hong Kong Observatory, <em>Why do stars twinkle?</em> <br /><a
+                  href="https://www.weather.gov.hk/en/education/earth-science/optical-phenomena/00356-why-do-stars-twinkle.html"
+                  target="_blank"
+                  rel="noopener"
+                  >Read the educational explanation</a
+                >
+              </li>
+              <li>
+                University of Wisconsin–Madison,
+                <em>Why do stars appear to twinkle in the night sky?</em>
+                <br /><a
+                  href="https://news.wisc.edu/curiosities-why-do-stars-appear-to-twinkle-in-the-night-sky/"
+                  target="_blank"
+                  rel="noopener"
+                  >Read the explanation</a
+                >
+              </li>
+            </ol>
+            <p class="note">
+              Accuracy note: Stars do not physically switch on and off. Their
+              apparent flickering is mainly caused by changing atmospheric
+              refraction. Planets can also twinkle, especially near the horizon
+              or under turbulent atmospheric conditions, but they usually appear
+              steadier.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        EVERYDAY MYSTERIES / HIRO · Episode 26<br />
+        Small questions. Fascinating explanations.
+      </footer>
+    </div>
+
+    <div class="toast" id="toast">Copied to clipboard!</div>
+
+    <script id="content" type="application/json">
+      {
+        "scenes": [
+          {
+            "time": "00:00–00:08",
+            "name": "The Blinking Sky",
+            "narration": "Look up at the night sky. See those stars sparkling and blinking? It almost looks like they're sending us signals.",
+            "visual": "Hiro stands on a small hill beneath a beautiful dark night sky filled with tiny stars. Several bright stars flicker gently in different colors. Hiro points upward with a curious expression.",
+            "direction": "Open with a slow upward camera movement from Hiro toward the starry sky. Add gentle nighttime ambience and subtle sparkling sounds."
+          },
+          {
+            "time": "00:08–00:16",
+            "name": "Do Stars Really Blink?",
+            "narration": "But here's the twist: stars aren't actually switching on and off. The real reason is much closer to home.",
+            "visual": "Show one bright star in close-up. It appears to blink rapidly, then freeze in place. Pull the camera back to reveal the curved outline of Earth and a thin layer of atmosphere surrounding it.",
+            "direction": "Use a quick zoom toward the star, then pull back to reveal Earth. Create a small pause after 'closer to home' to build curiosity."
+          },
+          {
+            "time": "00:16–00:25",
+            "name": "The Light's Journey",
+            "narration": "Before starlight reaches your eyes, it has to travel through Earth's atmosphere, where layers of air are constantly moving.",
+            "visual": "Show a distant star sending a narrow beam of light toward Earth. The beam passes through several wavy layers of atmosphere, represented by simple transparent curved shapes. Hiro watches from the ground.",
+            "direction": "Animate the light beam traveling downward through the atmosphere. Let the air layers gently shift and ripple to show that the atmosphere is constantly changing."
+          },
+          {
+            "time": "00:25–00:34",
+            "name": "A Cosmic Optical Illusion",
+            "narration": "Different pockets of warm and cool air bend that light in slightly different directions, making the star appear to flicker.",
+            "visual": "Zoom into the atmosphere and show a narrow golden beam passing through moving pockets of warm and cool air. The beam bends slightly from side to side before reaching Hiro's eyes. The distant star appears to brighten and dim.",
+            "direction": "This is the main science explanation. Animate the beam gently changing direction as it passes through the air. Show the apparent brightness changing in sync with the beam."
+          },
+          {
+            "time": "00:34–00:44",
+            "name": "Why Planets Look Steadier",
+            "narration": "Stars look like tiny points, but planets appear as small disks. Their many light paths average out, so they usually look steadier.",
+            "visual": "Create a simple side-by-side comparison. On the left, a distant star sends one narrow beam through a wavy atmosphere, making its light appear unstable. On the right, a nearby planet sends many slightly different light paths, which combine into a steadier glow. Hiro points between them.",
+            "direction": "Use a clean split-screen comparison. Keep the star's beam narrow and the planet's light paths slightly spread out. Avoid implying that planets never twinkle."
+          },
+          {
+            "time": "00:44–00:54",
+            "name": "The Atmosphere Is the Trick",
+            "narration": "So the next time a star twinkles, remember: you're seeing Earth's atmosphere play with light from across the universe.",
+            "visual": "Hiro looks up at the stars again. One bright star flickers above him while the surrounding night sky remains calm. A gentle transparent wave passes between the star and Earth, then the scene returns to the opening composition.",
+            "direction": "End with a cinematic upward view of the starry sky. Let one star twinkle just before the cut returns to the opening shot, creating a seamless loop."
+          }
+        ]
+      }
+    </script>
+
+    <script>
+      const data = JSON.parse(document.getElementById("content").textContent);
+      const sceneContainer = document.getElementById("scenes");
+
+      function escapeHTML(value) {
+        return value.replace(
+          /[&<>"']/g,
+          (char) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#039;",
+            })[char],
+        );
+      }
+
+      data.scenes.forEach((scene, index) => {
+        const prompt = `Vertical 9:16 image for a minimalist educational short video. ${scene.visual} Character consistency: Hiro is a minimalist friendly stick figure with a round white head, thick black outline, tiny expressive eyes, simple mouth, thin black line arms and legs. Flat 2D line art, warm pale cream background (#F7F3E9), amber-orange accent (#F5A524), clean composition, readable silhouette, simple visual metaphor. Night sky elements should remain simple and visually clear. No gradients, no shadows, no 3D, no text, no letters, no watermark.`;
+
+        const card = document.createElement("article");
+        card.className = "scene";
+        card.innerHTML = `
+    <div class="scene-top">
+      <span class="scene-number">SCENE ${String(index + 1).padStart(2, "0")}</span>
+      <span class="timestamp">${escapeHTML(scene.time)}</span>
+    </div>
+    <h3>${escapeHTML(scene.name)}</h3>
+    <div class="scene-label">Voiceover</div>
+    <div class="narration">${escapeHTML(scene.narration)}</div>
+    <div class="scene-label">Visual concept</div>
+    <p>${escapeHTML(scene.visual)}</p>
+    <div class="scene-label">Image generation prompt</div>
+    <div class="prompt" id="prompt-${index}">${escapeHTML(prompt)}</div>
+    <div class="scene-label">Editing direction</div>
+    <p>${escapeHTML(scene.direction)}</p>
+    <div class="copy-row">
+      <button class="copy-btn" onclick="copyElement('prompt-${index}')">Copy image prompt</button>
+      <button onclick="copyText(${JSON.stringify(scene.narration)})">Copy narration</button>
+    </div>`;
+        sceneContainer.appendChild(card);
+      });
+
+      document.getElementById("fullScript").textContent = data.scenes
+        .map((scene) => scene.narration)
+        .join("\n\n");
+
+      function copyText(text) {
+        navigator.clipboard
+          .writeText(text)
+          .then(showToast)
+          .catch(() => {
+            const area = document.createElement("textarea");
+            area.value = text;
+            document.body.appendChild(area);
+            area.select();
+            document.execCommand("copy");
+            area.remove();
+            showToast();
+          });
+      }
+
+      function copyElement(id) {
+        const element = document.getElementById(id);
+        copyText(element.innerText || element.textContent);
+      }
+
+      function showToast() {
+        const toast = document.getElementById("toast");
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 1600);
+      }
+
+      const themeToggle = document.getElementById("themeToggle");
+      const savedTheme = localStorage.getItem("hiro-episode-26-theme");
+
+      if (savedTheme) {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+
+      themeToggle.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme");
+        const next = current === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("hiro-episode-26-theme", next);
+      });
+
+      document.querySelectorAll("#checklist input").forEach((input) => {
+        const key = `hiro-episode-26-checklist-${input.dataset.key}`;
+        input.checked = localStorage.getItem(key) === "true";
+
+        input.addEventListener("change", () => {
+          localStorage.setItem(key, String(input.checked));
+        });
+      });
+    </script>
+  </body>
+</html>
