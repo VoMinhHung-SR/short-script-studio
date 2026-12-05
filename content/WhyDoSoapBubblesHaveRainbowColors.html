@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Why Do Soap Bubbles Have Rainbow Colors? | Everyday Mysteries</title>
+    <style>
+      :root {
+        --bg: #f7f3e9;
+        --panel: #fffdf7;
+        --text: #242424;
+        --muted: #77736b;
+        --line: #ded8ca;
+        --accent: #f5a524;
+        --accent-soft: #fff0ce;
+        --code: #282828;
+      }
+      [data-theme="dark"] {
+        --bg: #191919;
+        --panel: #242424;
+        --text: #f3f0e8;
+        --muted: #aaa49a;
+        --line: #414141;
+        --accent: #f5a524;
+        --accent-soft: #493719;
+        --code: #111;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          sans-serif;
+        line-height: 1.6;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      .container {
+        max-width: 1000px;
+        margin: auto;
+        padding: 28px 20px 60px;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 18px;
+        margin-bottom: 34px;
+      }
+      .brand {
+        font-weight: 850;
+        letter-spacing: -0.5px;
+      }
+      .brand span {
+        color: var(--accent);
+      }
+      button {
+        cursor: pointer;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 9px 13px;
+        background: var(--panel);
+        color: var(--text);
+        font: inherit;
+        font-size: 13px;
+        font-weight: 650;
+      }
+      button:hover {
+        border-color: var(--accent);
+      }
+      .hero {
+        padding: 24px 0 30px;
+      }
+      .eyebrow {
+        color: #bd790e;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+      h1 {
+        font-size: clamp(32px, 6vw, 54px);
+        line-height: 1.08;
+        letter-spacing: -2px;
+        margin: 12px 0;
+      }
+      .subtitle {
+        color: var(--muted);
+        font-size: 17px;
+        max-width: 650px;
+      }
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin-top: 20px;
+      }
+      .pill {
+        background: var(--accent-soft);
+        color: var(--text);
+        padding: 6px 11px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      section {
+        margin-top: 35px;
+      }
+      h2 {
+        font-size: 21px;
+        letter-spacing: -0.5px;
+        margin: 0 0 14px;
+      }
+      h3 {
+        font-size: 16px;
+        margin: 0 0 8px;
+      }
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        padding: 20px;
+        margin-top: 12px;
+      }
+      .prompt {
+        background: var(--code);
+        color: #f2eee6;
+        padding: 16px;
+        border-radius: 10px;
+        font-size: 13px;
+        white-space: pre-wrap;
+        line-height: 1.65;
+        margin: 10px 0 12px;
+      }
+      .scene {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        padding: 20px;
+        margin: 14px 0;
+      }
+      .scene-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .scene-number {
+        color: #bd790e;
+        font-size: 12px;
+        font-weight: 850;
+        letter-spacing: 1px;
+      }
+      .timestamp {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .scene p {
+        margin: 8px 0;
+        font-size: 14px;
+      }
+      .scene-label {
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 850;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-top: 16px;
+      }
+      .narration {
+        border-left: 3px solid var(--accent);
+        padding: 9px 13px;
+        background: var(--accent-soft);
+        border-radius: 0 8px 8px 0;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .copy-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .copy-btn {
+        background: var(--accent);
+        color: #242424;
+        border-color: var(--accent);
+      }
+      .full-script {
+        font-size: 15px;
+        line-height: 1.85;
+        white-space: pre-line;
+      }
+      .checklist {
+        display: grid;
+        gap: 12px;
+      }
+      .check-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 14px;
+      }
+      .check-item input {
+        accent-color: var(--accent);
+        margin-top: 5px;
+        width: 16px;
+        height: 16px;
+      }
+      .source-list {
+        padding-left: 20px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .source-list li {
+        margin: 10px 0;
+      }
+      a {
+        color: #c17d10;
+        overflow-wrap: anywhere;
+      }
+      .note {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        margin-top: 45px;
+        padding-top: 18px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .toast {
+        position: fixed;
+        bottom: 22px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--code);
+        color: white;
+        padding: 10px 16px;
+        border-radius: 30px;
+        font-size: 13px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s;
+      }
+      .toast.show {
+        opacity: 1;
+      }
+      @media (max-width: 600px) {
+        .container {
+          padding: 18px 14px 45px;
+        }
+        .scene,
+        .panel {
+          padding: 15px;
+        }
+        h1 {
+          letter-spacing: -1.3px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="brand">EVERYDAY <span>MYSTERIES</span> / HIRO</div>
+        <button id="themeToggle">☾ Toggle theme</button>
+      </header>
+
+      <main>
+        <div class="hero">
+          <div class="eyebrow">Episode 27 · Everyday Physics</div>
+          <h1>Why Do Soap Bubbles Have Rainbow Colors?</h1>
+          <p class="subtitle">
+            A simple bubble can look like a tiny rainbow. But where do all those
+            colors actually come from?
+          </p>
+          <div class="meta">
+            <span class="pill">50–55 seconds</span>
+            <span class="pill">6 scenes</span>
+            <span class="pill">9:16 vertical</span>
+            <span class="pill">Science explained</span>
+          </div>
+        </div>
+
+        <section>
+          <h2>01 — Character reference</h2>
+          <div class="panel">
+            <p class="note">
+              Keep Hiro visually consistent in every generated scene. Use this
+              as the base character prompt.
+            </p>
+            <div class="prompt" id="characterPrompt">
+              A minimalist friendly stick figure character named Hiro. Round
+              white head with a thick clean black outline, tiny expressive black
+              eyes and a simple mouth. Thin black line arms and legs. Minimal
+              body proportions, simple readable poses. Flat 2D illustration,
+              warm pale cream background (#F7F3E9), amber-orange accent
+              (#F5A524), clean black line art. Consistent character design in
+              every scene. No gradients, no shadows, no 3D, no text, no letters,
+              no watermark. Vertical 9:16 composition.
+            </div>
+            <button class="copy-btn" onclick="copyElement('characterPrompt')">
+              Copy character prompt
+            </button>
+          </div>
+        </section>
+
+        <section>
+          <h2>02 — Scene-by-scene storyboard</h2>
+          <p class="note">
+            Six scenes with narration, image-generation prompts, and editing
+            directions.
+          </p>
+          <div id="scenes"></div>
+        </section>
+
+        <section>
+          <h2>03 — Full voiceover script</h2>
+          <div class="panel">
+            <div class="full-script" id="fullScript"></div>
+            <div class="copy-row">
+              <button class="copy-btn" onclick="copyElement('fullScript')">
+                Copy full narration
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>04 — CapCut editing checklist</h2>
+          <div class="panel checklist" id="checklist">
+            <label class="check-item"
+              ><input type="checkbox" data-key="1" /> Import all six vertical
+              scene images and arrange them in order.</label
+            >
+            <label class="check-item"
+              ><input type="checkbox" data-key="2" /> Record or generate the
+              English voiceover and align it with each scene.</label
+            >
+            <label class="check-item"
+              ><input type="checkbox" data-key="3" /> Add subtle bubble
+              movement, reflections, and slow camera zooms.</label
+            >
+            <label class="check-item"
+              ><input type="checkbox" data-key="4" /> Add accurate English
+              subtitles with readable contrast.</label
+            >
+            <label class="check-item"
+              ><input type="checkbox" data-key="5" /> Add gentle bubble pops,
+              airy whooshes, and soft magical sparkle sounds.</label
+            >
+            <label class="check-item"
+              ><input type="checkbox" data-key="6" /> Keep background music
+              quiet under the narration.</label
+            >
+            <label class="check-item"
+              ><input type="checkbox" data-key="7" /> Check pacing, audio
+              levels, and export in 1080 × 1920.</label
+            >
+          </div>
+        </section>
+
+        <section>
+          <h2>05 — Publishing kit</h2>
+          <div class="panel">
+            <h3>Shorts / Reels title</h3>
+            <p id="publishTitle">Why Do Soap Bubbles Have Rainbow Colors? 🌈</p>
+            <button class="copy-btn" onclick="copyElement('publishTitle')">
+              Copy title
+            </button>
+            <div class="scene-label">Caption</div>
+            <p id="caption">
+              Soap bubbles don't contain tiny rainbows. Their colors appear when
+              light waves reflect off the two surfaces of an incredibly thin
+              film and interfere with each other. 🌈
+            </p>
+            <button class="copy-btn" onclick="copyElement('caption')">
+              Copy caption
+            </button>
+            <div class="scene-label">Hashtags</div>
+            <p id="hashtags">
+              #EverydayMysteries #SoapBubbles #Physics #Light #ScienceFacts
+              #Optics #Shorts
+            </p>
+            <button class="copy-btn" onclick="copyElement('hashtags')">
+              Copy hashtags
+            </button>
+            <div class="scene-label">Thumbnail text</div>
+            <p><strong>WHERE DO BUBBLE COLORS COME FROM?</strong></p>
+          </div>
+        </section>
+
+        <section>
+          <h2>06 — Scientific notes & sources</h2>
+          <div class="panel">
+            <h3>What is happening?</h3>
+            <ul class="source-list">
+              <li>
+                A soap bubble is made of a very thin liquid film, with air on
+                both sides.
+              </li>
+              <li>
+                When white light hits the film, some light reflects from its
+                outer surface, while some enters the film, reflects from the
+                inner surface, and comes back out.
+              </li>
+              <li>
+                These reflected light waves overlap. Depending on the film's
+                thickness and the light's wavelength, they can reinforce each
+                other or cancel each other out. This is called thin-film
+                interference.
+              </li>
+              <li>
+                White light contains many visible wavelengths. Different
+                wavelengths are reinforced at different places, producing the
+                shifting colors we see.
+              </li>
+              <li>
+                The film's thickness changes across the bubble as liquid drains
+                and moves. That's why the colors form swirling patterns that
+                change over time.
+              </li>
+              <li>
+                When the film becomes extremely thin, reflected light can cancel
+                across much of the visible spectrum, making parts of the bubble
+                appear dark just before it bursts.
+              </li>
+            </ul>
+            <h3>Sources</h3>
+            <ol class="source-list">
+              <li>
+                OpenStax,
+                <em>University Physics Volume 3 — Interference in Thin Films</em
+                >. <br /><a
+                  href="https://openstax.org/books/university-physics-volume-3/pages/3-4-interference-in-thin-films"
+                  target="_blank"
+                  rel="noopener"
+                  >Read the physics explanation</a
+                >
+              </li>
+              <li>
+                Harvard Natural Sciences Lecture Demonstrations,
+                <em>Thin Film Interference</em>. <br /><a
+                  href="https://sciencedemonstrations.fas.harvard.edu/presentations/thin-film-interference"
+                  target="_blank"
+                  rel="noopener"
+                  >Explore the demonstration</a
+                >
+              </li>
+              <li>
+                UNSW Physclips, <em>Thin film interference and reflections</em>.
+                <br /><a
+                  href="https://www.animations.physics.unsw.edu.au/jw/light/thin-film-interference-and-reflections.html"
+                  target="_blank"
+                  rel="noopener"
+                  >Read the visual explanation</a
+                >
+              </li>
+              <li>
+                Exploratorium, <em>See Colors in Bubbles</em>. <br /><a
+                  href="https://annex.exploratorium.edu/science-explorer/bub_dome.html"
+                  target="_blank"
+                  rel="noopener"
+                  >Explore the bubble activity</a
+                >
+              </li>
+            </ol>
+            <p class="note">
+              Accuracy note: Bubble colors are caused by thin-film interference,
+              not by the bubble separating light in exactly the same way as a
+              glass prism. The observed colors depend on film thickness, viewing
+              angle, and the light source.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        EVERYDAY MYSTERIES / HIRO · Episode 27<br />
+        Small questions. Fascinating explanations.
+      </footer>
+    </div>
+
+    <div class="toast" id="toast">Copied to clipboard!</div>
+
+    <script id="content" type="application/json">
+      {
+        "scenes": [
+          {
+            "time": "00:00–00:08",
+            "name": "A Tiny Rainbow",
+            "narration": "Have you ever looked closely at a soap bubble? It can shine with almost every color of the rainbow!",
+            "visual": "Hiro stands in a simple outdoor setting, holding a bubble wand. A large transparent soap bubble floats in front of him, covered in beautiful swirling rainbow colors. Hiro looks amazed and points toward it.",
+            "direction": "Open with an extreme close-up of the colorful bubble, then reveal Hiro behind it. Add a gentle floating motion and a subtle sparkle sound."
+          },
+          {
+            "time": "00:08–00:16",
+            "name": "Where Are the Colors?",
+            "narration": "But the bubble isn't painted, and there's no rainbow hidden inside. So where do the colors come from?",
+            "visual": "Hiro carefully examines a transparent bubble. The rainbow colors briefly fade away, leaving a nearly clear bubble. Hiro looks confused and tilts his head. Show the bubble as a thin transparent sphere.",
+            "direction": "Make the colors disappear for a moment to create curiosity. Pause briefly after the question before transitioning into the bubble's surface."
+          },
+          {
+            "time": "00:16–00:25",
+            "name": "Two Reflecting Surfaces",
+            "narration": "A soap bubble is actually a super-thin layer of liquid, with air on both sides.",
+            "visual": "Zoom dramatically into the bubble wall. Show a simplified cross-section: air outside, a very thin liquid film in the middle, and air inside. A beam of white light approaches the outer surface.",
+            "direction": "Use a smooth zoom-in transition. Make the liquid film visibly thin compared with the bubble's size. Keep the cross-section clean and easy to understand."
+          },
+          {
+            "time": "00:25–00:34",
+            "name": "Light Waves Meet",
+            "narration": "Some light reflects off the outside. Some travels through the film, reflects off the inside, and comes back out.",
+            "visual": "Show two simple light rays. One reflects from the outer surface of the soap film. Another enters the film, reflects from the inner surface, and exits beside the first ray. The two reflected waves travel together toward Hiro's eyes.",
+            "direction": "Animate the two light paths in different stages so viewers can follow them. Use white and amber lines to distinguish the paths. Avoid unnecessary equations."
+          },
+          {
+            "time": "00:34–00:44",
+            "name": "The Color-Making Trick",
+            "narration": "Those reflected waves overlap. Some colors get strengthened, while others cancel out. This is called thin-film interference.",
+            "visual": "Show two simple wave patterns overlapping. In one example, matching peaks combine into a stronger wave. In another, a peak meets a trough and the waves cancel. Transition to rainbow colors appearing across the bubble surface.",
+            "direction": "This is the key educational scene. Use a clear visual contrast between waves reinforcing and canceling each other. Then reveal the colorful bubble with a gentle rotating motion."
+          },
+          {
+            "time": "00:44–00:54",
+            "name": "A Rainbow That Keeps Changing",
+            "narration": "As the film gets thinner or thicker, the colors change. So that tiny rainbow is really light waves playing tricks on your eyes!",
+            "visual": "Hiro watches the rainbow colors slowly swirl across the bubble. The film becomes thinner near the top, creating a dark patch. The bubble then pops gently, leaving Hiro smiling with surprise.",
+            "direction": "Animate the colors flowing across the bubble, then let a small dark area appear before the bubble pops. End on a playful reaction and match the bubble close-up from the opening for a loop."
+          }
+        ]
+      }
+    </script>
+
+    <script>
+      const data = JSON.parse(document.getElementById("content").textContent);
+      const sceneContainer = document.getElementById("scenes");
+
+      function escapeHTML(value) {
+        return value.replace(
+          /[&<>"']/g,
+          (char) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#039;",
+            })[char],
+        );
+      }
+
+      data.scenes.forEach((scene, index) => {
+        const prompt = `Vertical 9:16 image for a minimalist educational short video. ${scene.visual} Character consistency: Hiro is a minimalist friendly stick figure with a round white head, thick black outline, tiny expressive eyes, simple mouth, thin black line arms and legs. Flat 2D line art, warm pale cream background (#F7F3E9), amber-orange accent (#F5A524), clean composition, readable silhouette, simple visual metaphor. Soap bubble should be transparent with delicate iridescent rainbow reflections, not a solid rainbow-colored ball. No gradients in the general illustration style, no shadows, no 3D, no text, no letters, no watermark.`;
+
+        const card = document.createElement("article");
+        card.className = "scene";
+        card.innerHTML = `
+    <div class="scene-top">
+      <span class="scene-number">SCENE ${String(index + 1).padStart(2, "0")}</span>
+      <span class="timestamp">${escapeHTML(scene.time)}</span>
+    </div>
+    <h3>${escapeHTML(scene.name)}</h3>
+    <div class="scene-label">Voiceover</div>
+    <div class="narration">${escapeHTML(scene.narration)}</div>
+    <div class="scene-label">Visual concept</div>
+    <p>${escapeHTML(scene.visual)}</p>
+    <div class="scene-label">Image generation prompt</div>
+    <div class="prompt" id="prompt-${index}">${escapeHTML(prompt)}</div>
+    <div class="scene-label">Editing direction</div>
+    <p>${escapeHTML(scene.direction)}</p>
+    <div class="copy-row">
+      <button class="copy-btn" onclick="copyElement('prompt-${index}')">Copy image prompt</button>
+      <button onclick="copyText(${JSON.stringify(scene.narration)})">Copy narration</button>
+    </div>`;
+        sceneContainer.appendChild(card);
+      });
+
+      document.getElementById("fullScript").textContent = data.scenes
+        .map((scene) => scene.narration)
+        .join("\n\n");
+
+      function copyText(text) {
+        navigator.clipboard
+          .writeText(text)
+          .then(showToast)
+          .catch(() => {
+            const area = document.createElement("textarea");
+            area.value = text;
+            document.body.appendChild(area);
+            area.select();
+            document.execCommand("copy");
+            area.remove();
+            showToast();
+          });
+      }
+
+      function copyElement(id) {
+        const element = document.getElementById(id);
+        copyText(element.innerText || element.textContent);
+      }
+
+      function showToast() {
+        const toast = document.getElementById("toast");
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 1600);
+      }
+
+      const themeToggle = document.getElementById("themeToggle");
+      const savedTheme = localStorage.getItem("hiro-episode-27-theme");
+
+      if (savedTheme) {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+
+      themeToggle.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme");
+        const next = current === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("hiro-episode-27-theme", next);
+      });
+
+      document.querySelectorAll("#checklist input").forEach((input) => {
+        const key = `hiro-episode-27-checklist-${input.dataset.key}`;
+        input.checked = localStorage.getItem(key) === "true";
+
+        input.addEventListener("change", () => {
+          localStorage.setItem(key, String(input.checked));
+        });
+      });
+    </script>
+  </body>
+</html>
