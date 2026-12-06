@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Everyday Mysteries — Why Does a Spoon Look Bent in Water?</title>
+    <style>
+      :root {
+        --bg: #f7f5ef;
+        --surface: #fffefa;
+        --text: #242424;
+        --muted: #77746e;
+        --line: #e7e2d8;
+        --accent: #f5a524;
+        --soft: #fff3d9;
+        --shadow: 0 8px 30px rgba(0, 0, 0, 0.045);
+      }
+      [data-theme="dark"] {
+        --bg: #191919;
+        --surface: #242424;
+        --text: #f3f0e9;
+        --muted: #aaa69e;
+        --line: #3a3936;
+        --accent: #f5a524;
+        --soft: #382d1b;
+        --shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          Inter,
+          system-ui,
+          -apple-system,
+          sans-serif;
+        line-height: 1.6;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      .container {
+        width: min(900px, calc(100% - 32px));
+        margin: auto;
+      }
+      header {
+        padding: 22px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .header-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .brand {
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+      }
+      .brand span {
+        color: var(--accent);
+      }
+      .theme-btn,
+      .copy-btn {
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--text);
+        border-radius: 9px;
+        padding: 8px 12px;
+        font-size: 12px;
+      }
+      main {
+        padding: 42px 0 70px;
+      }
+      .eyebrow {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+      h1 {
+        font-size: clamp(32px, 6vw, 52px);
+        line-height: 1.12;
+        letter-spacing: -1.8px;
+        margin: 12px 0;
+      }
+      .subtitle {
+        font-size: 17px;
+        color: var(--muted);
+        max-width: 650px;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 22px 0 34px;
+      }
+      .tag {
+        background: var(--soft);
+        border-radius: 30px;
+        padding: 6px 12px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 22px;
+        margin: 18px 0;
+        box-shadow: var(--shadow);
+      }
+      h2 {
+        font-size: 20px;
+        margin: 0 0 14px;
+        letter-spacing: -0.4px;
+      }
+      h3 {
+        font-size: 15px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 8px 0;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .prompt {
+        white-space: pre-wrap;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        padding: 15px;
+        border-radius: 10px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .scene {
+        border-top: 1px solid var(--line);
+        padding: 20px 0;
+      }
+      .scene:first-of-type {
+        border-top: 0;
+      }
+      .scene-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+      .scene-number {
+        font-size: 11px;
+        color: var(--accent);
+        font-weight: 800;
+      }
+      .time {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .scene p {
+        font-size: 13px;
+      }
+      .scene strong {
+        color: var(--text);
+      }
+      .scene-prompt {
+        background: var(--bg);
+        border-radius: 10px;
+        padding: 13px;
+        font-size: 12px;
+        color: var(--muted);
+        margin: 10px 0;
+      }
+      .scene-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .checklist {
+        display: grid;
+        gap: 12px;
+      }
+      .checklist label {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      input[type="checkbox"] {
+        accent-color: var(--accent);
+        margin-top: 4px;
+      }
+      .copy-area {
+        background: var(--bg);
+        padding: 16px;
+        border-radius: 10px;
+        white-space: pre-wrap;
+        font-size: 13px;
+        margin: 10px 0;
+      }
+      .kit-item {
+        border-top: 1px solid var(--line);
+        padding: 14px 0;
+      }
+      .kit-item:first-of-type {
+        border-top: 0;
+      }
+      .kit-label {
+        font-size: 11px;
+        color: var(--muted);
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      a {
+        color: var(--accent);
+        overflow-wrap: anywhere;
+      }
+      footer {
+        text-align: center;
+        color: var(--muted);
+        font-size: 11px;
+        padding: 20px;
+      }
+      .toast {
+        position: fixed;
+        bottom: 22px;
+        left: 50%;
+        transform: translate(-50%, 20px);
+        background: var(--text);
+        color: var(--surface);
+        padding: 10px 16px;
+        border-radius: 9px;
+        font-size: 12px;
+        opacity: 0;
+        transition: 0.2s;
+        pointer-events: none;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+      @media (max-width: 600px) {
+        main {
+          padding-top: 30px;
+        }
+        .panel {
+          padding: 17px;
+        }
+        .section-head {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container header-inner">
+        <div class="brand">SHORT-SCRIPT-STUDIO <span>/ HIRO</span></div>
+        <button class="theme-btn" id="themeToggle">☾ Toggle theme</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="eyebrow">Everyday Mysteries · Episode 29</div>
+      <h1>Why Does a Spoon Look Bent in Water?</h1>
+      <p class="subtitle">
+        A perfectly straight spoon can look broken in a glass of water. Is your
+        brain playing tricks on you?
+      </p>
+      <div class="tags">
+        <span class="tag">EVERYDAY PHYSICS</span>
+        <span class="tag">50–55 SECONDS</span>
+        <span class="tag">6 SCENES</span>
+        <span class="tag">9:16 VERTICAL</span>
+      </div>
+
+      <section class="panel">
+        <h2>01 / Character reference</h2>
+        <p class="muted">
+          Keep Hiro visually consistent across all six scenes.
+        </p>
+        <div class="prompt" id="characterPrompt">
+          Hiro, a minimalist friendly stick figure character. Round white head
+          with a thick black outline, tiny expressive black eyes and a simple
+          mouth, thin black line arms and legs. Minimal clean 2D flat line art.
+          Pale warm cream background (#f7f5ef), amber-orange accent (#F5A524).
+          Simple expressive poses, consistent proportions and character design.
+          No gradients, no shadows, no 3D, no text, no watermark. Vertical 9:16
+          composition.
+        </div>
+        <button class="copy-btn" data-copy="characterPrompt">
+          Copy character prompt
+        </button>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <h2>02 / Scene-by-scene storyboard</h2>
+            <p class="muted">Six scenes · Approx. 50–55 seconds total</p>
+          </div>
+          <span class="tag">IMAGE PROMPTS</span>
+        </div>
+        <div id="scenes"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <h2>03 / Full narration</h2>
+          <button class="copy-btn" data-copy="narration">Copy narration</button>
+        </div>
+        <div class="copy-area" id="narration"></div>
+      </section>
+
+      <section class="panel">
+        <h2>04 / CapCut editing checklist</h2>
+        <p class="muted">Production checklist · 1080 × 1920 · 9:16</p>
+        <div class="checklist" id="checklist">
+          <label
+            ><input type="checkbox" />
+            <span
+              >Create all 6 Hiro illustrations using the same character
+              reference.</span
+            ></label
+          >
+          <label
+            ><input type="checkbox" />
+            <span
+              >Keep the spoon, glass and water visually consistent between
+              scenes.</span
+            ></label
+          >
+          <label
+            ><input type="checkbox" />
+            <span
+              >Use a clear English voice-over with natural pacing (50–55
+              seconds).</span
+            ></label
+          >
+          <label
+            ><input type="checkbox" />
+            <span
+              >Add accurate English subtitles, highlighting key words such as
+              “REFRACTION”.</span
+            ></label
+          >
+          <label
+            ><input type="checkbox" />
+            <span
+              >Use subtle sound effects for the visual shift and the
+              reveal.</span
+            ></label
+          >
+          <label
+            ><input type="checkbox" />
+            <span
+              >Keep transitions clean; avoid excessive effects that distract
+              from the demonstration.</span
+            ></label
+          >
+          <label
+            ><input type="checkbox" />
+            <span
+              >End with a visual callback to the opening spoon shot to encourage
+              looping.</span
+            ></label
+          >
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>05 / Publishing kit</h2>
+        <div class="kit-item">
+          <div class="kit-label">YouTube Shorts / Reels title</div>
+          <div class="copy-area" id="videoTitle">
+            Why Does a Spoon Look Bent in Water? 🥄
+          </div>
+          <button class="copy-btn" data-copy="videoTitle">Copy title</button>
+        </div>
+        <div class="kit-item">
+          <div class="kit-label">Caption</div>
+          <div class="copy-area" id="caption">
+            The spoon isn't broken. The light is bending! 💡 This everyday
+            illusion is caused by refraction — the way light changes direction
+            when it travels between materials like water and air. Look closely
+            next time you put a spoon in a glass! Follow Everyday Mysteries for
+            more surprising science.
+          </div>
+          <button class="copy-btn" data-copy="caption">Copy caption</button>
+        </div>
+        <div class="kit-item">
+          <div class="kit-label">Hashtags</div>
+          <div class="copy-area" id="hashtags">
+            #EverydayMysteries #ScienceExplained #Refraction #OpticalIllusion
+            #Physics #DidYouKnow #Shorts
+          </div>
+          <button class="copy-btn" data-copy="hashtags">Copy hashtags</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>06 / Scientific notes & sources</h2>
+        <p>
+          <strong>Core concept: Refraction.</strong> Light changes direction
+          when it crosses the boundary between materials with different
+          refractive indices, such as water and air.
+        </p>
+        <p>
+          <strong>Why the spoon appears bent:</strong> Light from the submerged
+          part changes direction as it leaves the water. Your eyes and brain
+          interpret the incoming rays as if they had traveled in straight lines,
+          so the underwater part appears displaced from its actual position.
+        </p>
+        <p>
+          <strong>Important nuance:</strong> The spoon itself does not bend or
+          move. The apparent displacement depends on the viewing angle and the
+          path of the light. The glass can also contribute to the overall
+          distortion.
+        </p>
+        <p class="muted">References for fact-checking:</p>
+        <ul class="muted">
+          <li>
+            <a
+              href="https://openstax.org/books/university-physics-volume-3/pages/2-3-images-formed-by-refraction"
+              target="_blank"
+              rel="noopener"
+              >OpenStax — Images Formed by Refraction</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.amnh.org/explore/ology/physics/see-the-light2/refraction"
+              target="_blank"
+              rel="noopener"
+              >American Museum of Natural History — Refraction</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://scied.ucar.edu/activity/refraction-measures-density"
+              target="_blank"
+              rel="noopener"
+              >UCAR Center for Science Education — Measuring Density by Bending
+              Light</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.khanacademy.org/science/grade-7-science/xa9c5124c69e541e2%3Awavess/xa9c5124c69e541e2%3Atransmission-and-refraction/v/refraction-in-a-glass-of-water"
+              target="_blank"
+              rel="noopener"
+              >Khan Academy — Refraction in a Glass of Water</a
+            >
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>EVERYDAY MYSTERIES · HIRO · EPISODE 29</footer>
+    <div class="toast" id="toast">Copied to clipboard!</div>
+
+    <script id="content" type="application/json">
+      {
+        "narration": "Put a spoon in a glass of water. Look closely. Why does it suddenly look bent? Did the spoon change shape? Not at all. The real trick is happening to light. Light travels at different speeds through different materials. When light from the underwater part of the spoon moves from water into air, it changes direction. This is called refraction. Your eyes receive that redirected light, but your brain assumes it traveled in a straight line. So the underwater part appears to be somewhere else — making the spoon look bent right at the water's surface. Take it out, and the illusion disappears. The spoon was straight all along. So next time you see a bent spoon, remember: it's not the spoon. It's the light!",
+        "scenes": [
+          {
+            "time": "00:00–00:07",
+            "name": "The impossible spoon",
+            "voice": "Put a spoon in a glass of water. Look closely. Why does it suddenly look bent?",
+            "visual": "Hiro stands beside a clear drinking glass half-filled with water. A straight metal spoon is partly submerged and appears visibly offset at the waterline. Hiro points at the strange-looking spoon with a surprised expression. The illusion is immediately clear.",
+            "prompt": "Vertical 9:16. Minimalist friendly stick figure Hiro with round white head, thick black outline, tiny expressive eyes, simple mouth and thin line limbs. Hiro stands next to a transparent drinking glass half-filled with water. A straight silver spoon is partly submerged, with its underwater section appearing offset at the waterline. Strong readable visual, cream background #f7f5ef, amber accent #F5A524, flat 2D line art, clean composition, no text, no gradients, no shadows, no 3D, no watermark.",
+            "edit": "Open with a close-up of the spoon. Add a quick push-in toward the apparent bend. Keep the hook visual understandable even without sound."
+          },
+          {
+            "time": "00:07–00:14",
+            "name": "Nothing happened to the spoon",
+            "voice": "Did the spoon change shape? Not at all. The real trick is happening to light.",
+            "visual": "Hiro carefully lifts the spoon out of the glass. It is perfectly straight. Hiro looks from the spoon to the glass, puzzled. Show a quick before-and-after comparison.",
+            "prompt": "Vertical 9:16. Same consistent Hiro character holding a perfectly straight silver spoon above a clear glass of water. Hiro looks curious and slightly surprised. Include a simple visual comparison: spoon inside the glass appears offset, spoon outside the glass is straight. Cream background, amber accent, minimalist 2D flat line art, thick clean outlines, no text, no gradients, no shadows, no 3D, no watermark.",
+            "edit": "Use a simple match cut from the spoon inside the glass to the spoon outside. Briefly hold on the straight spoon."
+          },
+          {
+            "time": "00:14–00:22",
+            "name": "Light changes direction",
+            "voice": "Light travels at different speeds through different materials. When light from the underwater part of the spoon moves from water into air, it changes direction.",
+            "visual": "A simplified educational cutaway of the glass. Thin amber light rays travel from the submerged spoon, cross the water surface and change direction as they enter the air. Hiro watches the ray path.",
+            "prompt": "Vertical 9:16 educational illustration. Same Hiro character beside a large transparent glass containing water and a straight submerged spoon. Show a few clean amber light rays traveling from the underwater spoon, crossing the flat water-air boundary and changing direction as they emerge into air. Clear simple ray diagram, no complicated labels, cream background, amber #F5A524, minimalist 2D line art, no gradients, no shadows, no 3D, no watermark.",
+            "edit": "Animate the light rays appearing one by one. Make the change in direction visible at the water surface."
+          },
+          {
+            "time": "00:22–00:30",
+            "name": "Meet refraction",
+            "voice": "This is called refraction.",
+            "visual": "Hiro gestures toward the bent light ray. The ray is shown changing direction at the boundary between water and air. A clean visual emphasis on the concept.",
+            "prompt": "Vertical 9:16. Same Hiro character presenting a simple physics demonstration. A single amber light ray crosses a horizontal water-air boundary and visibly changes direction. Hiro points toward the turning ray with a confident teaching pose. Leave uncluttered negative space near the top for an editor-added title. Cream background, amber accent, clean minimalist 2D line art, no generated text, no gradients, no shadows, no 3D, no watermark.",
+            "edit": "Add the word REFRACTION as an editor-generated subtitle or title. Use a subtle pop animation, not a dramatic effect."
+          },
+          {
+            "time": "00:30–00:42",
+            "name": "Your brain makes the wrong guess",
+            "voice": "Your eyes receive that redirected light, but your brain assumes it traveled in a straight line. So the underwater part appears to be somewhere else — making the spoon look bent right at the water's surface.",
+            "visual": "Show the real underwater spoon and the redirected light rays reaching Hiro's eye. Add faint dashed extensions of the rays backward to indicate the apparent position of the underwater spoon. The apparent position is visibly offset from the real one.",
+            "prompt": "Vertical 9:16. Clear simplified optics diagram with same Hiro character looking through a transparent glass of water at a straight submerged spoon. Show solid amber light rays bending as they leave water and travel toward Hiro's eye. Add faint dashed amber lines extending backward from the rays to indicate the apparent position of the underwater spoon, visibly displaced from its true position. Keep real spoon and apparent spoon position visually distinguishable. Cream background, minimalist 2D educational line art, no text, no gradients, no shadows, no 3D, no watermark.",
+            "edit": "Use a gentle overlay: solid rays first, then dashed backward extensions. Avoid making the diagram too technical or crowded."
+          },
+          {
+            "time": "00:42–00:54",
+            "name": "The spoon was straight all along",
+            "voice": "Take it out, and the illusion disappears. The spoon was straight all along. So next time you see a bent spoon, remember: it's not the spoon. It's the light!",
+            "visual": "Hiro removes the spoon from the glass and holds it straight beside the glass. Then recreate the opening composition with the spoon dipping into the water for a final loop.",
+            "prompt": "Vertical 9:16. Same Hiro character smiling and holding a perfectly straight silver spoon beside a transparent glass of water. The glass and spoon are clearly visible. Hiro gives a small knowing gesture toward the viewer. Warm cream background, amber accent, friendly minimalist 2D line art, clean framing, no text, no gradients, no shadows, no 3D, no watermark.",
+            "edit": "End on a close-up composition similar to Scene 1. Cut back to the opening shot for a seamless loop."
+          }
+        ]
+      }
+    </script>
+
+    <script>
+      const data = JSON.parse(document.getElementById("content").textContent);
+      const sceneRoot = document.getElementById("scenes");
+      const narration = document.getElementById("narration");
+      const toast = document.getElementById("toast");
+
+      narration.textContent = data.narration;
+
+      data.scenes.forEach((scene, index) => {
+        const article = document.createElement("article");
+        article.className = "scene";
+
+        const top = document.createElement("div");
+        top.className = "scene-top";
+
+        const number = document.createElement("span");
+        number.className = "scene-number";
+        number.textContent = `SCENE ${String(index + 1).padStart(2, "0")} · ${scene.name}`;
+
+        const time = document.createElement("span");
+        time.className = "time";
+        time.textContent = scene.time;
+        top.append(number, time);
+
+        const voiceTitle = document.createElement("h3");
+        voiceTitle.textContent = "Voice-over";
+
+        const voice = document.createElement("p");
+        voice.textContent = scene.voice;
+
+        const visualTitle = document.createElement("h3");
+        visualTitle.textContent = "Visual direction";
+
+        const visual = document.createElement("p");
+        visual.className = "muted";
+        visual.textContent = scene.visual;
+
+        const promptTitle = document.createElement("h3");
+        promptTitle.textContent = "Image generation prompt";
+
+        const prompt = document.createElement("div");
+        prompt.className = "scene-prompt";
+        prompt.textContent = scene.prompt;
+
+        const editTitle = document.createElement("h3");
+        editTitle.textContent = "Editing direction";
+
+        const edit = document.createElement("p");
+        edit.className = "muted";
+        edit.textContent = scene.edit;
+
+        const actions = document.createElement("div");
+        actions.className = "scene-actions";
+
+        const copyPrompt = document.createElement("button");
+        copyPrompt.className = "copy-btn";
+        copyPrompt.textContent = "Copy image prompt";
+        copyPrompt.addEventListener("click", () => copyText(scene.prompt));
+
+        const copyVoice = document.createElement("button");
+        copyVoice.className = "copy-btn";
+        copyVoice.textContent = "Copy voice-over";
+        copyVoice.addEventListener("click", () => copyText(scene.voice));
+
+        actions.append(copyPrompt, copyVoice);
+        article.append(
+          top,
+          voiceTitle,
+          voice,
+          visualTitle,
+          visual,
+          promptTitle,
+          prompt,
+          editTitle,
+          edit,
+          actions,
+        );
+        sceneRoot.appendChild(article);
+      });
+
+      async function copyText(value) {
+        try {
+          await navigator.clipboard.writeText(value);
+          showToast("Copied to clipboard!");
+        } catch {
+          showToast("Clipboard unavailable. Please copy manually.");
+        }
+      }
+
+      document.querySelectorAll("[data-copy]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const target = document.getElementById(button.dataset.copy);
+          copyText(target.innerText || target.textContent);
+        });
+      });
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(window.toastTimer);
+        window.toastTimer = setTimeout(
+          () => toast.classList.remove("show"),
+          1800,
+        );
+      }
+
+      // Theme persistence
+      const themeKey = "hiro-episode-29-theme";
+      const themeToggle = document.getElementById("themeToggle");
+      const savedTheme = localStorage.getItem(themeKey);
+      if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+
+      themeToggle.addEventListener("click", () => {
+        const current = document.documentElement.dataset.theme;
+        const next = current === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem(themeKey, next);
+      });
+
+      // Checklist persistence
+      const checklistKey = "hiro-episode-29-checklist";
+      const checklist = document.querySelectorAll(
+        '#checklist input[type="checkbox"]',
+      );
+      checklist.forEach((checkbox, index) => {
+        checkbox.checked =
+          localStorage.getItem(`${checklistKey}-${index}`) === "true";
+        checkbox.addEventListener("change", () => {
+          localStorage.setItem(`${checklistKey}-${index}`, checkbox.checked);
+        });
+      });
+    </script>
+  </body>
+</html>
