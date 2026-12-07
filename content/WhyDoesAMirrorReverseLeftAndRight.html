@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Everyday Mysteries — Why Does a Mirror Reverse Left and Right?
+    </title>
+    <style>
+      :root {
+        --bg: #f7f5ef;
+        --surface: #fffefa;
+        --text: #242424;
+        --muted: #77746e;
+        --line: #e7e2d8;
+        --accent: #f5a524;
+        --soft: #fff3d9;
+        --shadow: 0 8px 30px rgba(0, 0, 0, 0.045);
+      }
+      [data-theme="dark"] {
+        --bg: #191919;
+        --surface: #242424;
+        --text: #f3f0e9;
+        --muted: #aaa69e;
+        --line: #3a3936;
+        --accent: #f5a524;
+        --soft: #382d1b;
+        --shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          Inter,
+          system-ui,
+          -apple-system,
+          sans-serif;
+        line-height: 1.6;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      .container {
+        width: min(900px, calc(100% - 32px));
+        margin: auto;
+      }
+      header {
+        padding: 22px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .header-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .brand {
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+      }
+      .brand span {
+        color: var(--accent);
+      }
+      .theme-btn,
+      .copy-btn {
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--text);
+        border-radius: 9px;
+        padding: 8px 12px;
+        font-size: 12px;
+      }
+      main {
+        padding: 42px 0 70px;
+      }
+      .eyebrow {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+      h1 {
+        font-size: clamp(32px, 6vw, 52px);
+        line-height: 1.12;
+        letter-spacing: -1.8px;
+        margin: 12px 0;
+      }
+      .subtitle {
+        font-size: 17px;
+        color: var(--muted);
+        max-width: 650px;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 22px 0 34px;
+      }
+      .tag {
+        background: var(--soft);
+        border-radius: 30px;
+        padding: 6px 12px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 22px;
+        margin: 18px 0;
+        box-shadow: var(--shadow);
+      }
+      h2 {
+        font-size: 20px;
+        margin: 0 0 14px;
+        letter-spacing: -0.4px;
+      }
+      h3 {
+        font-size: 15px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 8px 0;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .prompt {
+        white-space: pre-wrap;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        padding: 15px;
+        border-radius: 10px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .scene {
+        border-top: 1px solid var(--line);
+        padding: 20px 0;
+      }
+      .scene:first-of-type {
+        border-top: 0;
+      }
+      .scene-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+      .scene-number {
+        font-size: 11px;
+        color: var(--accent);
+        font-weight: 800;
+      }
+      .time {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .scene p {
+        font-size: 13px;
+      }
+      .scene-prompt {
+        background: var(--bg);
+        border-radius: 10px;
+        padding: 13px;
+        font-size: 12px;
+        color: var(--muted);
+        margin: 10px 0;
+      }
+      .scene-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .checklist {
+        display: grid;
+        gap: 12px;
+      }
+      .checklist label {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      input[type="checkbox"] {
+        accent-color: var(--accent);
+        margin-top: 4px;
+      }
+      .copy-area {
+        background: var(--bg);
+        padding: 16px;
+        border-radius: 10px;
+        white-space: pre-wrap;
+        font-size: 13px;
+        margin: 10px 0;
+      }
+      .kit-item {
+        border-top: 1px solid var(--line);
+        padding: 14px 0;
+      }
+      .kit-item:first-of-type {
+        border-top: 0;
+      }
+      .kit-label {
+        font-size: 11px;
+        color: var(--muted);
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      a {
+        color: var(--accent);
+        overflow-wrap: anywhere;
+      }
+      footer {
+        text-align: center;
+        color: var(--muted);
+        font-size: 11px;
+        padding: 20px;
+      }
+      .toast {
+        position: fixed;
+        bottom: 22px;
+        left: 50%;
+        transform: translate(-50%, 20px);
+        background: var(--text);
+        color: var(--surface);
+        padding: 10px 16px;
+        border-radius: 9px;
+        font-size: 12px;
+        opacity: 0;
+        transition: 0.2s;
+        pointer-events: none;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+      @media (max-width: 600px) {
+        main {
+          padding-top: 30px;
+        }
+        .panel {
+          padding: 17px;
+        }
+        .section-head {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container header-inner">
+        <div class="brand">SHORT-SCRIPT-STUDIO <span>/ HIRO</span></div>
+        <button class="theme-btn" id="themeToggle">☾ Toggle theme</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="eyebrow">Everyday Mysteries · Episode 30</div>
+      <h1>Why Does a Mirror Reverse Left and Right?</h1>
+      <p class="subtitle">
+        Your reflection seems to swap your left and right sides. But mirrors are
+        hiding a much stranger trick.
+      </p>
+
+      <div class="tags">
+        <span class="tag">EVERYDAY PHYSICS</span>
+        <span class="tag">50–55 SECONDS</span>
+        <span class="tag">6 SCENES</span>
+        <span class="tag">9:16 VERTICAL</span>
+      </div>
+
+      <section class="panel">
+        <h2>01 / Character reference</h2>
+        <p class="muted">
+          Keep Hiro visually consistent across all six scenes.
+        </p>
+        <div class="prompt" id="characterPrompt">
+          Hiro, a minimalist friendly stick figure character. Round white head
+          with a thick black outline, tiny expressive black eyes and a simple
+          mouth, thin black line arms and legs. Minimal clean 2D flat line art.
+          Pale warm cream background (#f7f5ef), amber-orange accent (#F5A524).
+          Simple expressive poses, consistent proportions and character design.
+          No gradients, no shadows, no 3D, no text, no watermark. Vertical 9:16
+          composition.
+        </div>
+        <button class="copy-btn" data-copy="characterPrompt">
+          Copy character prompt
+        </button>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <h2>02 / Scene-by-scene storyboard</h2>
+            <p class="muted">Six scenes · Approx. 50–55 seconds total</p>
+          </div>
+          <span class="tag">IMAGE PROMPTS</span>
+        </div>
+        <div id="scenes"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <h2>03 / Full narration</h2>
+          <button class="copy-btn" data-copy="narration">Copy narration</button>
+        </div>
+        <div class="copy-area" id="narration"></div>
+      </section>
+
+      <section class="panel">
+        <h2>04 / CapCut editing checklist</h2>
+        <p class="muted">Production checklist · 1080 × 1920 · 9:16</p>
+        <div class="checklist" id="checklist">
+          <label
+            ><input type="checkbox" /><span
+              >Create all 6 Hiro illustrations using the same character
+              reference.</span
+            ></label
+          >
+          <label
+            ><input type="checkbox" /><span
+              >Keep the mirror and Hiro's position consistent across the
+              scenes.</span
+            ></label
+          >
+          <label
+            ><input type="checkbox" /><span
+              >Use a clear English voice-over with natural pacing (50–55
+              seconds).</span
+            ></label
+          >
+          <label
+            ><input type="checkbox" /><span
+              >Add accurate English subtitles and highlight “FRONT TO
+              BACK”.</span
+            ></label
+          >
+          <label
+            ><input type="checkbox" /><span
+              >Use a subtle sound effect when Hiro raises a hand and the
+              reflection copies it.</span
+            ></label
+          >
+          <label
+            ><input type="checkbox" /><span
+              >Make the front-to-back explanation visually clear with arrows or
+              a simple diagram.</span
+            ></label
+          >
+          <label
+            ><input type="checkbox" /><span
+              >End with a visual callback to the opening mirror shot for a
+              seamless loop.</span
+            ></label
+          >
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>05 / Publishing kit</h2>
+
+        <div class="kit-item">
+          <div class="kit-label">YouTube Shorts / Reels title</div>
+          <div class="copy-area" id="videoTitle">
+            Why Do Mirrors Reverse Left and Right? 🪞
+          </div>
+          <button class="copy-btn" data-copy="videoTitle">Copy title</button>
+        </div>
+
+        <div class="kit-item">
+          <div class="kit-label">Caption</div>
+          <div class="copy-area" id="caption">
+            Mirrors don't actually swap left and right. They reverse front and
+            back! Your brain interprets the reflection as if another person were
+            standing in front of you — and that's where the illusion begins. The
+            next time you look in a mirror, remember: it's not doing what you
+            think! Follow Everyday Mysteries for more surprising science.
+          </div>
+          <button class="copy-btn" data-copy="caption">Copy caption</button>
+        </div>
+
+        <div class="kit-item">
+          <div class="kit-label">Hashtags</div>
+          <div class="copy-area" id="hashtags">
+            #EverydayMysteries #MirrorReflection #PhysicsExplained #ScienceFacts
+            #Optics #DidYouKnow #Shorts
+          </div>
+          <button class="copy-btn" data-copy="hashtags">Copy hashtags</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>06 / Scientific notes & sources</h2>
+        <p>
+          <strong>Core concept: Reflection in a plane mirror.</strong> Light
+          from an object reflects off a flat mirror and travels toward your
+          eyes. Your brain perceives the reflected rays as coming from an image
+          behind the mirror.
+        </p>
+        <p>
+          <strong>What is actually reversed?</strong> A plane mirror reverses
+          the direction perpendicular to its surface — the front-to-back
+          direction. It does not literally exchange the object's left and right
+          sides or its top and bottom.
+        </p>
+        <p>
+          <strong>Why does it look like left and right are swapped?</strong>
+          When you imagine turning around to occupy the reflection's position,
+          you mentally rotate the person. That comparison makes the reflection
+          seem left-right reversed.
+        </p>
+        <p>
+          <strong>Visual demonstration:</strong> Hiro raises the right hand. The
+          reflection raises the hand on the opposite side from the viewer's
+          perspective. Then show an arrow pointing toward the mirror: its
+          reflected arrow points back toward Hiro.
+        </p>
+        <p class="muted">References for fact-checking:</p>
+        <ul class="muted">
+          <li>
+            <a
+              href="https://phys.libretexts.org/Courses/Fresno_City_College/Physics%3A_A_Foundation_for_Scientists_and_Engineers/32%3A_Images/32.01%3A_Images_and_Plane_Mirrors"
+              target="_blank"
+              rel="noopener"
+              >Physics LibreTexts — Images and Plane Mirrors</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.wtamu.edu/~cbaird/sq/2013/01/05/why-do-mirrors-flip-left-to-right-and-not-up-to-down/index.html"
+              target="_blank"
+              rel="noopener"
+              >West Texas A&M University — Why Do Mirrors Flip Left to Right?</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://spark.iop.org/collections/reflection-and-refraction-physics-narrative"
+              target="_blank"
+              rel="noopener"
+              >IOP Spark — Reflection and Refraction</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.cambridge.org/core/journals/philosophy/article/abs/why-do-mirrors-reverse-leftright-and-not-updown/E4C820FE09350D327613FECBDF817E9D"
+              target="_blank"
+              rel="noopener"
+              >Cambridge University Press — Why Do Mirrors Reverse
+              Left/Right?</a
+            >
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>EVERYDAY MYSTERIES · HIRO · EPISODE 30</footer>
+    <div class="toast" id="toast">Copied to clipboard!</div>
+
+    <script id="content" type="application/json">
+      {
+        "narration": "Look in a mirror and raise your right hand. Your reflection seems to raise its left. So why does a mirror swap left and right, but not up and down? Here's the twist: it doesn't actually swap left and right at all. A flat mirror reverses the direction going in and out of its surface — front to back. Light from you bounces off the mirror and travels back to your eyes, creating an image that appears behind the glass. But when you imagine turning around to stand where your reflection is, you mentally rotate yourself. That's what makes left and right seem reversed. Try pointing your finger straight at the mirror. Your reflection points straight back at you. The mirror isn't switching sides. It's reversing depth. Strange, right?",
+        "scenes": [
+          {
+            "time": "00:00–00:08",
+            "name": "The mirror mystery",
+            "voice": "Look in a mirror and raise your right hand. Your reflection seems to raise its left. So why does a mirror swap left and right, but not up and down?",
+            "visual": "Hiro stands in front of a tall mirror and raises one hand. The reflection raises the corresponding hand on the opposite side from the viewer's perspective. Hiro looks confused.",
+            "prompt": "Vertical 9:16. Minimalist friendly stick figure Hiro with round white head, thick black outline, tiny expressive eyes and simple mouth, thin black line arms and legs. Hiro stands directly in front of a large simple vertical mirror and raises one hand. The mirror reflection copies the pose, appearing to raise the opposite-side hand from the viewer's perspective. Clear visual symmetry, warm cream background #f7f5ef, amber-orange accent #F5A524, flat 2D line art, no text, no gradients, no shadows, no 3D, no watermark.",
+            "edit": "Start with a close-up of Hiro raising one hand. Reveal the reflection immediately. Add a small pause so viewers can notice the apparent reversal."
+          },
+          {
+            "time": "00:08–00:15",
+            "name": "The surprising answer",
+            "voice": "Here's the twist: it doesn't actually swap left and right at all.",
+            "visual": "Hiro looks from one hand to the reflection, then turns toward the viewer with a surprised expression. A simple graphic emphasizes that the common explanation is misleading.",
+            "prompt": "Vertical 9:16. Same consistent minimalist Hiro character standing beside a tall mirror. Hiro looks puzzled, one hand raised, then gestures toward the mirror as if correcting a misconception. The reflection is clearly visible. Friendly educational mood, warm cream background, amber accent, flat 2D line art, no generated text, no gradients, no shadows, no 3D, no watermark.",
+            "edit": "Use a quick zoom toward Hiro's surprised face. Add editor-generated subtitle: “NOT LEFT AND RIGHT!”"
+          },
+          {
+            "time": "00:15–00:24",
+            "name": "What the mirror really reverses",
+            "voice": "A flat mirror reverses the direction going in and out of its surface — front to back.",
+            "visual": "A simple top-down diagram shows Hiro facing a mirror. An amber arrow pointing toward the mirror is reflected as an arrow pointing back toward Hiro. The left-right and up-down directions remain unchanged.",
+            "prompt": "Vertical 9:16 educational diagram with same Hiro character standing in front of a large vertical flat mirror. Show one clear amber arrow extending from Hiro toward the mirror, then a reflected arrow pointing back toward Hiro. Include subtle axis indicators for left-right and up-down that remain unchanged, but keep the front-to-back arrow as the main focus. Cream background, amber #F5A524, clean minimalist 2D line art, no labels or text, no gradients, no shadows, no 3D, no watermark.",
+            "edit": "Animate the arrow traveling toward the mirror and bouncing back. Add a simple editor subtitle: “FRONT ↔ BACK”."
+          },
+          {
+            "time": "00:24–00:33",
+            "name": "How your reflection appears",
+            "voice": "Light from you bounces off the mirror and travels back to your eyes, creating an image that appears behind the glass.",
+            "visual": "Hiro stands in front of a mirror. A few simple light rays travel from Hiro toward the mirror and reflect toward Hiro's eyes. A faint virtual copy of Hiro appears behind the mirror.",
+            "prompt": "Vertical 9:16. Same minimalist Hiro character in front of a large flat mirror. Show a few thin amber light rays traveling from Hiro toward the mirror and reflecting toward Hiro's eyes. Behind the mirror, show a faint transparent-looking virtual image of Hiro at an equal apparent distance. Make the diagram easy to understand, not overly technical. Cream background, amber accents, clean 2D line art, no text, no gradients, no shadows, no 3D, no watermark.",
+            "edit": "Bring in the light rays gradually. Fade in the faint image behind the mirror to show where the reflection appears to be."
+          },
+          {
+            "time": "00:33–00:44",
+            "name": "Your brain adds the twist",
+            "voice": "But when you imagine turning around to stand where your reflection is, you mentally rotate yourself. That's what makes left and right seem reversed.",
+            "visual": "Hiro imagines walking around and turning 180 degrees to face the same direction as the reflection. A simple curved arrow indicates the imagined rotation. The apparent left-right swap becomes understandable.",
+            "prompt": "Vertical 9:16. Same Hiro character and mirror. Show a visual thought sequence: Hiro faces the mirror, then a faint imagined duplicate rotates 180 degrees as if turning around to stand in the reflection's position. Use one simple curved amber arrow to indicate the imagined turn. Keep the actual mirror reflection visible for context. Minimalist flat 2D line art, warm cream background, no text, no gradients, no shadows, no 3D, no watermark.",
+            "edit": "Use a simple rotation transition or two-step pose change. Avoid a complicated 3D effect; the idea should remain instantly readable."
+          },
+          {
+            "time": "00:44–00:54",
+            "name": "Try the arrow test",
+            "voice": "Try pointing your finger straight at the mirror. Your reflection points straight back at you. The mirror isn't switching sides. It's reversing depth. Strange, right?",
+            "visual": "Hiro points one finger directly toward the mirror. The reflection points back toward Hiro. Hiro smiles as the camera returns to the original mirror composition.",
+            "prompt": "Vertical 9:16. Same Hiro character standing in front of a simple full-height mirror. Hiro points one finger straight toward the mirror, and the reflection points straight back toward Hiro. Clear visual direction, friendly satisfied expression, warm cream background, amber-orange accent, minimalist 2D flat line art, no text, no gradients, no shadows, no 3D, no watermark.",
+            "edit": "Hold briefly on the pointing demonstration. Finish with the same framing as Scene 1 so the video can loop naturally."
+          }
+        ]
+      }
+    </script>
+
+    <script>
+      const data = JSON.parse(document.getElementById("content").textContent);
+      const sceneRoot = document.getElementById("scenes");
+      const narration = document.getElementById("narration");
+      const toast = document.getElementById("toast");
+
+      narration.textContent = data.narration;
+
+      data.scenes.forEach((scene, index) => {
+        const article = document.createElement("article");
+        article.className = "scene";
+
+        const top = document.createElement("div");
+        top.className = "scene-top";
+
+        const number = document.createElement("span");
+        number.className = "scene-number";
+        number.textContent = `SCENE ${String(index + 1).padStart(2, "0")} · ${scene.name}`;
+
+        const time = document.createElement("span");
+        time.className = "time";
+        time.textContent = scene.time;
+        top.append(number, time);
+
+        const voiceTitle = document.createElement("h3");
+        voiceTitle.textContent = "Voice-over";
+
+        const voice = document.createElement("p");
+        voice.textContent = scene.voice;
+
+        const visualTitle = document.createElement("h3");
+        visualTitle.textContent = "Visual direction";
+
+        const visual = document.createElement("p");
+        visual.className = "muted";
+        visual.textContent = scene.visual;
+
+        const promptTitle = document.createElement("h3");
+        promptTitle.textContent = "Image generation prompt";
+
+        const prompt = document.createElement("div");
+        prompt.className = "scene-prompt";
+        prompt.textContent = scene.prompt;
+
+        const editTitle = document.createElement("h3");
+        editTitle.textContent = "Editing direction";
+
+        const edit = document.createElement("p");
+        edit.className = "muted";
+        edit.textContent = scene.edit;
+
+        const actions = document.createElement("div");
+        actions.className = "scene-actions";
+
+        const copyPrompt = document.createElement("button");
+        copyPrompt.className = "copy-btn";
+        copyPrompt.textContent = "Copy image prompt";
+        copyPrompt.addEventListener("click", () => copyText(scene.prompt));
+
+        const copyVoice = document.createElement("button");
+        copyVoice.className = "copy-btn";
+        copyVoice.textContent = "Copy voice-over";
+        copyVoice.addEventListener("click", () => copyText(scene.voice));
+
+        actions.append(copyPrompt, copyVoice);
+        article.append(
+          top,
+          voiceTitle,
+          voice,
+          visualTitle,
+          visual,
+          promptTitle,
+          prompt,
+          editTitle,
+          edit,
+          actions,
+        );
+        sceneRoot.appendChild(article);
+      });
+
+      async function copyText(value) {
+        try {
+          await navigator.clipboard.writeText(value);
+          showToast("Copied to clipboard!");
+        } catch {
+          showToast("Clipboard unavailable. Please copy manually.");
+        }
+      }
+
+      document.querySelectorAll("[data-copy]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const target = document.getElementById(button.dataset.copy);
+          copyText(target.innerText || target.textContent);
+        });
+      });
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(window.toastTimer);
+        window.toastTimer = setTimeout(
+          () => toast.classList.remove("show"),
+          1800,
+        );
+      }
+
+      // Theme persistence
+      const themeKey = "hiro-episode-30-theme";
+      const themeToggle = document.getElementById("themeToggle");
+      const savedTheme = localStorage.getItem(themeKey);
+
+      if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+
+      themeToggle.addEventListener("click", () => {
+        const current = document.documentElement.dataset.theme;
+        const next = current === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem(themeKey, next);
+      });
+
+      // Checklist persistence
+      const checklistKey = "hiro-episode-30-checklist";
+      const checklist = document.querySelectorAll(
+        '#checklist input[type="checkbox"]',
+      );
+
+      checklist.forEach((checkbox, index) => {
+        checkbox.checked =
+          localStorage.getItem(`${checklistKey}-${index}`) === "true";
+        checkbox.addEventListener("change", () => {
+          localStorage.setItem(`${checklistKey}-${index}`, checkbox.checked);
+        });
+      });
+    </script>
+  </body>
+</html>
