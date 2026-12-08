@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Everyday Mysteries — Why Does Your Shadow Change Length?</title>
+    <style>
+      :root {
+        --bg: #f7f5ef;
+        --surface: #fffefa;
+        --text: #242424;
+        --muted: #77746e;
+        --line: #e7e2d8;
+        --accent: #f5a524;
+        --soft: #fff3d9;
+        --shadow: 0 8px 30px rgba(0, 0, 0, 0.045);
+      }
+      [data-theme="dark"] {
+        --bg: #191919;
+        --surface: #242424;
+        --text: #f3f0e9;
+        --muted: #aaa69e;
+        --line: #3a3936;
+        --accent: #f5a524;
+        --soft: #382d1b;
+        --shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          Inter,
+          system-ui,
+          -apple-system,
+          sans-serif;
+        line-height: 1.6;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      .container {
+        width: min(900px, calc(100% - 32px));
+        margin: auto;
+      }
+      header {
+        padding: 22px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .header-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .brand {
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+      }
+      .brand span {
+        color: var(--accent);
+      }
+      .theme-btn,
+      .copy-btn {
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--text);
+        border-radius: 9px;
+        padding: 8px 12px;
+        font-size: 12px;
+      }
+      main {
+        padding: 42px 0 70px;
+      }
+      .eyebrow {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+      h1 {
+        font-size: clamp(32px, 6vw, 52px);
+        line-height: 1.12;
+        letter-spacing: -1.8px;
+        margin: 12px 0;
+      }
+      .subtitle {
+        font-size: 17px;
+        color: var(--muted);
+        max-width: 650px;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 22px 0 34px;
+      }
+      .tag {
+        background: var(--soft);
+        border-radius: 30px;
+        padding: 6px 12px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 22px;
+        margin: 18px 0;
+        box-shadow: var(--shadow);
+      }
+      h2 {
+        font-size: 20px;
+        margin: 0 0 14px;
+        letter-spacing: -0.4px;
+      }
+      h3 {
+        font-size: 15px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 8px 0;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .prompt {
+        white-space: pre-wrap;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        padding: 15px;
+        border-radius: 10px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .scene {
+        border-top: 1px solid var(--line);
+        padding: 20px 0;
+      }
+      .scene:first-of-type {
+        border-top: 0;
+      }
+      .scene-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+      .scene-number {
+        font-size: 11px;
+        color: var(--accent);
+        font-weight: 800;
+      }
+      .time {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .scene p {
+        font-size: 13px;
+      }
+      .scene-prompt {
+        background: var(--bg);
+        border-radius: 10px;
+        padding: 13px;
+        font-size: 12px;
+        color: var(--muted);
+        margin: 10px 0;
+      }
+      .scene-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .checklist {
+        display: grid;
+        gap: 12px;
+      }
+      .checklist label {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      input[type="checkbox"] {
+        accent-color: var(--accent);
+        margin-top: 4px;
+      }
+      .copy-area {
+        background: var(--bg);
+        padding: 16px;
+        border-radius: 10px;
+        white-space: pre-wrap;
+        font-size: 13px;
+        margin: 10px 0;
+      }
+      .kit-item {
+        border-top: 1px solid var(--line);
+        padding: 14px 0;
+      }
+      .kit-item:first-of-type {
+        border-top: 0;
+      }
+      .kit-label {
+        font-size: 11px;
+        color: var(--muted);
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      a {
+        color: var(--accent);
+        overflow-wrap: anywhere;
+      }
+      footer {
+        text-align: center;
+        color: var(--muted);
+        font-size: 11px;
+        padding: 20px;
+      }
+      .toast {
+        position: fixed;
+        bottom: 22px;
+        left: 50%;
+        transform: translate(-50%, 20px);
+        background: var(--text);
+        color: var(--surface);
+        padding: 10px 16px;
+        border-radius: 9px;
+        font-size: 12px;
+        opacity: 0;
+        transition: 0.2s;
+        pointer-events: none;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+      @media (max-width: 600px) {
+        main {
+          padding-top: 30px;
+        }
+        .panel {
+          padding: 17px;
+        }
+        .section-head {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container header-inner">
+        <div class="brand">SHORT-SCRIPT-STUDIO <span>/ HIRO</span></div>
+        <button class="theme-btn" id="themeToggle">☾ Toggle theme</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="eyebrow">Everyday Mysteries · Episode 31</div>
+      <h1>Why Does Your Shadow Change Length During the Day?</h1>
+      <p class="subtitle">
+        You stay the same height, but your shadow can stretch across the ground
+        or almost disappear. What's changing?
+      </p>
+
+      <div class="tags">
+        <span class="tag">EVERYDAY SCIENCE</span>
+        <span class="tag">50–55 SECONDS</span>
+        <span class="tag">6 SCENES</span>
+        <span class="tag">9:16 VERTICAL</span>
+      </div>
+
+      <section class="panel">
+        <h2>01 / Character reference</h2>
+        <p class="muted">
+          Keep Hiro visually consistent across all six scenes.
+        </p>
+        <div class="prompt" id="characterPrompt">
+          Hiro, a minimalist friendly stick figure character. Round white head
+          with a thick black outline, tiny expressive black eyes and a simple
+          mouth, thin black line arms and legs. Minimal clean 2D flat line art.
+          Pale warm cream background (#f7f5ef), amber-orange accent (#F5A524).
+          Simple expressive poses, consistent proportions and character design.
+          No gradients, no shadows on the character, no 3D, no text, no
+          watermark. Vertical 9:16 composition.
+        </div>
+        <button class="copy-btn" data-copy="characterPrompt">
+          Copy character prompt
+        </button>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <h2>02 / Scene-by-scene storyboard</h2>
+            <p class="muted">Six scenes · Approx. 50–55 seconds total</p>
+          </div>
+          <span class="tag">IMAGE PROMPTS</span>
+        </div>
+        <div id="scenes"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <h2>03 / Full narration</h2>
+          <button class="copy-btn" data-copy="narration">Copy narration</button>
+        </div>
+        <div class="copy-area" id="narration"></div>
+      </section>
+
+      <section class="panel">
+        <h2>04 / CapCut editing checklist</h2>
+        <p class="muted">Production checklist · 1080 × 1920 · 9:16</p>
+        <div class="checklist" id="checklist">
+          <label
+            ><input type="checkbox" /><span
+              >Create all 6 Hiro illustrations using the same character
+              reference.</span
+            ></label
+          >
+          <label
+            ><input type="checkbox" /><span
+              >Keep Hiro's height and position consistent when comparing shadow
+              lengths.</span
+            ></label
+          >
+          <label
+            ><input type="checkbox" /><span
+              >Show three distinct lighting angles: low morning Sun, higher
+              midday Sun, low afternoon Sun.</span
+            ></label
+          >
+          <label
+            ><input type="checkbox" /><span
+              >Use a clear English voice-over with natural pacing (50–55
+              seconds).</span
+            ></label
+          >
+          <label
+            ><input type="checkbox" /><span
+              >Add English subtitles and emphasize “LOW SUN” and “HIGH
+              SUN”.</span
+            ></label
+          >
+          <label
+            ><input type="checkbox" /><span
+              >Use simple animated arrows to show sunlight direction and shadow
+              direction.</span
+            ></label
+          >
+          <label
+            ><input type="checkbox" /><span
+              >End with a callback to the opening long-shadow shot for a
+              seamless loop.</span
+            ></label
+          >
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>05 / Publishing kit</h2>
+        <div class="kit-item">
+          <div class="kit-label">YouTube Shorts / Reels title</div>
+          <div class="copy-area" id="videoTitle">
+            Why Does Your Shadow Change Size? ☀️
+          </div>
+          <button class="copy-btn" data-copy="videoTitle">Copy title</button>
+        </div>
+        <div class="kit-item">
+          <div class="kit-label">Caption</div>
+          <div class="copy-area" id="caption">
+            Your shadow can be longer than you in the morning — and much shorter
+            around midday. The secret? The angle of sunlight. When the Sun
+            appears low in the sky, your shadow stretches out. When it appears
+            higher, your shadow gets shorter. You haven't changed. The light
+            has! Follow Everyday Mysteries for more surprising science.
+          </div>
+          <button class="copy-btn" data-copy="caption">Copy caption</button>
+        </div>
+        <div class="kit-item">
+          <div class="kit-label">Hashtags</div>
+          <div class="copy-area" id="hashtags">
+            #EverydayMysteries #ShadowScience #Sunlight #EarthScience
+            #ScienceExplained #DidYouKnow #Shorts
+          </div>
+          <button class="copy-btn" data-copy="hashtags">Copy hashtags</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>06 / Scientific notes & sources</h2>
+        <p>
+          <strong>Core concept: Sun angle and shadow length.</strong> A shadow
+          forms when an object blocks light. Its length depends on the angle at
+          which sunlight reaches the object and the ground.
+        </p>
+        <p>
+          <strong>When the Sun appears low:</strong> Sunlight arrives at a
+          shallow angle, creating a longer shadow.
+        </p>
+        <p>
+          <strong>When the Sun appears higher:</strong> Sunlight arrives at a
+          steeper angle, creating a shorter shadow. Around local solar noon, the
+          Sun reaches its highest point for that day, so the shadow is generally
+          shortest.
+        </p>
+        <p>
+          <strong>Why does the Sun appear to move?</strong> Earth's rotation
+          makes the Sun appear to travel across the sky. The Sun's apparent
+          position changes, so the direction and length of shadows change too.
+        </p>
+        <p>
+          <strong>Important nuance:</strong> Solar noon is not always 12:00 on
+          the clock. The Sun is not directly overhead everywhere, so shadows may
+          not disappear at midday.
+        </p>
+        <p class="muted">References for fact-checking:</p>
+        <ul class="muted">
+          <li>
+            <a
+              href="https://www.schoolsobservatory.org/things-to-do/why-do-shadows-change-over-time"
+              target="_blank"
+              rel="noopener"
+              >The Schools' Observatory — Why Do Shadows Change Over Time?</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://scied.ucar.edu/activity/sunshine-shadows"
+              target="_blank"
+              rel="noopener"
+              >UCAR Center for Science Education — Sunshine and Shadows</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.nsta.org/lesson-plan/me-and-my-shadow"
+              target="_blank"
+              rel="noopener"
+              >National Science Teaching Association — Me and My Shadow</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.nsta.org/science-and-children/science-and-children-novemberdecember-2022/q-do-you-have-activity-daily-and"
+              target="_blank"
+              rel="noopener"
+              >NSTA — Daily and Seasonal Patterns of Shadows</a
+            >
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>EVERYDAY MYSTERIES · HIRO · EPISODE 31</footer>
+    <div class="toast" id="toast">Copied to clipboard!</div>
+
+    <script id="content" type="application/json">
+      {
+        "narration": "Have you ever noticed your shadow changing size? In the morning, it can stretch way across the ground. Around midday, it becomes much shorter. Then, in the afternoon, it grows long again. But you haven't changed at all. So what's happening? It's all about the Sun's angle. When the Sun appears low in the sky, its light hits you at a shallow angle, creating a long shadow. As the Sun appears higher, the light hits more steeply, making your shadow shorter. Around solar noon, it's usually at its shortest. Then the Sun appears lower again, and your shadow stretches out in the opposite direction. The surprising part? It's Earth's rotation making the Sun appear to move across the sky. Your shadow is basically following the light!",
+        "scenes": [
+          {
+            "time": "00:00–00:08",
+            "name": "The giant shadow",
+            "voice": "Have you ever noticed your shadow changing size? In the morning, it can stretch way across the ground.",
+            "visual": "Hiro stands outside in morning sunlight. A very long shadow stretches far across the ground. Hiro looks down and seems surprised by how long it is.",
+            "prompt": "Vertical 9:16. Minimalist friendly stick figure Hiro with round white head, thick black outline, tiny expressive eyes and simple mouth, thin black line arms and legs. Hiro stands on a simple outdoor ground plane under a low morning Sun. A very long, clearly visible shadow stretches far away from Hiro across the ground. Hiro looks surprised and points at the shadow. Warm cream background #f7f5ef, amber-orange Sun #F5A524, flat 2D line art, clean composition, no text, no gradients, no 3D, no watermark.",
+            "edit": "Open with a wide view of Hiro and the unusually long shadow. Use a gentle camera pull-back to reveal its full length."
+          },
+          {
+            "time": "00:08–00:15",
+            "name": "The midday mystery",
+            "voice": "Around midday, it becomes much shorter. Then, in the afternoon, it grows long again.",
+            "visual": "Show three versions of Hiro standing in the same place at different times of day: morning with a long shadow, midday with a short shadow, afternoon with another long shadow pointing in a different direction.",
+            "prompt": "Vertical 9:16 educational triptych showing the same consistent Hiro character in three time periods. Left: morning Sun low in the sky and a long shadow. Center: midday Sun high in the sky and a short shadow. Right: afternoon Sun lower in the sky on the opposite side and a long shadow pointing the other way. Keep Hiro's height and pose identical in all three panels. Cream background, amber Sun, minimalist 2D flat line art, no labels, no text, no gradients, no shadows beyond the cast shadows, no 3D, no watermark.",
+            "edit": "Use three quick side-by-side panels. Highlight the dramatic difference in shadow length."
+          },
+          {
+            "time": "00:15–00:22",
+            "name": "You haven't changed",
+            "voice": "But you haven't changed at all. So what's happening? It's all about the Sun's angle.",
+            "visual": "Hiro stands still in the same pose while the Sun's position shifts above. The shadow changes, but Hiro stays exactly the same.",
+            "prompt": "Vertical 9:16. Same Hiro character standing completely still in one fixed pose on flat ground. Show three faint positions of the Sun at different heights in the sky, with three corresponding shadow lengths. Hiro remains exactly the same size and position in every version. Simple educational visual, cream background, amber accent, clean flat 2D line art, no text, no gradients, no 3D, no watermark.",
+            "edit": "Keep Hiro fixed while the Sun positions and shadow lengths change around him. This reinforces that Hiro's body is not changing."
+          },
+          {
+            "time": "00:22–00:31",
+            "name": "The low Sun",
+            "voice": "When the Sun appears low in the sky, its light hits you at a shallow angle, creating a long shadow.",
+            "visual": "A simple side-view demonstration. The low Sun sends diagonal light rays toward Hiro. His body blocks the light and creates a long shadow behind him.",
+            "prompt": "Vertical 9:16 educational side-view diagram. Same Hiro character standing on a flat horizontal ground. A large amber Sun sits low near the horizon on one side. Several thin straight amber light rays travel diagonally toward Hiro. Hiro blocks the light, creating a very long dark cream-brown shadow extending away from the Sun. Make the shallow light angle and long shadow easy to understand. Minimalist 2D line art, no text, no gradients, no 3D, no watermark.",
+            "edit": "Animate two or three light rays traveling toward Hiro. Reveal the long shadow behind him."
+          },
+          {
+            "time": "00:31–00:41",
+            "name": "The high Sun",
+            "voice": "As the Sun appears higher, the light hits more steeply, making your shadow shorter. Around solar noon, it's usually at its shortest.",
+            "visual": "The Sun moves higher in the sky. Light rays become steeper and Hiro's shadow shrinks. The scene focuses on the midday comparison.",
+            "prompt": "Vertical 9:16 educational side-view diagram matching the previous scene. Same Hiro character, same height, same ground level and pose. The amber Sun is now high in the sky. Straight light rays arrive at a steeper angle, creating a much shorter shadow close to Hiro's feet. Show a clear contrast with the previous long-shadow scene. Cream background, minimalist 2D flat line art, no text, no gradients, no 3D, no watermark.",
+            "edit": "Animate the Sun rising higher and the shadow shortening. Add editor-generated subtitle: “HIGHER SUN = SHORTER SHADOW”."
+          },
+          {
+            "time": "00:41–00:54",
+            "name": "Earth is turning",
+            "voice": "Then the Sun appears lower again, and your shadow stretches out in the opposite direction. The surprising part? It's Earth's rotation making the Sun appear to move across the sky. Your shadow is basically following the light!",
+            "visual": "Hiro watches the Sun appear to travel from one side of the sky to the other. The shadow changes direction and grows longer. End on the same long-shadow composition as the opening scene.",
+            "prompt": "Vertical 9:16. Same Hiro character outdoors on a flat ground plane. Show a simple sequence of three Sun positions moving across the sky from one side to the other, with corresponding shadows changing direction and becoming long again in the afternoon. Include a small simple Earth illustration with a curved rotation arrow in the background as a visual metaphor. Keep the main focus on Hiro and the changing shadow. Warm cream background, amber accent, flat 2D line art, no text, no gradients, no 3D, no watermark.",
+            "edit": "Use a smooth time-lapse transition from midday to afternoon. Finish with a long shadow similar to Scene 1 so the video can loop."
+          }
+        ]
+      }
+    </script>
+
+    <script>
+      const data = JSON.parse(document.getElementById("content").textContent);
+      const sceneRoot = document.getElementById("scenes");
+      const narration = document.getElementById("narration");
+      const toast = document.getElementById("toast");
+
+      narration.textContent = data.narration;
+
+      data.scenes.forEach((scene, index) => {
+        const article = document.createElement("article");
+        article.className = "scene";
+
+        const top = document.createElement("div");
+        top.className = "scene-top";
+
+        const number = document.createElement("span");
+        number.className = "scene-number";
+        number.textContent = `SCENE ${String(index + 1).padStart(2, "0")} · ${scene.name}`;
+
+        const time = document.createElement("span");
+        time.className = "time";
+        time.textContent = scene.time;
+        top.append(number, time);
+
+        const voiceTitle = document.createElement("h3");
+        voiceTitle.textContent = "Voice-over";
+        const voice = document.createElement("p");
+        voice.textContent = scene.voice;
+
+        const visualTitle = document.createElement("h3");
+        visualTitle.textContent = "Visual direction";
+        const visual = document.createElement("p");
+        visual.className = "muted";
+        visual.textContent = scene.visual;
+
+        const promptTitle = document.createElement("h3");
+        promptTitle.textContent = "Image generation prompt";
+        const prompt = document.createElement("div");
+        prompt.className = "scene-prompt";
+        prompt.textContent = scene.prompt;
+
+        const editTitle = document.createElement("h3");
+        editTitle.textContent = "Editing direction";
+        const edit = document.createElement("p");
+        edit.className = "muted";
+        edit.textContent = scene.edit;
+
+        const actions = document.createElement("div");
+        actions.className = "scene-actions";
+
+        const copyPrompt = document.createElement("button");
+        copyPrompt.className = "copy-btn";
+        copyPrompt.textContent = "Copy image prompt";
+        copyPrompt.addEventListener("click", () => copyText(scene.prompt));
+
+        const copyVoice = document.createElement("button");
+        copyVoice.className = "copy-btn";
+        copyVoice.textContent = "Copy voice-over";
+        copyVoice.addEventListener("click", () => copyText(scene.voice));
+
+        actions.append(copyPrompt, copyVoice);
+        article.append(
+          top,
+          voiceTitle,
+          voice,
+          visualTitle,
+          visual,
+          promptTitle,
+          prompt,
+          editTitle,
+          edit,
+          actions,
+        );
+        sceneRoot.appendChild(article);
+      });
+
+      async function copyText(value) {
+        try {
+          await navigator.clipboard.writeText(value);
+          showToast("Copied to clipboard!");
+        } catch {
+          showToast("Clipboard unavailable. Please copy manually.");
+        }
+      }
+
+      document.querySelectorAll("[data-copy]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const target = document.getElementById(button.dataset.copy);
+          copyText(target.innerText || target.textContent);
+        });
+      });
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(window.toastTimer);
+        window.toastTimer = setTimeout(
+          () => toast.classList.remove("show"),
+          1800,
+        );
+      }
+
+      // Theme persistence
+      const themeKey = "hiro-episode-31-theme";
+      const themeToggle = document.getElementById("themeToggle");
+      const savedTheme = localStorage.getItem(themeKey);
+      if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+
+      themeToggle.addEventListener("click", () => {
+        const current = document.documentElement.dataset.theme;
+        const next = current === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem(themeKey, next);
+      });
+
+      // Checklist persistence
+      const checklistKey = "hiro-episode-31-checklist";
+      const checklist = document.querySelectorAll(
+        '#checklist input[type="checkbox"]',
+      );
+
+      checklist.forEach((checkbox, index) => {
+        checkbox.checked =
+          localStorage.getItem(`${checklistKey}-${index}`) === "true";
+        checkbox.addEventListener("change", () => {
+          localStorage.setItem(`${checklistKey}-${index}`, checkbox.checked);
+        });
+      });
+    </script>
+  </body>
+</html>
