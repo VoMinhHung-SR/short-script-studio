@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Everyday Mysteries — Why Does a Cold Glass Get Wet?</title>
+    <style>
+      :root {
+        --bg: #f7f5ef;
+        --surface: #fffefa;
+        --text: #242424;
+        --muted: #77746e;
+        --line: #e7e2d8;
+        --accent: #f5a524;
+        --soft: #fff3d9;
+        --shadow: 0 8px 30px rgba(0, 0, 0, 0.045);
+      }
+      [data-theme="dark"] {
+        --bg: #191919;
+        --surface: #242424;
+        --text: #f3f0e9;
+        --muted: #aaa69e;
+        --line: #3a3936;
+        --accent: #f5a524;
+        --soft: #382d1b;
+        --shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          Inter,
+          system-ui,
+          -apple-system,
+          sans-serif;
+        line-height: 1.6;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      .container {
+        width: min(900px, calc(100% - 32px));
+        margin: auto;
+      }
+      header {
+        padding: 22px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .header-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .brand {
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+      }
+      .brand span {
+        color: var(--accent);
+      }
+      .theme-btn,
+      .copy-btn {
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--text);
+        border-radius: 9px;
+        padding: 8px 12px;
+        font-size: 12px;
+      }
+      main {
+        padding: 42px 0 70px;
+      }
+      .eyebrow {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+      h1 {
+        font-size: clamp(32px, 6vw, 52px);
+        line-height: 1.12;
+        letter-spacing: -1.8px;
+        margin: 12px 0;
+      }
+      .subtitle {
+        font-size: 17px;
+        color: var(--muted);
+        max-width: 650px;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 22px 0 34px;
+      }
+      .tag {
+        background: var(--soft);
+        border-radius: 30px;
+        padding: 6px 12px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 22px;
+        margin: 18px 0;
+        box-shadow: var(--shadow);
+      }
+      h2 {
+        font-size: 20px;
+        margin: 0 0 14px;
+        letter-spacing: -0.4px;
+      }
+      h3 {
+        font-size: 15px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 8px 0;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .prompt {
+        white-space: pre-wrap;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        padding: 15px;
+        border-radius: 10px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .scene {
+        border-top: 1px solid var(--line);
+        padding: 20px 0;
+      }
+      .scene:first-of-type {
+        border-top: 0;
+      }
+      .scene-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+      .scene-number {
+        font-size: 11px;
+        color: var(--accent);
+        font-weight: 800;
+      }
+      .time {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .scene p {
+        font-size: 13px;
+      }
+      .scene-prompt {
+        background: var(--bg);
+        border-radius: 10px;
+        padding: 13px;
+        font-size: 12px;
+        color: var(--muted);
+        margin: 10px 0;
+      }
+      .scene-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .checklist {
+        display: grid;
+        gap: 12px;
+      }
+      .checklist label {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      input[type="checkbox"] {
+        accent-color: var(--accent);
+        margin-top: 4px;
+      }
+      .copy-area {
+        background: var(--bg);
+        padding: 16px;
+        border-radius: 10px;
+        white-space: pre-wrap;
+        font-size: 13px;
+        margin: 10px 0;
+      }
+      .kit-item {
+        border-top: 1px solid var(--line);
+        padding: 14px 0;
+      }
+      .kit-item:first-of-type {
+        border-top: 0;
+      }
+      .kit-label {
+        font-size: 11px;
+        color: var(--muted);
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      a {
+        color: var(--accent);
+        overflow-wrap: anywhere;
+      }
+      footer {
+        text-align: center;
+        color: var(--muted);
+        font-size: 11px;
+        padding: 20px;
+      }
+      .toast {
+        position: fixed;
+        bottom: 22px;
+        left: 50%;
+        transform: translate(-50%, 20px);
+        background: var(--text);
+        color: var(--surface);
+        padding: 10px 16px;
+        border-radius: 9px;
+        font-size: 12px;
+        opacity: 0;
+        transition: 0.2s;
+        pointer-events: none;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+      @media (max-width: 600px) {
+        main {
+          padding-top: 30px;
+        }
+        .panel {
+          padding: 17px;
+        }
+        .section-head {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container header-inner">
+        <div class="brand">SHORT-SCRIPT-STUDIO <span>/ HIRO</span></div>
+        <button class="theme-btn" id="themeToggle">☾ Toggle theme</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="eyebrow">Everyday Mysteries · Episode 33</div>
+      <h1>Why Does a Cold Glass Get Wet on the Outside?</h1>
+      <p class="subtitle">
+        You pour a cold drink, leave it on the table, and suddenly the glass
+        starts sweating. But where does that water come from?
+      </p>
+
+      <div class="tags">
+        <span class="tag">EVERYDAY PHYSICS</span>
+        <span class="tag">50–55 SECONDS</span>
+        <span class="tag">6 SCENES</span>
+        <span class="tag">9:16 VERTICAL</span>
+      </div>
+
+      <section class="panel">
+        <h2>01 / Character reference</h2>
+        <p class="muted">
+          Keep Hiro visually consistent across all six scenes.
+        </p>
+        <div class="prompt" id="characterPrompt">
+          Hiro, a minimalist friendly stick figure character. Round white head
+          with a thick black outline, tiny expressive black eyes and a simple
+          mouth, thin black line arms and legs. Minimal clean 2D flat line art.
+          Pale warm cream background (#f7f5ef), amber-orange accent (#F5A524).
+          Simple expressive poses, consistent proportions and character design.
+          No gradients, no shadows, no 3D, no text, no watermark. Vertical 9:16
+          composition.
+        </div>
+        <button class="copy-btn" data-copy="characterPrompt">
+          Copy character prompt
+        </button>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <h2>02 / Scene-by-scene storyboard</h2>
+            <p class="muted">Six scenes · Approx. 50–55 seconds total</p>
+          </div>
+          <span class="tag">IMAGE PROMPTS</span>
+        </div>
+        <div id="scenes"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <h2>03 / Full narration</h2>
+          <button class="copy-btn" data-copy="narration">Copy narration</button>
+        </div>
+        <div class="copy-area" id="narration"></div>
+      </section>
+
+      <section class="panel">
+        <h2>04 / CapCut editing checklist</h2>
+        <p class="muted">Production checklist · 1080 × 1920 · 9:16</p>
+        <div class="checklist" id="checklist">
+          <label
+            ><input type="checkbox" /><span
+              >Create all 6 Hiro illustrations using the same character
+              reference.</span
+            ></label
+          >
+          <label
+            ><input type="checkbox" /><span
+              >Keep the same glass and table consistent throughout the
+              scenes.</span
+            ></label
+          >
+          <label
+            ><input type="checkbox" /><span
+              >Show droplets forming on the OUTSIDE of the glass, not inside the
+              drink.</span
+            ></label
+          >
+          <label
+            ><input type="checkbox" /><span
+              >Use a clear English voice-over with natural pacing (50–55
+              seconds).</span
+            ></label
+          >
+          <label
+            ><input type="checkbox" /><span
+              >Add English subtitles and highlight “WATER VAPOR” and
+              “CONDENSATION”.</span
+            ></label
+          >
+          <label
+            ><input type="checkbox" /><span
+              >Use subtle particle animation to represent invisible water vapor
+              becoming droplets.</span
+            ></label
+          >
+          <label
+            ><input type="checkbox" /><span
+              >End with a callback to the opening glass shot for a seamless
+              loop.</span
+            ></label
+          >
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>05 / Publishing kit</h2>
+        <div class="kit-item">
+          <div class="kit-label">YouTube Shorts / Reels title</div>
+          <div class="copy-area" id="videoTitle">
+            Why Does a Cold Glass Get Wet on the Outside? 🧊
+          </div>
+          <button class="copy-btn" data-copy="videoTitle">Copy title</button>
+        </div>
+        <div class="kit-item">
+          <div class="kit-label">Caption</div>
+          <div class="copy-area" id="caption">
+            That water on the outside of your cold glass isn't leaking from
+            inside! It's coming from the air around you. When invisible water
+            vapor touches the cold surface, it cools down and turns into tiny
+            liquid droplets. This process is called condensation. The glass
+            isn't sweating. The air is leaving water behind! Follow Everyday
+            Mysteries for more surprising science.
+          </div>
+          <button class="copy-btn" data-copy="caption">Copy caption</button>
+        </div>
+        <div class="kit-item">
+          <div class="kit-label">Hashtags</div>
+          <div class="copy-area" id="hashtags">
+            #EverydayMysteries #Condensation #WaterVapor #PhysicsExplained
+            #ScienceFacts #DidYouKnow #Shorts
+          </div>
+          <button class="copy-btn" data-copy="hashtags">Copy hashtags</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>06 / Scientific notes & sources</h2>
+        <p>
+          <strong>Core concept: Condensation.</strong> Condensation happens when
+          water vapor, an invisible gas in the air, changes into liquid water.
+        </p>
+        <p>
+          <strong>Why does it happen on a cold glass?</strong> Air near the cold
+          surface is cooled. When it reaches its dew point, water vapor can
+          condense into tiny liquid droplets on the outside of the glass.
+        </p>
+        <p>
+          <strong>Where does the water come from?</strong> From the surrounding
+          air, not from inside the glass. The glass does not need to leak for
+          droplets to form.
+        </p>
+        <p>
+          <strong>Why does humidity matter?</strong> More water vapor in the air
+          generally means more moisture is available to condense. This is why a
+          cold drink can become especially wet on a warm, humid day.
+        </p>
+        <p>
+          <strong>Important nuance:</strong> The dew point depends on both the
+          air's temperature and its moisture content. A cold surface must cool
+          the nearby air sufficiently for condensation to occur.
+        </p>
+        <p class="muted">References for fact-checking:</p>
+        <ul class="muted">
+          <li>
+            <a
+              href="https://education.nationalgeographic.org/resource/condensation/"
+              target="_blank"
+              rel="noopener"
+              >National Geographic — Condensation</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.usgs.gov/water-science-school/science/condensation-and-water-cycle"
+              target="_blank"
+              rel="noopener"
+              >USGS — Condensation and the Water Cycle</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.noaa.gov/jetstream/ll-sweatin"
+              target="_blank"
+              rel="noopener"
+              >NOAA — Sweatin' to the Coldies</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.acs.org/middleschoolchemistry/lessonplans/chapter2/lesson3.html"
+              target="_blank"
+              rel="noopener"
+              >American Chemical Society — Changing State: Condensation</a
+            >
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>EVERYDAY MYSTERIES · HIRO · EPISODE 33</footer>
+    <div class="toast" id="toast">Copied to clipboard!</div>
+
+    <script id="content" type="application/json">
+      {
+        "narration": "You pour a cold drink into a glass. A few minutes later, the outside is covered in tiny water droplets. But wait... is the glass leaking? Not at all. The water actually comes from the air around it. Air contains invisible water vapor. When that vapor touches the cold surface of your glass, it cools down. If it cools enough to reach its dew point, the vapor changes into tiny liquid droplets. This process is called condensation. And the more moisture in the air, the more droplets can form. So the next time your drink makes a glass look wet, remember: the water didn't come from inside. It came from the air!",
+        "scenes": [
+          {
+            "time": "00:00–00:08",
+            "name": "The mysterious wet glass",
+            "voice": "You pour a cold drink into a glass. A few minutes later, the outside is covered in tiny water droplets. But wait... is the glass leaking?",
+            "visual": "Hiro places a clear glass filled with an iced drink on a table. Small water droplets begin appearing on the outside. Hiro notices the wet surface and looks confused.",
+            "prompt": "Vertical 9:16. Minimalist friendly stick figure Hiro with round white head, thick black outline, tiny expressive eyes and simple mouth, thin black line arms and legs. Hiro stands beside a clear drinking glass filled with a cold amber-colored drink and visible ice cubes. Tiny water droplets are forming on the OUTSIDE of the glass. Hiro looks puzzled and points toward the droplets. Warm cream background #f7f5ef, amber accent #F5A524, flat 2D line art, no text, no gradients, no shadows, no 3D, no watermark.",
+            "edit": "Open with a close-up of the droplets forming. Add a quick zoom toward Hiro's confused expression. Keep the glass prominent."
+          },
+          {
+            "time": "00:08–00:15",
+            "name": "Is the glass leaking?",
+            "voice": "Not at all. The water actually comes from the air around it.",
+            "visual": "Hiro examines the glass and looks underneath it. Show the glass as completely intact, while a few tiny droplets appear on its outside surface.",
+            "prompt": "Vertical 9:16. Same consistent Hiro character examining a transparent glass filled with ice water. Hiro checks the glass and its base, discovering no cracks or leaks. A few visible droplets cling to the outside of the glass. Make the glass look intact and solid. Cream background, amber accents, minimalist 2D flat line art, no text, no gradients, no shadows, no 3D, no watermark.",
+            "edit": "Use a quick inspection motion. Add editor-generated subtitle: “NOT A LEAK!”"
+          },
+          {
+            "time": "00:15–00:23",
+            "name": "Invisible water in the air",
+            "voice": "Air contains invisible water vapor.",
+            "visual": "Hiro stands beside the glass. A magnified educational view shows tiny, faint water vapor particles moving through the surrounding air toward the cold glass.",
+            "prompt": "Vertical 9:16 educational illustration. Same Hiro character beside a cold glass. Show many tiny pale blue or light amber particle symbols floating invisibly in the surrounding air, with a few moving toward the outside surface of the glass. Make the particles subtle and clearly represent invisible water vapor, not visible smoke. Warm cream background, amber accents, clean minimalist 2D line art, no text, no gradients, no shadows, no 3D, no watermark.",
+            "edit": "Introduce the particles gradually around the glass. Keep them subtle so the viewer understands they represent something normally invisible."
+          },
+          {
+            "time": "00:23–00:32",
+            "name": "The cold surface",
+            "voice": "When that vapor touches the cold surface of your glass, it cools down.",
+            "visual": "Zoom into the outer wall of the glass. Water vapor particles approach the cold surface and slow down. A simple temperature visual shows the glass as cold.",
+            "prompt": "Vertical 9:16 close-up educational diagram of the outside wall of a transparent cold drinking glass. Same Hiro character appears small beside it, observing. Show faint water vapor particles approaching the cold outer surface. Use a subtle cool blue tint on the glass surface and small particle symbols nearby. Clear scientific visual, cream background, amber accent, flat 2D line art, no text, no gradients, no shadows, no 3D, no watermark.",
+            "edit": "Animate the particles approaching the cold surface. Use a subtle cool color overlay to indicate the glass is cold."
+          },
+          {
+            "time": "00:32–00:42",
+            "name": "Condensation happens",
+            "voice": "If it cools enough to reach its dew point, the vapor changes into tiny liquid droplets. This process is called condensation.",
+            "visual": "The particles gather and transform into tiny liquid droplets on the outside of the glass. Hiro points toward the droplets as they grow.",
+            "prompt": "Vertical 9:16 educational close-up of a cold glass with tiny liquid water droplets forming on its OUTSIDE surface. Show a few faint water vapor particles becoming small round droplets attached to the glass. Same Hiro character points toward the process with an excited teaching expression. Clean visual transformation from gas particles to liquid droplets, warm cream background, amber accent with subtle blue water details, minimalist 2D line art, no text, no gradients, no shadows, no 3D, no watermark.",
+            "edit": "Animate several tiny particles becoming visible droplets. Add editor-generated subtitle: “CONDENSATION”."
+          },
+          {
+            "time": "00:42–00:54",
+            "name": "The air is the source",
+            "voice": "And the more moisture in the air, the more droplets can form. So the next time your drink makes a glass look wet, remember: the water didn't come from inside. It came from the air!",
+            "visual": "Hiro compares two identical cold glasses: one in dry air with fewer droplets and one in humid air with many droplets. Hiro smiles and points toward the humid-air glass. End with the opening composition.",
+            "prompt": "Vertical 9:16. Same Hiro character standing between two identical cold drinking glasses. The first glass is surrounded by a simple dry-air symbol and has only a few droplets on its outside. The second glass is surrounded by subtle humid-air particles and has many more droplets on its outside. Hiro smiles and points toward the second glass. Clear side-by-side comparison, warm cream background, amber accent, minimalist 2D flat line art, no text, no gradients, no shadows, no 3D, no watermark.",
+            "edit": "Use a simple side-by-side comparison. End on a close-up of droplets on the glass, matching Scene 1 for a seamless loop."
+          }
+        ]
+      }
+    </script>
+
+    <script>
+      const data = JSON.parse(document.getElementById("content").textContent);
+      const sceneRoot = document.getElementById("scenes");
+      const narration = document.getElementById("narration");
+      const toast = document.getElementById("toast");
+
+      narration.textContent = data.narration;
+
+      data.scenes.forEach((scene, index) => {
+        const article = document.createElement("article");
+        article.className = "scene";
+
+        const top = document.createElement("div");
+        top.className = "scene-top";
+
+        const number = document.createElement("span");
+        number.className = "scene-number";
+        number.textContent = `SCENE ${String(index + 1).padStart(2, "0")} · ${scene.name}`;
+
+        const time = document.createElement("span");
+        time.className = "time";
+        time.textContent = scene.time;
+        top.append(number, time);
+
+        const voiceTitle = document.createElement("h3");
+        voiceTitle.textContent = "Voice-over";
+        const voice = document.createElement("p");
+        voice.textContent = scene.voice;
+
+        const visualTitle = document.createElement("h3");
+        visualTitle.textContent = "Visual direction";
+        const visual = document.createElement("p");
+        visual.className = "muted";
+        visual.textContent = scene.visual;
+
+        const promptTitle = document.createElement("h3");
+        promptTitle.textContent = "Image generation prompt";
+        const prompt = document.createElement("div");
+        prompt.className = "scene-prompt";
+        prompt.textContent = scene.prompt;
+
+        const editTitle = document.createElement("h3");
+        editTitle.textContent = "Editing direction";
+        const edit = document.createElement("p");
+        edit.className = "muted";
+        edit.textContent = scene.edit;
+
+        const actions = document.createElement("div");
+        actions.className = "scene-actions";
+
+        const copyPrompt = document.createElement("button");
+        copyPrompt.className = "copy-btn";
+        copyPrompt.textContent = "Copy image prompt";
+        copyPrompt.addEventListener("click", () => copyText(scene.prompt));
+
+        const copyVoice = document.createElement("button");
+        copyVoice.className = "copy-btn";
+        copyVoice.textContent = "Copy voice-over";
+        copyVoice.addEventListener("click", () => copyText(scene.voice));
+
+        actions.append(copyPrompt, copyVoice);
+        article.append(
+          top,
+          voiceTitle,
+          voice,
+          visualTitle,
+          visual,
+          promptTitle,
+          prompt,
+          editTitle,
+          edit,
+          actions,
+        );
+        sceneRoot.appendChild(article);
+      });
+
+      async function copyText(value) {
+        try {
+          await navigator.clipboard.writeText(value);
+          showToast("Copied to clipboard!");
+        } catch {
+          showToast("Clipboard unavailable. Please copy manually.");
+        }
+      }
+
+      document.querySelectorAll("[data-copy]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const target = document.getElementById(button.dataset.copy);
+          copyText(target.innerText || target.textContent);
+        });
+      });
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(window.toastTimer);
+        window.toastTimer = setTimeout(
+          () => toast.classList.remove("show"),
+          1800,
+        );
+      }
+
+      // Theme persistence
+      const themeKey = "hiro-episode-33-theme";
+      const themeToggle = document.getElementById("themeToggle");
+      const savedTheme = localStorage.getItem(themeKey);
+      if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+
+      themeToggle.addEventListener("click", () => {
+        const current = document.documentElement.dataset.theme;
+        const next = current === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem(themeKey, next);
+      });
+
+      // Checklist persistence
+      const checklistKey = "hiro-episode-33-checklist";
+      const checklist = document.querySelectorAll(
+        '#checklist input[type="checkbox"]',
+      );
+
+      checklist.forEach((checkbox, index) => {
+        checkbox.checked =
+          localStorage.getItem(`${checklistKey}-${index}`) === "true";
+        checkbox.addEventListener("change", () => {
+          localStorage.setItem(`${checklistKey}-${index}`, checkbox.checked);
+        });
+      });
+    </script>
+  </body>
+</html>
