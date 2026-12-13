@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f5ef" />
+    <title>Why Does a Candle Flame Point Upward? | Everyday Mysteries</title>
+
+    <style>
+      :root {
+        --bg: #f7f5ef;
+        --surface: #fffefa;
+        --text: #242424;
+        --muted: #77746e;
+        --line: #e7e2d8;
+        --accent: #f5a524;
+        --soft: #fff3d9;
+        --shadow: 0 8px 30px rgba(40, 35, 20, 0.045);
+      }
+      [data-theme="dark"] {
+        --bg: #191919;
+        --surface: #242424;
+        --text: #f3f0e8;
+        --muted: #aaa69d;
+        --line: #383630;
+        --accent: #f5a524;
+        --soft: #382d1d;
+        --shadow: none;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          Inter,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        line-height: 1.65;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+      .container {
+        width: min(900px, calc(100% - 36px));
+        margin: auto;
+      }
+      header {
+        border-bottom: 1px solid var(--line);
+        padding: 18px 0;
+      }
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand {
+        font-weight: 800;
+        letter-spacing: -0.5px;
+      }
+      .brand span {
+        color: var(--accent);
+      }
+      .header-actions {
+        display: flex;
+        gap: 9px;
+      }
+      .btn {
+        background: var(--surface);
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 8px 13px;
+        font-size: 12px;
+        font-weight: 650;
+        transition: 0.2s;
+      }
+      .btn:hover {
+        border-color: var(--accent);
+      }
+      .btn.primary {
+        background: var(--accent);
+        color: #242424;
+        border-color: var(--accent);
+      }
+      .hero {
+        padding: 54px 0 32px;
+      }
+      .eyebrow {
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.8px;
+        text-transform: uppercase;
+      }
+      h1 {
+        font-size: clamp(32px, 6vw, 52px);
+        letter-spacing: -2px;
+        line-height: 1.1;
+        max-width: 750px;
+        margin: 14px 0;
+      }
+      .subtitle {
+        font-size: 16px;
+        color: var(--muted);
+        max-width: 650px;
+      }
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 22px;
+      }
+      .tag {
+        border: 1px solid var(--line);
+        border-radius: 30px;
+        padding: 5px 11px;
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .tag.highlight {
+        background: var(--soft);
+        color: var(--text);
+        border-color: transparent;
+      }
+      section {
+        margin: 24px 0;
+      }
+      .section-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 15px;
+      }
+      h2 {
+        font-size: 21px;
+        letter-spacing: -0.5px;
+        margin: 0;
+      }
+      h3 {
+        font-size: 16px;
+        margin: 0 0 8px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        padding: 21px;
+        box-shadow: var(--shadow);
+      }
+      .character-prompt {
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.8;
+        margin: 10px 0 16px;
+      }
+      .scene-list {
+        display: grid;
+        gap: 14px;
+      }
+      .scene {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      .scene-top {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 18px;
+        border-bottom: 1px solid var(--line);
+      }
+      .scene-number {
+        width: 34px;
+        height: 34px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        background: var(--soft);
+        border-radius: 10px;
+        font-weight: 800;
+        color: var(--text);
+      }
+      .scene-heading {
+        flex: 1;
+      }
+      .scene-heading strong {
+        display: block;
+        font-size: 14px;
+      }
+      .scene-heading small {
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .scene-body {
+        padding: 17px 18px;
+      }
+      .field {
+        margin-bottom: 16px;
+      }
+      .field:last-child {
+        margin-bottom: 0;
+      }
+      .field-label {
+        display: block;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      .vo {
+        font-size: 14px;
+        font-weight: 650;
+        line-height: 1.7;
+      }
+      .visual {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .prompt {
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 12px;
+        font-size: 12px;
+        line-height: 1.75;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .button-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-top: 11px;
+      }
+      .full-narration {
+        font-size: 14px;
+        line-height: 1.9;
+        white-space: pre-line;
+        margin: 12px 0;
+      }
+      .checklist {
+        display: grid;
+        gap: 12px;
+      }
+      .check-item {
+        display: flex;
+        gap: 11px;
+        align-items: flex-start;
+        font-size: 13px;
+      }
+      .check-item input {
+        accent-color: var(--accent);
+        width: 17px;
+        height: 17px;
+        margin-top: 3px;
+        flex-shrink: 0;
+      }
+      .check-item label {
+        cursor: pointer;
+      }
+      .check-item input:checked + label {
+        text-decoration: line-through;
+        color: var(--muted);
+      }
+      .publish-grid {
+        display: grid;
+        gap: 14px;
+      }
+      .publish-field {
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        padding: 14px;
+      }
+      .publish-field p {
+        font-size: 13px;
+        margin: 8px 0;
+      }
+      .notes {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .source-list {
+        padding-left: 20px;
+      }
+      .source-list li {
+        margin: 10px 0;
+        font-size: 13px;
+      }
+      a {
+        color: var(--text);
+        text-decoration-color: var(--accent);
+        overflow-wrap: anywhere;
+      }
+      .callout {
+        background: var(--soft);
+        border-radius: 12px;
+        padding: 16px;
+        font-size: 13px;
+        margin-top: 14px;
+      }
+      footer {
+        margin-top: 55px;
+        padding: 25px 0;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .toast {
+        position: fixed;
+        bottom: 22px;
+        left: 50%;
+        transform: translate(-50%, 20px);
+        opacity: 0;
+        pointer-events: none;
+        background: var(--text);
+        color: var(--bg);
+        padding: 11px 18px;
+        border-radius: 9px;
+        font-size: 12px;
+        transition: 0.25s;
+        z-index: 99;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+      @media (max-width: 600px) {
+        .hero {
+          padding-top: 38px;
+        }
+        .card {
+          padding: 16px;
+        }
+        .scene-body {
+          padding: 14px;
+        }
+        .scene-top {
+          padding: 13px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="container header-inner">
+        <div class="brand">Everyday <span>Mysteries</span> / Hiro</div>
+        <div class="header-actions">
+          <button class="btn" id="themeToggle">☾ Theme</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="hero">
+        <div class="eyebrow">Episode 36 · Everyday Physics</div>
+        <h1>Why Does a Candle Flame Point Upward?</h1>
+        <p class="subtitle">
+          A tiny flame reveals something surprising about gravity, moving air,
+          and what happens when you take gravity away.
+        </p>
+        <div class="meta">
+          <span class="tag highlight">50–55 Seconds</span>
+          <span class="tag">6 Scenes</span>
+          <span class="tag">9:16 Vertical</span>
+          <span class="tag">1080 × 1920</span>
+          <span class="tag">Science</span>
+        </div>
+      </div>
+
+      <section>
+        <div class="section-heading"><h2>01. Character Reference</h2></div>
+        <div class="card">
+          <h3>Hiro — Master Character Prompt</h3>
+          <p class="character-prompt" id="characterPrompt">
+            Hiro is a minimalist, friendly stick figure character. A round white
+            head with a thick black outline, tiny expressive black eyes, a
+            simple mouth, and thin black line arms and legs. Consistent
+            proportions and facial design in every image. Flat 2D illustration,
+            pale warm cream background, clean black line art, amber-orange
+            accent color #F5A524. Simple readable compositions, charming
+            expressions, subtle visual storytelling. No gradients, no shadows,
+            no 3D, no text, no letters, no watermark.
+          </p>
+          <button class="btn primary" onclick="copyText('characterPrompt')">
+            Copy Character Prompt
+          </button>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-heading">
+          <h2>02. Storyboard</h2>
+          <span class="tag">6 Scenes</span>
+        </div>
+        <div class="scene-list" id="sceneList"></div>
+      </section>
+
+      <section>
+        <div class="section-heading"><h2>03. Full Narration</h2></div>
+        <div class="card">
+          <div class="full-narration" id="fullNarration"></div>
+          <button class="btn primary" onclick="copyNarration()">
+            Copy Full Narration
+          </button>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-heading">
+          <h2>04. CapCut Production Checklist</h2>
+        </div>
+        <div class="card">
+          <p class="notes">
+            Track your production progress. Your checklist is saved
+            automatically.
+          </p>
+          <div class="checklist" id="checklist">
+            <div class="check-item">
+              <input type="checkbox" id="c1" />
+              <label for="c1">Generate 6 consistent Hiro images.</label>
+            </div>
+            <div class="check-item">
+              <input type="checkbox" id="c2" />
+              <label for="c2">Set project to 9:16 / 1080 × 1920.</label>
+            </div>
+            <div class="check-item">
+              <input type="checkbox" id="c3" />
+              <label for="c3">Record or generate English voice-over.</label>
+            </div>
+            <div class="check-item">
+              <input type="checkbox" id="c4" />
+              <label for="c4">Add accurate English subtitles.</label>
+            </div>
+            <div class="check-item">
+              <input type="checkbox" id="c5" />
+              <label for="c5"
+                >Add subtle camera movement and transitions.</label
+              >
+            </div>
+            <div class="check-item">
+              <input type="checkbox" id="c6" />
+              <label for="c6">Add sound effects and gentle ambience.</label>
+            </div>
+            <div class="check-item">
+              <input type="checkbox" id="c7" />
+              <label for="c7">Create a smooth ending loop.</label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-heading"><h2>05. Publishing Kit</h2></div>
+        <div class="publish-grid">
+          <div class="publish-field">
+            <span class="field-label">YouTube Shorts Title</span>
+            <p id="pubTitle">Why Does a Candle Flame Always Point Upward? 🔥</p>
+            <button class="btn" onclick="copyText('pubTitle')">
+              Copy Title
+            </button>
+          </div>
+
+          <div class="publish-field">
+            <span class="field-label">Caption / Description</span>
+            <p id="pubCaption">
+              A candle flame always seems to point upward. But is gravity
+              pulling it up? Not exactly! The secret is hot air, convection, and
+              a surprising experiment in space. Without gravity-driven airflow,
+              a flame can become almost spherical. 🔥🌎🚀 The world is full of
+              mysteries hiding in plain sight. Follow Everyday Mysteries for
+              more!
+            </p>
+            <button class="btn" onclick="copyText('pubCaption')">
+              Copy Caption
+            </button>
+          </div>
+
+          <div class="publish-field">
+            <span class="field-label">Hashtags</span>
+            <p id="pubHashtags">
+              #EverydayMysteries #ScienceExplained #Physics #SpaceScience
+              #DidYouKnow #CandleFlame #ScienceShorts
+            </p>
+            <button class="btn" onclick="copyText('pubHashtags')">
+              Copy Hashtags
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-heading">
+          <h2>06. Scientific Notes & Sources</h2>
+        </div>
+        <div class="card">
+          <h3>Core Explanation</h3>
+          <p class="notes">
+            A candle flame points upward mainly because of buoyancy-driven
+            convection. The flame heats nearby gases, making them less dense
+            than the cooler surrounding air. These hot gases rise, while cooler
+            air moves in to replace them. This airflow stretches the flame
+            upward into its familiar teardrop shape.
+          </p>
+
+          <h3>What Actually Happens?</h3>
+          <ul class="notes">
+            <li>
+              <strong>Combustion:</strong> Heat melts candle wax. Liquid wax
+              travels up the wick through capillary action and vaporizes near
+              the flame.
+            </li>
+            <li>
+              <strong>Buoyancy:</strong> Hot combustion gases are less dense
+              than cooler surrounding air and rise under Earth's gravity.
+            </li>
+            <li>
+              <strong>Convection:</strong> Rising hot gases help draw fresh
+              oxygen-containing air toward the flame.
+            </li>
+            <li>
+              <strong>Yellow color:</strong> On Earth, glowing soot particles
+              contribute to the familiar yellow appearance of a candle flame.
+            </li>
+            <li>
+              <strong>Microgravity:</strong> Without strong gravity-driven
+              convection, gases move mainly through diffusion. A candle flame
+              can become rounded or spherical and often appears blue.
+            </li>
+          </ul>
+
+          <h3>Accuracy Notes</h3>
+          <ul class="notes">
+            <li>
+              Do not say gravity directly pulls the flame upward. Gravity
+              enables buoyancy-driven airflow.
+            </li>
+            <li>
+              Microgravity is not the complete absence of gravity. It is an
+              environment where effective weight is very small.
+            </li>
+            <li>
+              Do not claim every flame in space is perfectly spherical. The
+              shape depends on fuel, oxygen supply, airflow and experimental
+              conditions.
+            </li>
+            <li>
+              The spherical flame comparison is a simplified illustration of the
+              behavior of candle flames in microgravity.
+            </li>
+          </ul>
+
+          <h3>Credible References</h3>
+          <ol class="source-list">
+            <li>
+              <strong>NASA — Why NASA Is Studying Flames in Space</strong><br />
+              <a
+                href="https://science.nasa.gov/biological-physical/resources/explainers-infographics/why-nasa-is-studying-flames-in-space/"
+                target="_blank"
+                rel="noopener"
+                >Read NASA explanation</a
+              >
+            </li>
+            <li>
+              <strong>NASA — Candle Flame: 1g vs Microgravity</strong><br />
+              <a
+                href="https://www.nasa.gov/image-article/candle-flame-1g-vs-microgravity/"
+                target="_blank"
+                rel="noopener"
+                >View NASA comparison</a
+              >
+            </li>
+            <li>
+              <strong>European Space Agency — Space Fluid Oddities</strong
+              ><br />
+              <a
+                href="https://education.esa.int/space_fluid_oddities/"
+                target="_blank"
+                rel="noopener"
+                >Read ESA educational resource</a
+              >
+            </li>
+            <li>
+              <strong>NASA — Microgravity Teacher's Guide</strong><br />
+              <a
+                href="https://www.nasa.gov/pdf/62474main_Microgravity_Teachers_Guide.pdf"
+                target="_blank"
+                rel="noopener"
+                >Read educational guide (PDF)</a
+              >
+            </li>
+          </ol>
+
+          <div class="callout">
+            <strong>Key takeaway:</strong> A candle flame doesn't point upward
+            simply because fire naturally rises. It points upward because
+            gravity creates the airflow that shapes it. Change gravity, and the
+            flame changes shape too.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <strong>Everyday Mysteries / Hiro</strong>
+        <p>Curiosity starts with the things we see every day.</p>
+        <p>Episode 36 · Why Does a Candle Flame Point Upward?</p>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast">Copied to clipboard!</div>
+
+    <script id="content" type="application/json">
+      {
+        "episode": 36,
+        "title": "Why Does a Candle Flame Point Upward?",
+        "duration": "50–55 seconds",
+        "category": "Everyday Physics",
+        "scenes": [
+          {
+            "number": 1,
+            "time": "0:00–0:07",
+            "title": "The Tiny Mystery",
+            "vo": "Have you ever wondered why a candle flame always points upward? Why doesn't it point sideways or downward?",
+            "visual": "Hiro stands next to a single burning candle. He tilts his head and looks curiously at the flame. The flame is clearly elongated and points upward. Use a simple cream background with a small amber glow around the candle. The composition should immediately establish the question.",
+            "camera": "Slow push-in toward the candle.",
+            "prompt": "Hiro is a minimalist, friendly stick figure with a round white head, thick black outline, tiny expressive black eyes, simple mouth, and thin black line arms and legs. Maintain exactly the same character proportions and facial design. Scene: Hiro stands beside a small burning candle on a simple table. He tilts his head curiously and points toward the flame. The candle flame is visibly elongated in a teardrop shape, pointing vertically upward. Hiro has a curious surprised expression. Pale warm cream background, clean black line art, amber-orange accent #F5A524. Composition: medium shot, Hiro on the left, candle clearly visible on the right, strong vertical flame silhouette. Flat 2D educational illustration, friendly storytelling, simple readable shapes, vertical 9:16 composition. No gradients, no shadows, no 3D, no photorealism, no text, no letters, no watermark."
+          },
+          {
+            "number": 2,
+            "time": "0:07–0:15",
+            "title": "Hot Air Rises",
+            "vo": "The secret starts with heat. The flame warms the surrounding air, making it less dense than the cooler air around it.",
+            "visual": "Show Hiro observing a candle with simple upward arrows representing warm air. Use orange arrows above the flame and cooler air represented by subtle pale blue arrows around it. Keep the illustration uncluttered.",
+            "camera": "Gentle upward pan following the warm airflow.",
+            "prompt": "Hiro is a minimalist friendly stick figure with a round white head, thick black outline, tiny expressive eyes, simple mouth, thin black arms and legs. Keep identical proportions and face design. Scene: Hiro observes a burning candle while several simple amber-orange arrows rise from the flame, representing heated air moving upward. Around the candle, a few pale blue arrows represent cooler surrounding air. Hiro looks amazed and gestures toward the rising arrows. Pale warm cream background, clean black line art, amber-orange accent #F5A524. Composition: candle in lower center, airflow clearly visible above it, Hiro standing beside the diagram. Flat 2D educational illustration, simple visual explanation, vertical 9:16 composition. No gradients, no shadows, no 3D, no photorealism, no text, no letters, no watermark."
+          },
+          {
+            "number": 3,
+            "time": "0:15–0:24",
+            "title": "The Airflow Cycle",
+            "vo": "Because that hot air is lighter, it rises. Cooler air then moves in from the sides, bringing fresh oxygen toward the flame.",
+            "visual": "Show a simple convection cycle around the candle. Orange arrows rise above the flame while cool air arrows move inward from both sides near the base. Hiro gestures toward the circular airflow pattern.",
+            "camera": "Slow zoom out to reveal the complete airflow cycle.",
+            "prompt": "Hiro is a minimalist friendly stick figure with a round white head, thick black outline, tiny expressive black eyes, simple mouth and thin black line arms and legs. Keep the same character design. Scene: Hiro stands beside a candle while a clear convection circulation pattern is illustrated around it. Warm amber-orange arrows travel upward above the flame. Cooler pale blue arrows move inward from both sides near the base of the candle, showing fresh air entering. Use a few curved arrows to make the circulation easy to understand without clutter. Hiro points toward the airflow with an excited expression. Pale warm cream background, black clean line art, amber-orange #F5A524. Flat 2D educational illustration, balanced composition, vertical 9:16. No gradients, no shadows, no 3D, no photorealism, no text, no letters, no watermark."
+          },
+          {
+            "number": 4,
+            "time": "0:24–0:33",
+            "title": "Why the Flame Stretches",
+            "vo": "This movement is called convection. The rising gases create the familiar tall, teardrop-shaped flame we see every day.",
+            "visual": "Show a close-up of the candle flame. Use simple orange flow lines moving upward and gently stretching the flame. Hiro stands at the side, looking impressed. The teardrop shape should be unmistakable.",
+            "camera": "Slow push-in on the flame, following its pointed tip.",
+            "prompt": "Hiro is a minimalist friendly stick figure with a round white head, thick black outline, tiny expressive black eyes, simple mouth, and thin black line arms and legs. Maintain consistent design and proportions. Scene: close-up educational illustration of a candle flame showing its familiar elongated teardrop shape. The lower part is near the wick and the pointed upper tip extends vertically. A few curved amber-orange airflow lines rise around the flame to show convection stretching it upward. Hiro stands beside the candle with an impressed expression, one hand raised toward the flame. Pale warm cream background, clean black line art, amber-orange accent #F5A524. Flat 2D science illustration, clear readable silhouette, vertical 9:16. No gradients, no shadows, no 3D, no photorealism, no text, no letters, no watermark."
+          },
+          {
+            "number": 5,
+            "time": "0:33–0:45",
+            "title": "What Happens in Space?",
+            "vo": "But in space, where gravity-driven convection is greatly reduced, something strange happens. The flame can become almost spherical, often glowing blue!",
+            "visual": "Create a clear comparison between Earth and a microgravity environment. On the left, show a normal elongated yellow candle flame. On the right, show a rounded blue flame in a simplified space-station environment. Hiro floats between the two, looking astonished. Keep the image educational rather than photorealistic.",
+            "camera": "Horizontal reveal from the Earth flame to the spherical microgravity flame.",
+            "prompt": "Hiro is a minimalist friendly stick figure with a round white head, thick black outline, tiny expressive black eyes, simple mouth, thin black line arms and legs. Maintain exactly the same face and proportions. Scene: a clean side-by-side educational comparison. LEFT: a conventional candle flame on Earth, tall, pointed and yellow-orange, with small upward airflow arrows. RIGHT: a candle burning in a simplified spacecraft microgravity environment, showing a rounded almost spherical blue flame with no strong upward convection arrows. Hiro floats gently between both examples with a dramatically surprised expression, pointing at the rounded blue flame. Use a simple split composition with a pale warm cream background and subtle spacecraft window shapes. Amber-orange #F5A524 accents on the Earth side, restrained blue on the space side. Flat 2D educational illustration, extremely clear contrast, vertical 9:16 composition. No gradients, no shadows, no 3D, no photorealism, no text, no letters, no watermark."
+          },
+          {
+            "number": 6,
+            "time": "0:45–0:54",
+            "title": "The Final Reveal",
+            "vo": "So fire doesn't simply rise because it's fire. Gravity shapes the airflow that carries it upward. Even a tiny candle reveals the power of gravity!",
+            "visual": "Return to the opening composition. Hiro looks at the familiar candle again, but now confidently points to the rising flame. Show a small circular airflow illustration behind it. End with the candle in a similar position to Scene 1 for a smooth loop.",
+            "camera": "Slow pull-back to match the framing of Scene 1.",
+            "prompt": "Hiro is a minimalist friendly stick figure with a round white head, thick black outline, tiny expressive black eyes, simple mouth, and thin black line arms and legs. Keep identical character proportions and facial design. Scene: return to the same composition as the opening scene. Hiro stands next to the same small burning candle on a simple table. This time Hiro smiles confidently and points toward the upward-pointing teardrop-shaped flame, understanding the science behind it. Add a subtle curved amber-orange convection arrow near the flame. Pale warm cream background, clean black line art, amber-orange accent #F5A524. Composition: medium shot, Hiro on the left, candle on the right, similar framing and spacing to the opening scene for a seamless video loop. Flat 2D educational illustration, friendly and minimal, vertical 9:16. No gradients, no shadows, no 3D, no photorealism, no text, no letters, no watermark."
+          }
+        ]
+      }
+    </script>
+
+    <script>
+      const EPISODE = 36;
+      const THEME_KEY = `hiro-episode-${EPISODE}-theme`;
+      const CHECKLIST_KEY = `hiro-episode-${EPISODE}-checklist`;
+
+      const content = JSON.parse(
+        document.getElementById("content").textContent,
+      );
+
+      const escapeHTML = (str) =>
+        String(str).replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+
+      function renderScenes() {
+        const container = document.getElementById("sceneList");
+
+        container.innerHTML = content.scenes
+          .map(
+            (scene) => `
+    <article class="scene">
+      <div class="scene-top">
+        <div class="scene-number">${scene.number}</div>
+        <div class="scene-heading">
+          <strong>${escapeHTML(scene.title)}</strong>
+          <small>Scene ${scene.number} · ${escapeHTML(scene.time)}</small>
+        </div>
+      </div>
+
+      <div class="scene-body">
+        <div class="field">
+          <span class="field-label">Voice-over</span>
+          <div class="vo" id="vo-${scene.number}">
+            ${escapeHTML(scene.vo)}
+          </div>
+          <div class="button-row">
+            <button class="btn" onclick="copySceneVO(${scene.number})">
+              Copy Voice-over
+            </button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Visual Direction</span>
+          <div class="visual">${escapeHTML(scene.visual)}</div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Camera Direction</span>
+          <div class="visual">${escapeHTML(scene.camera)}</div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">AI Image Generation Prompt</span>
+          <div class="prompt" id="prompt-${scene.number}">${escapeHTML(scene.prompt)}</div>
+          <div class="button-row">
+            <button class="btn primary" onclick="copyScenePrompt(${scene.number})">
+              Copy Image Prompt
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+  `,
+          )
+          .join("");
+      }
+
+      function copyText(id) {
+        const el = document.getElementById(id);
+        return copyValue(el.innerText || el.textContent);
+      }
+
+      function copyValue(value) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard
+            .writeText(value)
+            .then(showToast)
+            .catch(() => fallbackCopy(value));
+        } else {
+          fallbackCopy(value);
+        }
+      }
+
+      function fallbackCopy(value) {
+        const area = document.createElement("textarea");
+        area.value = value;
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        try {
+          document.execCommand("copy");
+          showToast();
+        } catch {
+          showToast("Copy failed. Please select the text manually.");
+        }
+        area.remove();
+      }
+
+      function copySceneVO(number) {
+        const scene = content.scenes.find((s) => s.number === number);
+        if (scene) copyValue(scene.vo);
+      }
+
+      function copyScenePrompt(number) {
+        const scene = content.scenes.find((s) => s.number === number);
+        if (scene) copyValue(scene.prompt);
+      }
+
+      function copyNarration() {
+        copyValue(content.scenes.map((s) => s.vo).join("\n\n"));
+      }
+
+      let toastTimer;
+
+      function showToast(message = "Copied to clipboard!") {
+        const toast = document.getElementById("toast");
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
+      }
+
+      // Theme
+      function setTheme(theme) {
+        document.documentElement.dataset.theme = theme;
+        localStorage.setItem(THEME_KEY, theme);
+        document.getElementById("themeToggle").textContent =
+          theme === "dark" ? "☀ Light" : "☾ Dark";
+      }
+
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        const current = document.documentElement.dataset.theme || "light";
+        setTheme(current === "light" ? "dark" : "light");
+      });
+
+      // Checklist persistence
+      function initChecklist() {
+        let saved = {};
+
+        try {
+          saved = JSON.parse(localStorage.getItem(CHECKLIST_KEY) || "{}");
+        } catch {
+          saved = {};
+        }
+
+        document.querySelectorAll("#checklist input").forEach((input) => {
+          input.checked = Boolean(saved[input.id]);
+
+          input.addEventListener("change", () => {
+            saved[input.id] = input.checked;
+            localStorage.setItem(CHECKLIST_KEY, JSON.stringify(saved));
+          });
+        });
+      }
+
+      // Full narration
+      function initNarration() {
+        document.getElementById("fullNarration").textContent = content.scenes
+          .map((scene) => scene.vo)
+          .join("\n\n");
+      }
+
+      renderScenes();
+      initNarration();
+      initChecklist();
+      setTheme(localStorage.getItem(THEME_KEY) || "light");
+    </script>
+  </body>
+</html>
