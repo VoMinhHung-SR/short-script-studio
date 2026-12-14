@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f5ef" />
+    <title>
+      Why Do Some Animals' Eyes Glow in the Dark? | Everyday Mysteries
+    </title>
+
+    <style>
+      :root {
+        --bg: #f7f5ef;
+        --surface: #fffefa;
+        --text: #242424;
+        --muted: #77746e;
+        --line: #e7e2d8;
+        --accent: #f5a524;
+        --soft: #fff3d9;
+        --shadow: 0 8px 30px rgba(40, 35, 20, 0.045);
+      }
+      [data-theme="dark"] {
+        --bg: #191919;
+        --surface: #242424;
+        --text: #f3f0e8;
+        --muted: #aaa69d;
+        --line: #383630;
+        --accent: #f5a524;
+        --soft: #382d1d;
+        --shadow: none;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          Inter,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        line-height: 1.65;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+      .container {
+        width: min(900px, calc(100% - 36px));
+        margin: auto;
+      }
+      header {
+        border-bottom: 1px solid var(--line);
+        padding: 18px 0;
+      }
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand {
+        font-weight: 800;
+        letter-spacing: -0.5px;
+      }
+      .brand span {
+        color: var(--accent);
+      }
+      .btn {
+        background: var(--surface);
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 8px 13px;
+        font-size: 12px;
+        font-weight: 650;
+        transition: 0.2s;
+      }
+      .btn:hover {
+        border-color: var(--accent);
+      }
+      .btn.primary {
+        background: var(--accent);
+        color: #242424;
+        border-color: var(--accent);
+      }
+      .hero {
+        padding: 54px 0 32px;
+      }
+      .eyebrow {
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.8px;
+        text-transform: uppercase;
+      }
+      h1 {
+        font-size: clamp(32px, 6vw, 52px);
+        letter-spacing: -2px;
+        line-height: 1.1;
+        max-width: 750px;
+        margin: 14px 0;
+      }
+      .subtitle {
+        font-size: 16px;
+        color: var(--muted);
+        max-width: 650px;
+      }
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 22px;
+      }
+      .tag {
+        border: 1px solid var(--line);
+        border-radius: 30px;
+        padding: 5px 11px;
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .tag.highlight {
+        background: var(--soft);
+        color: var(--text);
+        border-color: transparent;
+      }
+      section {
+        margin: 24px 0;
+      }
+      .section-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 15px;
+      }
+      h2 {
+        font-size: 21px;
+        letter-spacing: -0.5px;
+        margin: 0;
+      }
+      h3 {
+        font-size: 16px;
+        margin: 0 0 8px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        padding: 21px;
+        box-shadow: var(--shadow);
+      }
+      .character-prompt {
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.8;
+        margin: 10px 0 16px;
+      }
+      .scene-list {
+        display: grid;
+        gap: 14px;
+      }
+      .scene {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      .scene-top {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 18px;
+        border-bottom: 1px solid var(--line);
+      }
+      .scene-number {
+        width: 34px;
+        height: 34px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        background: var(--soft);
+        border-radius: 10px;
+        font-weight: 800;
+        color: var(--text);
+      }
+      .scene-heading {
+        flex: 1;
+      }
+      .scene-heading strong {
+        display: block;
+        font-size: 14px;
+      }
+      .scene-heading small {
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .scene-body {
+        padding: 17px 18px;
+      }
+      .field {
+        margin-bottom: 16px;
+      }
+      .field:last-child {
+        margin-bottom: 0;
+      }
+      .field-label {
+        display: block;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      .vo {
+        font-size: 14px;
+        font-weight: 650;
+        line-height: 1.7;
+      }
+      .visual {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .prompt {
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 12px;
+        font-size: 12px;
+        line-height: 1.75;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .button-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-top: 11px;
+      }
+      .full-narration {
+        font-size: 14px;
+        line-height: 1.9;
+        white-space: pre-line;
+        margin: 12px 0;
+      }
+      .checklist {
+        display: grid;
+        gap: 12px;
+      }
+      .check-item {
+        display: flex;
+        gap: 11px;
+        align-items: flex-start;
+        font-size: 13px;
+      }
+      .check-item input {
+        accent-color: var(--accent);
+        width: 17px;
+        height: 17px;
+        margin-top: 3px;
+        flex-shrink: 0;
+      }
+      .check-item label {
+        cursor: pointer;
+      }
+      .check-item input:checked + label {
+        text-decoration: line-through;
+        color: var(--muted);
+      }
+      .publish-grid {
+        display: grid;
+        gap: 14px;
+      }
+      .publish-field {
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        padding: 14px;
+      }
+      .publish-field p {
+        font-size: 13px;
+        margin: 8px 0;
+      }
+      .notes {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .source-list {
+        padding-left: 20px;
+      }
+      .source-list li {
+        margin: 10px 0;
+        font-size: 13px;
+      }
+      .callout {
+        background: var(--soft);
+        border-radius: 12px;
+        padding: 16px;
+        font-size: 13px;
+        margin-top: 14px;
+      }
+      footer {
+        margin-top: 55px;
+        padding: 25px 0;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 11px;
+      }
+      a {
+        color: var(--text);
+        text-decoration-color: var(--accent);
+        overflow-wrap: anywhere;
+      }
+      .toast {
+        position: fixed;
+        bottom: 22px;
+        left: 50%;
+        transform: translate(-50%, 20px);
+        opacity: 0;
+        pointer-events: none;
+        background: var(--text);
+        color: var(--bg);
+        padding: 11px 18px;
+        border-radius: 9px;
+        font-size: 12px;
+        transition: 0.25s;
+        z-index: 99;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+      @media (max-width: 600px) {
+        .hero {
+          padding-top: 38px;
+        }
+        .card {
+          padding: 16px;
+        }
+        .scene-body {
+          padding: 14px;
+        }
+        .scene-top {
+          padding: 13px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="container header-inner">
+        <div class="brand">Everyday <span>Mysteries</span> / Hiro</div>
+        <button class="btn" id="themeToggle">☾ Theme</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="hero">
+        <div class="eyebrow">Episode 37 · Nature & Biology</div>
+        <h1>Why Do Some Animals' Eyes Glow in the Dark?</h1>
+        <p class="subtitle">
+          Their eyes look like tiny lights in the darkness. But the real
+          explanation is even more fascinating.
+        </p>
+        <div class="meta">
+          <span class="tag highlight">50–55 Seconds</span>
+          <span class="tag">6 Scenes</span>
+          <span class="tag">9:16 Vertical</span>
+          <span class="tag">1080 × 1920</span>
+          <span class="tag">Nature & Biology</span>
+        </div>
+      </div>
+
+      <section>
+        <div class="section-heading"><h2>01. Character Reference</h2></div>
+        <div class="card">
+          <h3>Hiro — Master Character Prompt</h3>
+          <p class="character-prompt" id="characterPrompt">
+            Hiro is a minimalist, friendly stick figure character. A round white
+            head with a thick black outline, tiny expressive black eyes, a
+            simple mouth, and thin black line arms and legs. Consistent
+            proportions and facial design in every image. Flat 2D illustration,
+            pale warm cream background, clean black line art, amber-orange
+            accent color #F5A524. Simple readable compositions, charming
+            expressions, subtle visual storytelling. No gradients, no shadows,
+            no 3D, no text, no letters, no watermark.
+          </p>
+          <button class="btn primary" onclick="copyText('characterPrompt')">
+            Copy Character Prompt
+          </button>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-heading">
+          <h2>02. Storyboard</h2>
+          <span class="tag">6 Scenes</span>
+        </div>
+        <div class="scene-list" id="sceneList"></div>
+      </section>
+
+      <section>
+        <div class="section-heading"><h2>03. Full Narration</h2></div>
+        <div class="card">
+          <div class="full-narration" id="fullNarration"></div>
+          <button class="btn primary" onclick="copyNarration()">
+            Copy Full Narration
+          </button>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-heading">
+          <h2>04. CapCut Production Checklist</h2>
+        </div>
+        <div class="card">
+          <p class="notes">
+            Track your production progress. Your checklist is saved
+            automatically.
+          </p>
+          <div class="checklist" id="checklist">
+            <div class="check-item">
+              <input type="checkbox" id="c1" />
+              <label for="c1">Generate 6 consistent Hiro images.</label>
+            </div>
+            <div class="check-item">
+              <input type="checkbox" id="c2" />
+              <label for="c2">Set project to 9:16 / 1080 × 1920.</label>
+            </div>
+            <div class="check-item">
+              <input type="checkbox" id="c3" />
+              <label for="c3">Record or generate English voice-over.</label>
+            </div>
+            <div class="check-item">
+              <input type="checkbox" id="c4" />
+              <label for="c4">Add accurate English subtitles.</label>
+            </div>
+            <div class="check-item">
+              <input type="checkbox" id="c5" />
+              <label for="c5"
+                >Add subtle camera movement and transitions.</label
+              >
+            </div>
+            <div class="check-item">
+              <input type="checkbox" id="c6" />
+              <label for="c6">Add sound effects and gentle ambience.</label>
+            </div>
+            <div class="check-item">
+              <input type="checkbox" id="c7" />
+              <label for="c7">Create a smooth ending loop.</label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-heading"><h2>05. Publishing Kit</h2></div>
+        <div class="publish-grid">
+          <div class="publish-field">
+            <span class="field-label">YouTube Shorts Title</span>
+            <p id="pubTitle">
+              Why Do Cats' Eyes Glow in the Dark? The Science Is Fascinating! 🐈
+            </p>
+            <button class="btn" onclick="copyText('pubTitle')">
+              Copy Title
+            </button>
+          </div>
+
+          <div class="publish-field">
+            <span class="field-label">Caption / Description</span>
+            <p id="pubCaption">
+              Have you ever seen a cat's eyes glowing in the darkness? Here's
+              the surprising truth: they aren't producing light at all! A
+              special reflective layer inside some animals' eyes helps them make
+              better use of available light. It's called the tapetum lucidum.
+              Nature has some incredible secrets hiding in plain sight. Follow
+              Everyday Mysteries for more!
+            </p>
+            <button class="btn" onclick="copyText('pubCaption')">
+              Copy Caption
+            </button>
+          </div>
+
+          <div class="publish-field">
+            <span class="field-label">Hashtags</span>
+            <p id="pubHashtags">
+              #EverydayMysteries #AnimalFacts #ScienceExplained #NatureFacts
+              #CatEyes #Wildlife #DidYouKnow #ScienceShorts
+            </p>
+            <button class="btn" onclick="copyText('pubHashtags')">
+              Copy Hashtags
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-heading">
+          <h2>06. Scientific Notes & Sources</h2>
+        </div>
+        <div class="card">
+          <h3>Core Explanation</h3>
+          <p class="notes">
+            Some animals appear to have glowing eyes because of a reflective
+            structure called the tapetum lucidum. It sits behind the retina and
+            reflects incoming light back through the retina. This gives
+            photoreceptors another opportunity to capture light, improving
+            visual sensitivity in dim conditions.
+          </p>
+
+          <h3>How Does It Work?</h3>
+          <ul class="notes">
+            <li>
+              <strong>Light enters:</strong> Light passes through the pupil and
+              reaches the retina.
+            </li>
+            <li>
+              <strong>Reflection:</strong> Some light that was not absorbed is
+              reflected by the tapetum lucidum.
+            </li>
+            <li>
+              <strong>Second opportunity:</strong> The reflected light passes
+              through the retina again, giving photoreceptors another chance to
+              detect it.
+            </li>
+            <li>
+              <strong>Night vision:</strong> This adaptation helps many animals
+              see in low-light environments.
+            </li>
+            <li>
+              <strong>Eyeshine:</strong> When a flashlight or camera flash
+              illuminates the eye from the right angle, some reflected light
+              travels back toward the observer, making the eyes appear to glow.
+            </li>
+          </ul>
+
+          <h3>Why Are the Eyes Different Colors?</h3>
+          <p class="notes">
+            Eyeshine may appear yellow, green, blue, orange or other colors. The
+            appearance depends on the animal's eye structure, reflective
+            material, pigmentation, light source and viewing angle. The color
+            alone is not a reliable way to identify an animal.
+          </p>
+
+          <h3>Accuracy Notes</h3>
+          <ul class="notes">
+            <li>
+              Animals do not generate light from their eyes. The effect is
+              reflected light.
+            </li>
+            <li>Not every animal has a tapetum lucidum.</li>
+            <li>
+              Humans do not have this specialized reflective layer. Human
+              red-eye in flash photography is a different phenomenon involving
+              light reflected from the back of the eye.
+            </li>
+            <li>
+              The benefit of the tapetum is improved light sensitivity, not
+              supernatural night vision.
+            </li>
+            <li>
+              Some animals can show eyeshine through other eye structures, so do
+              not claim every glowing animal eye works in exactly the same way.
+            </li>
+          </ul>
+
+          <h3>Credible References</h3>
+          <ol class="source-list">
+            <li>
+              <strong>Texas Parks and Wildlife Department — Eyeshine</strong
+              ><br />
+              <a
+                href="https://tpwd.texas.gov/publications/nonpwdpubs/young_naturalist/animals/eyeshine/index.phtml"
+                target="_blank"
+                rel="noopener"
+                >Read educational explanation</a
+              >
+            </li>
+            <li>
+              <strong
+                >VCA Animal Hospitals — Why Do Pets' Eyes Glow in the
+                Dark?</strong
+              ><br />
+              <a
+                href="https://vcahospitals.com/resources/conditions-dog/eyes-ears-nose/why-do-pet-s-eyes-glow-in-the-dark"
+                target="_blank"
+                rel="noopener"
+                >Read veterinary explanation</a
+              >
+            </li>
+            <li>
+              <strong
+                >Ollivier et al. — Comparative Morphology of the Tapetum Lucidum
+                (2004)</strong
+              ><br />
+              <a
+                href="https://pubmed.ncbi.nlm.nih.gov/14738502/"
+                target="_blank"
+                rel="noopener"
+                >Read scientific research abstract</a
+              >
+            </li>
+            <li>
+              <strong
+                >Wisconsin Department of Natural Resources — Illuminating the
+                Science of Eyeshine</strong
+              ><br />
+              <a
+                href="https://dnr.wisconsin.gov/topic/research/snapshot/articles/Oct2025"
+                target="_blank"
+                rel="noopener"
+                >Read wildlife science article</a
+              >
+            </li>
+          </ol>
+
+          <div class="callout">
+            <strong>Key takeaway:</strong> Some animals' eyes don't actually
+            glow. They reflect light using a specialized structure that helps
+            them make better use of the darkness.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <strong>Everyday Mysteries / Hiro</strong>
+        <p>Curiosity starts with the things we see every day.</p>
+        <p>Episode 37 · Why Do Some Animals' Eyes Glow in the Dark?</p>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast">Copied to clipboard!</div>
+
+    <script id="content" type="application/json">
+      {
+        "episode": 37,
+        "title": "Why Do Some Animals' Eyes Glow in the Dark?",
+        "duration": "50–55 seconds",
+        "category": "Nature & Biology",
+        "scenes": [
+          {
+            "number": 1,
+            "time": "0:00–0:07",
+            "title": "The Mysterious Eyes",
+            "vo": "Have you ever seen a cat's eyes glow in the dark? Here's the strange part: their eyes aren't producing light at all!",
+            "visual": "Hiro stands in a dark nighttime setting and notices a pair of bright green cat eyes in the distance. The cat's body is mostly hidden in the darkness. The eyes are the visual focus. Hiro looks surprised and slightly curious.",
+            "camera": "Slow push-in toward the glowing eyes.",
+            "prompt": "Hiro is a minimalist, friendly stick figure with a round white head, thick black outline, tiny expressive black eyes, simple mouth and thin black line arms and legs. Keep exactly the same character proportions and facial design. Scene: a nighttime outdoor setting with a friendly cat sitting partly in the shadows. Only the cat's two eyes are clearly visible, reflecting a vivid but natural green-yellow light from an unseen flashlight. Hiro stands nearby, looking surprised and pointing toward the eyes. The cat should look mysterious but not frightening. Use a pale warm cream background with a dark charcoal nighttime foreground, clean black line art and subtle amber-orange #F5A524 accents. Composition: glowing eyes near the center, Hiro in the lower-left area, clear focal point. Flat 2D educational illustration, vertical 9:16 composition. No gradients, no shadows, no 3D, no photorealism, no text, no letters, no watermark."
+          },
+          {
+            "number": 2,
+            "time": "0:07–0:15",
+            "title": "It's Not Real Light",
+            "vo": "The secret is a special reflective layer inside the eyes. It acts a little like a tiny mirror.",
+            "visual": "Transition to a simplified cross-section of an animal eye. Hiro points at the back of the eye, where a shiny reflective layer is highlighted in amber. Use a clean educational cutaway, not a realistic anatomical image.",
+            "camera": "Smooth zoom into the eye cross-section.",
+            "prompt": "Hiro is a minimalist friendly stick figure with a round white head, thick black outline, tiny expressive black eyes, simple mouth and thin black line arms and legs. Maintain consistent character proportions and design. Scene: a large simplified side-view cross-section of a cat's eye displayed as an educational diagram. Clearly show the pupil, lens, retina and a small reflective layer behind the retina highlighted in amber-orange #F5A524. Hiro stands beside the eye diagram and points toward the reflective layer with a curious expression. Use clean simplified anatomical shapes rather than photorealistic details. Pale warm cream background, clean black line art, restrained amber accents. Balanced composition with the eye diagram occupying most of the frame and Hiro visible beside it. Flat 2D educational illustration, vertical 9:16. No gradients, no shadows, no 3D, no photorealism, no text, no letters, no watermark."
+          },
+          {
+            "number": 3,
+            "time": "0:15–0:24",
+            "title": "The Second Chance",
+            "vo": "It's called the tapetum lucidum. It reflects some light back through the retina, giving light-sensitive cells another chance to detect it.",
+            "visual": "Show a simplified eye cutaway with one light ray entering through the pupil, reaching the retina, reflecting off the tapetum lucidum and traveling back through the retina. Hiro traces the light path with his finger. Use arrows and clear visual direction.",
+            "camera": "Follow the light ray as it enters and reflects.",
+            "prompt": "Hiro is a minimalist friendly stick figure with a round white head, thick black outline, tiny expressive black eyes, simple mouth and thin black line arms and legs. Keep identical proportions and facial design. Scene: a clear educational cross-section of an animal eye. Show a narrow amber-yellow light ray entering through the pupil, passing through the lens toward the retina, and then reflecting from a thin shiny tapetum lucidum layer behind the retina. Show a second light ray traveling back through the retinal area. Use distinct simple directional arrows to explain the light path. Hiro stands to the side and traces the ray with one hand, looking fascinated. Pale warm cream background, clean black line art, amber-orange #F5A524 highlights. Simple readable 2D scientific illustration, vertical 9:16 composition. No gradients, no shadows, no 3D, no photorealism, no text, no letters, no watermark."
+          },
+          {
+            "number": 4,
+            "time": "0:24–0:33",
+            "title": "Built for Low Light",
+            "vo": "This gives the eye more chances to capture available light, helping many animals see better when their surroundings are dim.",
+            "visual": "Show a cat moving confidently through a dimly lit environment. Its eyes are visible, while simple light rays and subtle environmental details suggest low-light vision. Hiro observes the cat following a small object.",
+            "camera": "Gentle side tracking movement following the cat.",
+            "prompt": "Hiro is a minimalist friendly stick figure with a round white head, thick black outline, tiny expressive black eyes, simple mouth and thin black line arms and legs. Maintain the same character design. Scene: a friendly domestic cat walks confidently through a dimly lit nighttime environment, noticing a small toy on the floor. The cat's eyes show a subtle natural reflective shine. Hiro watches with an impressed expression. Use a few delicate amber light-ray elements around the cat to suggest how available light is used more effectively, without making the animal look like it has supernatural powers. Pale warm cream background with simple dark charcoal environmental shapes, clean black line art and amber-orange #F5A524 accents. Flat 2D illustration, clear visual storytelling, vertical 9:16. No gradients, no shadows, no 3D, no photorealism, no text, no letters, no watermark."
+          },
+          {
+            "number": 5,
+            "time": "0:33–0:44",
+            "title": "Why Humans Don't Glow",
+            "vo": "Humans don't have this special reflective layer. That's why a flashlight can reveal glowing animal eyes, but not the same effect in ours.",
+            "visual": "Create a side-by-side comparison of a cat's eye and a human eye. Highlight the reflective layer in the animal eye and show its absence in the human eye. Hiro stands between the two diagrams, comparing them.",
+            "camera": "Slow horizontal pan from the animal eye to the human eye.",
+            "prompt": "Hiro is a minimalist friendly stick figure with a round white head, thick black outline, tiny expressive black eyes, simple mouth and thin black line arms and legs. Maintain identical design and proportions. Scene: a clean side-by-side educational comparison of two simplified eye cross-sections. LEFT: a cat eye with a clearly visible reflective tapetum lucidum layer behind the retina, highlighted in amber-orange. RIGHT: a human eye with no tapetum lucidum, showing a dark pigmented layer behind the retina. Hiro stands between the diagrams, looking from one to the other with a thoughtful expression. Make the difference extremely easy to understand through simple shapes and restrained color coding. Pale warm cream background, clean black line art, amber-orange #F5A524 accents. Flat 2D educational illustration, vertical 9:16 composition. No gradients, no shadows, no 3D, no photorealism, no text, no letters, no watermark."
+          },
+          {
+            "number": 6,
+            "time": "0:44–0:54",
+            "title": "The Final Reveal",
+            "vo": "So those glowing eyes are really tiny reflections, not tiny headlights. Nature built animals a clever way to use light twice!",
+            "visual": "Return to the opening nighttime composition. The cat looks toward Hiro, with its eyes reflecting a small beam of light. Hiro smiles and points at the reflection. Match the framing of Scene 1 to create a smooth loop.",
+            "camera": "Slow pull-back matching the opening composition.",
+            "prompt": "Hiro is a minimalist friendly stick figure with a round white head, thick black outline, tiny expressive black eyes, simple mouth and thin black line arms and legs. Keep the same character proportions and facial design. Scene: return to the opening nighttime composition. A friendly cat sits partially in the shadows, its eyes showing a small natural green-yellow reflection from a subtle off-frame flashlight. Hiro stands nearby, smiling confidently and pointing toward the reflected eyes, now understanding the mystery. Include a small subtle light ray directed toward the cat to communicate reflection rather than self-generated light. Use a pale warm cream background with simple dark charcoal nighttime shapes, clean black line art and amber-orange #F5A524 accents. Composition: cat near the center and Hiro in the lower-left, matching the framing of Scene 1 for a seamless loop. Flat 2D educational illustration, vertical 9:16. No gradients, no shadows, no 3D, no photorealism, no text, no letters, no watermark."
+          }
+        ]
+      }
+    </script>
+
+    <script>
+      const EPISODE = 37;
+      const THEME_KEY = `hiro-episode-${EPISODE}-theme`;
+      const CHECKLIST_KEY = `hiro-episode-${EPISODE}-checklist`;
+
+      const content = JSON.parse(
+        document.getElementById("content").textContent,
+      );
+
+      const escapeHTML = (str) =>
+        String(str).replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+
+      function renderScenes() {
+        const container = document.getElementById("sceneList");
+
+        container.innerHTML = content.scenes
+          .map(
+            (scene) => `
+    <article class="scene">
+      <div class="scene-top">
+        <div class="scene-number">${scene.number}</div>
+        <div class="scene-heading">
+          <strong>${escapeHTML(scene.title)}</strong>
+          <small>Scene ${scene.number} · ${escapeHTML(scene.time)}</small>
+        </div>
+      </div>
+
+      <div class="scene-body">
+        <div class="field">
+          <span class="field-label">Voice-over</span>
+          <div class="vo" id="vo-${scene.number}">
+            ${escapeHTML(scene.vo)}
+          </div>
+          <div class="button-row">
+            <button class="btn" onclick="copySceneVO(${scene.number})">
+              Copy Voice-over
+            </button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Visual Direction</span>
+          <div class="visual">${escapeHTML(scene.visual)}</div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Camera Direction</span>
+          <div class="visual">${escapeHTML(scene.camera)}</div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">AI Image Generation Prompt</span>
+          <div class="prompt" id="prompt-${scene.number}">${escapeHTML(scene.prompt)}</div>
+          <div class="button-row">
+            <button class="btn primary" onclick="copyScenePrompt(${scene.number})">
+              Copy Image Prompt
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+  `,
+          )
+          .join("");
+      }
+
+      function copyText(id) {
+        const el = document.getElementById(id);
+        return copyValue(el.innerText || el.textContent);
+      }
+
+      function copyValue(value) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard
+            .writeText(value)
+            .then(showToast)
+            .catch(() => fallbackCopy(value));
+        } else {
+          fallbackCopy(value);
+        }
+      }
+
+      function fallbackCopy(value) {
+        const area = document.createElement("textarea");
+        area.value = value;
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+
+        try {
+          document.execCommand("copy");
+          showToast();
+        } catch {
+          showToast("Copy failed. Please select the text manually.");
+        }
+
+        area.remove();
+      }
+
+      function copySceneVO(number) {
+        const scene = content.scenes.find((s) => s.number === number);
+        if (scene) copyValue(scene.vo);
+      }
+
+      function copyScenePrompt(number) {
+        const scene = content.scenes.find((s) => s.number === number);
+        if (scene) copyValue(scene.prompt);
+      }
+
+      function copyNarration() {
+        copyValue(content.scenes.map((s) => s.vo).join("\n\n"));
+      }
+
+      let toastTimer;
+
+      function showToast(message = "Copied to clipboard!") {
+        const toast = document.getElementById("toast");
+        toast.textContent = message;
+        toast.classList.add("show");
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove("show");
+        }, 2000);
+      }
+
+      // Theme
+      function setTheme(theme) {
+        document.documentElement.dataset.theme = theme;
+        localStorage.setItem(THEME_KEY, theme);
+
+        document.getElementById("themeToggle").textContent =
+          theme === "dark" ? "☀ Light" : "☾ Dark";
+      }
+
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        const current = document.documentElement.dataset.theme || "light";
+        setTheme(current === "light" ? "dark" : "light");
+      });
+
+      // Checklist persistence
+      function initChecklist() {
+        let saved = {};
+
+        try {
+          saved = JSON.parse(localStorage.getItem(CHECKLIST_KEY) || "{}");
+        } catch {
+          saved = {};
+        }
+
+        document.querySelectorAll("#checklist input").forEach((input) => {
+          input.checked = Boolean(saved[input.id]);
+
+          input.addEventListener("change", () => {
+            saved[input.id] = input.checked;
+            localStorage.setItem(CHECKLIST_KEY, JSON.stringify(saved));
+          });
+        });
+      }
+
+      // Full narration
+      function initNarration() {
+        document.getElementById("fullNarration").textContent = content.scenes
+          .map((scene) => scene.vo)
+          .join("\n\n");
+      }
+
+      renderScenes();
+      initNarration();
+      initChecklist();
+      setTheme(localStorage.getItem(THEME_KEY) || "light");
+    </script>
+  </body>
+</html>
