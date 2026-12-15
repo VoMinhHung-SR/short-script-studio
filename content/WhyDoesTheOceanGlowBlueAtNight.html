@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>Why Does the Ocean Sometimes Glow Blue at Night? | Everyday Mysteries</title>
+
+  <style>
+    :root {
+      --bg: #f7f5ef;
+      --surface: #fffefa;
+      --text: #242424;
+      --muted: #77746e;
+      --line: #e7e2d8;
+      --accent: #f5a524;
+      --soft: #fff3d9;
+      --shadow: 0 8px 30px rgba(40, 35, 20, .045);
+    }
+
+    [data-theme="dark"] {
+      --bg: #191919;
+      --surface: #242424;
+      --text: #f3f0e8;
+      --muted: #aaa69d;
+      --line: #383630;
+      --accent: #f5a524;
+      --soft: #382d1d;
+      --shadow: none;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      transition: background .2s, color .2s;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer
+    }
+
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(900px, calc(100% - 36px));
+      margin: auto
+    }
+
+    header {
+      border-bottom: 1px solid var(--line);
+      padding: 18px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: -.5px
+    }
+
+    .brand span {
+      color: var(--accent)
+    }
+
+    .btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 8px 13px;
+      font-size: 12px;
+      font-weight: 650;
+      transition: .2s;
+    }
+
+    .btn:hover {
+      border-color: var(--accent)
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: #242424;
+      border-color: var(--accent);
+    }
+
+    .hero {
+      padding: 54px 0 32px
+    }
+
+    .eyebrow {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(32px, 6vw, 52px);
+      letter-spacing: -2px;
+      line-height: 1.1;
+      max-width: 750px;
+      margin: 14px 0;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 650px
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px
+    }
+
+    .tag {
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 5px 11px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .tag.highlight {
+      background: var(--soft);
+      color: var(--text);
+      border-color: transparent;
+    }
+
+    section {
+      margin: 24px 0
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      font-size: 21px;
+      letter-spacing: -.5px;
+      margin: 0
+    }
+
+    h3 {
+      font-size: 16px;
+      margin: 0 0 8px
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 21px;
+      box-shadow: var(--shadow);
+    }
+
+    .character-prompt {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.8;
+      margin: 10px 0 16px;
+    }
+
+    .scene-list {
+      display: grid;
+      gap: 14px
+    }
+
+    .scene {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .scene-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .scene-number {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: var(--soft);
+      border-radius: 10px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .scene-heading {
+      flex: 1
+    }
+
+    .scene-heading strong {
+      display: block;
+      font-size: 14px
+    }
+
+    .scene-heading small {
+      color: var(--muted);
+      font-size: 11px
+    }
+
+    .scene-body {
+      padding: 17px 18px
+    }
+
+    .field {
+      margin-bottom: 16px
+    }
+
+    .field:last-child {
+      margin-bottom: 0
+    }
+
+    .field-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .vo {
+      font-size: 14px;
+      font-weight: 650;
+      line-height: 1.7
+    }
+
+    .visual {
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    .prompt {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 12px;
+      font-size: 12px;
+      line-height: 1.75;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 11px
+    }
+
+    .full-narration {
+      font-size: 14px;
+      line-height: 1.9;
+      white-space: pre-line;
+      margin: 12px 0;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 12px
+    }
+
+    .check-item {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      font-size: 13px;
+    }
+
+    .check-item input {
+      accent-color: var(--accent);
+      width: 17px;
+      height: 17px;
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .check-item label {
+      cursor: pointer
+    }
+
+    .check-item input:checked+label {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .publish-grid {
+      display: grid;
+      gap: 14px
+    }
+
+    .publish-field {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 14px;
+    }
+
+    .publish-field p {
+      font-size: 13px;
+      margin: 8px 0
+    }
+
+    .notes {
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    .source-list {
+      padding-left: 20px
+    }
+
+    .source-list li {
+      margin: 10px 0;
+      font-size: 13px
+    }
+
+    .callout {
+      background: var(--soft);
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 13px;
+      margin-top: 14px;
+    }
+
+    footer {
+      margin-top: 55px;
+      padding: 25px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    a {
+      color: var(--text);
+      text-decoration-color: var(--accent);
+      overflow-wrap: anywhere
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translate(-50%, 20px);
+      opacity: 0;
+      pointer-events: none;
+      background: var(--text);
+      color: var(--bg);
+      padding: 11px 18px;
+      border-radius: 9px;
+      font-size: 12px;
+      transition: .25s;
+      z-index: 99;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0)
+    }
+
+    @media(max-width:600px) {
+      .hero {
+        padding-top: 38px
+      }
+
+      .card {
+        padding: 16px
+      }
+
+      .scene-body {
+        padding: 14px
+      }
+
+      .scene-top {
+        padding: 13px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="brand">Everyday <span>Mysteries</span> / Hiro</div>
+      <button class="btn" id="themeToggle">☾ Theme</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <div class="hero">
+      <div class="eyebrow">Episode 38 · Nature & Science</div>
+      <h1>Why Does the Ocean Sometimes Glow Blue at Night?</h1>
+      <p class="subtitle">
+        Imagine walking along a beach at night and watching
+        every wave light up blue. The explanation is surprisingly alive.
+      </p>
+      <div class="meta">
+        <span class="tag highlight">50–55 Seconds</span>
+        <span class="tag">6 Scenes</span>
+        <span class="tag">9:16 Vertical</span>
+        <span class="tag">1080 × 1920</span>
+        <span class="tag">Nature & Science</span>
+      </div>
+    </div>
+
+    <section>
+      <div class="section-heading">
+        <h2>01. Character Reference</h2>
+      </div>
+      <div class="card">
+        <h3>Hiro — Master Character Prompt</h3>
+        <p class="character-prompt" id="characterPrompt">Hiro is a minimalist, friendly stick figure character.
+          A round white head with a thick black outline, tiny expressive black eyes, a simple mouth, and thin
+          black line arms and legs. Consistent proportions and facial design in every image. Flat 2D
+          illustration, pale warm cream background, clean black line art, amber-orange accent color #F5A524.
+          Simple readable compositions, charming expressions, subtle visual storytelling. No gradients, no
+          shadows, no 3D, no text, no letters, no watermark.</p>
+        <button class="btn primary" onclick="copyText('characterPrompt')">Copy Character Prompt</button>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2>02. Storyboard</h2>
+        <span class="tag">6 Scenes</span>
+      </div>
+      <div class="scene-list" id="sceneList"></div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2>03. Full Narration</h2>
+      </div>
+      <div class="card">
+        <div class="full-narration" id="fullNarration"></div>
+        <button class="btn primary" onclick="copyNarration()">Copy Full Narration</button>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2>04. CapCut Production Checklist</h2>
+      </div>
+      <div class="card">
+        <p class="notes">Track your production progress. Your checklist is saved automatically.</p>
+        <div class="checklist" id="checklist">
+          <div class="check-item">
+            <input type="checkbox" id="c1">
+            <label for="c1">Generate 6 consistent Hiro images.</label>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="c2">
+            <label for="c2">Set project to 9:16 / 1080 × 1920.</label>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="c3">
+            <label for="c3">Record or generate English voice-over.</label>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="c4">
+            <label for="c4">Add accurate English subtitles.</label>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="c5">
+            <label for="c5">Add subtle camera movement and transitions.</label>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="c6">
+            <label for="c6">Add sound effects and gentle ocean ambience.</label>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="c7">
+            <label for="c7">Create a smooth ending loop.</label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2>05. Publishing Kit</h2>
+      </div>
+      <div class="publish-grid">
+
+        <div class="publish-field">
+          <span class="field-label">YouTube Shorts Title</span>
+          <p id="pubTitle">Why Does the Ocean Glow Blue at Night? 🌊</p>
+          <button class="btn" onclick="copyText('pubTitle')">Copy Title</button>
+        </div>
+
+        <div class="publish-field">
+          <span class="field-label">Caption / Description</span>
+          <p id="pubCaption">Imagine walking along a beach at night and watching the waves glow bright blue!
+
+            But the ocean isn't creating this light. Tiny living organisms called dinoflagellates are
+            responsible.
+
+            When the water moves, these microscopic creatures can produce tiny flashes of blue light.
+            Millions of them can turn an ordinary wave into something magical.
+
+            Nature is full of mysteries hiding in plain sight.
+
+            Follow Everyday Mysteries for more!</p>
+          <button class="btn" onclick="copyText('pubCaption')">Copy Caption</button>
+        </div>
+
+        <div class="publish-field">
+          <span class="field-label">Hashtags</span>
+          <p id="pubHashtags">#EverydayMysteries #Bioluminescence #OceanFacts #NatureScience #Dinoflagellates
+            #ScienceExplained #OceanLife #ScienceShorts</p>
+          <button class="btn" onclick="copyText('pubHashtags')">Copy Hashtags</button>
+        </div>
+
+      </div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2>06. Scientific Notes & Sources</h2>
+      </div>
+      <div class="card">
+
+        <h3>Core Explanation</h3>
+        <p class="notes">
+          Ocean bioluminescence is light produced by living organisms
+          through chemical reactions. One common source of glowing
+          surface waves is bioluminescent dinoflagellates, microscopic
+          single-celled plankton. Mechanical disturbance in the water
+          can trigger brief flashes of blue light from these organisms.
+        </p>
+
+        <h3>How Does It Work?</h3>
+        <ul class="notes">
+          <li><strong>Living light:</strong> Some marine organisms have the ability to produce light through
+            chemical reactions inside their cells.</li>
+          <li><strong>Dinoflagellates:</strong> Certain species of these microscopic plankton can produce
+            visible flashes of light.</li>
+          <li><strong>Movement:</strong> Waves, swimming animals and moving boats can mechanically disturb the
+            water and trigger the flashes.</li>
+          <li><strong>Chemistry:</strong> In many bioluminescent systems, luciferin reacts with oxygen, with
+            luciferase helping catalyze the reaction.</li>
+          <li><strong>Blue appearance:</strong> Many marine bioluminescent organisms emit blue or blue-green
+            light, which travels relatively well through seawater.</li>
+        </ul>
+
+        <h3>Why Do They Glow?</h3>
+        <p class="notes">
+          Scientists believe bioluminescence can serve defensive
+          purposes in some dinoflagellates. A flash may startle a
+          predator or attract a larger predator that attacks the
+          organism trying to eat the dinoflagellate. The exact
+          ecological role varies by species and is not fully
+          established in every case.
+        </p>
+
+        <h3>Accuracy Notes</h3>
+        <ul class="notes">
+          <li>Not all plankton produce light. Only certain species are bioluminescent.</li>
+          <li>The water itself is not generating the light. Living organisms within it are responsible.</li>
+          <li>Do not imply every glowing beach contains the same species of dinoflagellates.</li>
+          <li>Glowing waves depend on organism abundance, environmental conditions, darkness and water
+            disturbance.</li>
+          <li>Do not claim all bioluminescent organisms use exactly the same chemical system.</li>
+          <li>Some bioluminescent algal blooms may involve harmful species. A glowing beach should not
+            automatically be considered safe for swimming or touching.</li>
+        </ul>
+
+        <h3>Credible References</h3>
+        <ol class="source-list">
+          <li>
+            <strong>Smithsonian Ocean — Bioluminescence</strong><br>
+            <a href="https://ocean.si.edu/ocean-life/fish/bioluminescence" target="_blank" rel="noopener">Read
+              Smithsonian explanation</a>
+          </li>
+          <li>
+            <strong>University of Texas Marine Science Institute — A (Living) Light in the Dark</strong><br>
+            <a href="https://utmsi.utexas.edu/science-and-the-sea/print-article/a-living-light-in-the-dark/"
+              target="_blank" rel="noopener">Read university explanation</a>
+          </li>
+          <li>
+            <strong>American Chemical Society — A Bright Glow from Tiny Creatures</strong><br>
+            <a href="https://www.acs.org/education/celebrating-chemistry-editions/2023-ccew/a-bright-glow-from-tiny-creatures.html"
+              target="_blank" rel="noopener">Read chemistry explanation</a>
+          </li>
+          <li>
+            <strong>Frontiers in Marine Science — Mechanically Stimulated Bioluminescence of Marine Plankton
+              (2023)</strong><br>
+            <a href="https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2023.1299602/full"
+              target="_blank" rel="noopener">Read scientific review</a>
+          </li>
+          <li>
+            <strong>NOAA Ocean Exploration — Bioluminescence Fact Sheet</strong><br>
+            <a href="https://oceanexplorer.noaa.gov/wp-content/uploads/2025/04/bioluminescence-fact-sheet.pdf"
+              target="_blank" rel="noopener">Read NOAA fact sheet (PDF)</a>
+          </li>
+        </ol>
+
+        <div class="callout">
+          <strong>Key takeaway:</strong> The ocean doesn't need electricity
+          to glow. Sometimes, millions of microscopic living organisms
+          can turn moving seawater into a natural light show.
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>Everyday Mysteries / Hiro</strong>
+      <p>Curiosity starts with the things we see every day.</p>
+      <p>Episode 38 · Why Does the Ocean Sometimes Glow Blue at Night?</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">Copied to clipboard!</div>
+
+  <script id="content" type="application/json">
+{
+  "episode": 38,
+  "title": "Why Does the Ocean Sometimes Glow Blue at Night?",
+  "duration": "50–55 seconds",
+  "category": "Nature & Science",
+  "scenes": [
+    {
+      "number": 1,
+      "time": "0:00–0:07",
+      "title": "The Glowing Ocean",
+      "vo": "Imagine walking along a beach at night... and every wave suddenly glows bright blue. Is the ocean actually producing light?",
+      "visual": "Hiro stands on a beach at night. A beautiful wave approaches the shore, glowing with vivid electric-blue light. Hiro looks amazed and points toward the water. The blue glow is the dominant visual element.",
+      "camera": "Slow cinematic push-in toward the glowing wave.",
+      "prompt": "Hiro is a minimalist, friendly stick figure with a round white head, thick black outline, tiny expressive black eyes, a simple mouth, and thin black line arms and legs. Maintain exactly the same character proportions and facial design. Scene: Hiro stands on a quiet beach at night, watching an incoming ocean wave that glows with vivid electric-blue bioluminescence. The water creates luminous blue streaks along the wave and shoreline, while the surrounding sea remains dark. Hiro looks amazed and points toward the glowing water. Use a dark navy nighttime sky and sea with a restrained pale warm cream foreground, clean black line art and subtle amber-orange #F5A524 accents on Hiro. Composition: Hiro in the lower left, large glowing wave sweeping across the center and right. Strong contrast, simple readable silhouette. Flat 2D educational illustration, vertical 9:16. No gradients, no shadows, no 3D, no photorealistic character, no text, no letters, no watermark."
+    },
+    {
+      "number": 2,
+      "time": "0:07–0:15",
+      "title": "Tiny Living Lights",
+      "vo": "The secret isn't electricity. It's tiny living organisms called dinoflagellates, floating in the water.",
+      "visual": "Transition from the ocean surface into a magnified underwater view. Show numerous tiny single-celled dinoflagellates suspended in water. Hiro appears beside an oversized simplified microscopic organism.",
+      "camera": "Zoom through the water into a microscopic world.",
+      "prompt": "Hiro is a minimalist friendly stick figure with a round white head, thick black outline, tiny expressive black eyes, simple mouth and thin black line arms and legs. Maintain consistent design and proportions. Scene: a magical but scientifically inspired microscopic underwater world filled with many tiny single-celled dinoflagellates floating in dark blue water. Show one larger simplified dinoflagellate with a rounded oval body and a few delicate flagella, surrounded by smaller similar organisms. Some organisms emit a very subtle blue glow. Hiro stands beside the enlarged organism, looking curious and pointing toward it. Clean educational composition, pale warm cream elements for Hiro, dark blue water and blue bioluminescent accents, amber-orange #F5A524 details. Flat 2D science illustration, vertical 9:16. No gradients, no shadows, no 3D, no photorealism, no text, no letters, no watermark."
+    },
+    {
+      "number": 3,
+      "time": "0:15–0:24",
+      "title": "Movement Triggers the Glow",
+      "vo": "When waves crash or something moves through the water, these tiny organisms can be disturbed and start flashing.",
+      "visual": "Show water moving around several dinoflagellates. A passing wave or moving fin creates visible currents, and the tiny organisms begin producing blue flashes. Hiro observes the change.",
+      "camera": "Track the moving water and follow the first flashes.",
+      "prompt": "Hiro is a minimalist friendly stick figure with a round white head, thick black outline, tiny expressive black eyes, simple mouth and thin black line arms and legs. Keep the same proportions and character design. Scene: an underwater close-up showing several simplified dinoflagellate cells suspended in water. A moving wave current sweeps past them, represented by curved directional lines. As the water moves and disturbs the tiny cells, individual cells produce brief bright blue flashes. Hiro observes the movement with an excited surprised expression. Make the cause-and-effect relationship clear: moving water first, blue flashes second. Dark navy blue underwater setting, bright blue light accents, pale cream Hiro and restrained amber-orange #F5A524 details. Flat 2D educational illustration, vertical 9:16. No gradients, no shadows, no 3D, no photorealism, no text, no letters, no watermark."
+    },
+    {
+      "number": 4,
+      "time": "0:24–0:33",
+      "title": "The Chemical Reaction",
+      "vo": "Inside their cells, a chemical reaction involving light-producing molecules creates a tiny flash of blue light.",
+      "visual": "Show an enlarged simplified dinoflagellate cell. Small molecular particles move toward each other, followed by a blue flash. Hiro points at the reaction. Avoid overly technical molecular diagrams.",
+      "camera": "Gentle zoom into the organism's interior.",
+      "prompt": "Hiro is a minimalist friendly stick figure with a round white head, thick black outline, tiny expressive black eyes, simple mouth and thin black line arms and legs. Keep consistent character proportions and facial design. Scene: an enlarged cutaway view of a simplified dinoflagellate cell. Inside the cell, show a few simple glowing particles representing luciferin and oxygen coming together, with a small blue flash indicating the light-producing chemical reaction. Include a simple enzyme-like shape representing luciferase without complicated molecular detail. Hiro stands beside the cell, pointing at the bright blue reaction with an amazed expression. Clean educational scientific visualization, dark blue interior contrasted with pale warm cream background, blue glow and restrained amber-orange #F5A524 accents. Flat 2D illustration, vertical 9:16. No gradients, no shadows, no 3D, no photorealism, no text, no letters, no watermark."
+    },
+    {
+      "number": 5,
+      "time": "0:33–0:45",
+      "title": "Millions of Tiny Flashes",
+      "vo": "One tiny flash is barely noticeable. But millions of these organisms glowing together can make an entire wave look illuminated.",
+      "visual": "Show a transition from individual glowing cells to a wide shot of a large blue bioluminescent wave. Hiro stands in the foreground as the scale of the phenomenon becomes clear.",
+      "camera": "Pull back from microscopic cells to reveal the enormous glowing shoreline.",
+      "prompt": "Hiro is a minimalist friendly stick figure with a round white head, thick black outline, tiny expressive black eyes, simple mouth and thin black line arms and legs. Maintain the exact same character design. Scene: a dramatic scale transition represented in one clear composition. In the foreground, show Hiro standing on a dark beach. In the middle distance, hundreds of tiny blue glowing points merge visually into a large incoming wave with brilliant blue bioluminescent streaks. A few small glowing organisms are visible near the waterline to suggest the microscopic source of the light. Hiro looks astonished at the enormous glowing wave. Dark navy sea and sky, electric blue bioluminescent accents, pale cream Hiro and subtle amber-orange #F5A524 details. Flat 2D educational illustration, strong depth and readable silhouettes, vertical 9:16. No gradients, no shadows, no 3D, no photorealism, no text, no letters, no watermark."
+    },
+    {
+      "number": 6,
+      "time": "0:45–0:54",
+      "title": "The Living Light Show",
+      "vo": "So the ocean isn't glowing by itself. Millions of tiny living lights are turning the waves into nature's own light show!",
+      "visual": "Return to the opening beach composition. Hiro smiles and watches the glowing blue wave. A few blue sparkles move along the shore, creating a visual ending that can loop into Scene 1.",
+      "camera": "Slow pull-back to match the opening shot.",
+      "prompt": "Hiro is a minimalist friendly stick figure with a round white head, thick black outline, tiny expressive black eyes, simple mouth and thin black line arms and legs. Maintain exactly the same proportions and facial design. Scene: return to the opening nighttime beach composition. Hiro stands on the shore smiling with wonder, watching a beautiful incoming wave illuminated by bright blue bioluminescence. Small luminous blue points sparkle along the edge of the water, suggesting countless tiny living organisms. The wave should occupy the same central and right-side area as in Scene 1. Hiro gestures toward the glowing water with a satisfied expression. Dark navy night sky, electric-blue bioluminescence, pale warm cream foreground and subtle amber-orange #F5A524 accents. Flat 2D educational illustration, composition matching Scene 1 for a smooth visual loop, vertical 9:16. No gradients, no shadows, no 3D, no photorealism, no text, no letters, no watermark."
+    }
+  ]
+}
+</script>
+
+  <script>
+    const EPISODE = 38;
+    const THEME_KEY = `hiro-episode-${EPISODE}-theme`;
+    const CHECKLIST_KEY = `hiro-episode-${EPISODE}-checklist`;
+
+    const content = JSON.parse(
+      document.getElementById("content").textContent
+    );
+
+    const escapeHTML = (str) => String(str).replace(/[&<>"']/g, c => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[c]));
+
+    function renderScenes() {
+      const container = document.getElementById("sceneList");
+
+      container.innerHTML = content.scenes.map(scene => `
+    <article class="scene">
+      <div class="scene-top">
+        <div class="scene-number">${scene.number}</div>
+        <div class="scene-heading">
+          <strong>${escapeHTML(scene.title)}</strong>
+          <small>Scene ${scene.number} · ${escapeHTML(scene.time)}</small>
+        </div>
+      </div>
+
+      <div class="scene-body">
+        <div class="field">
+          <span class="field-label">Voice-over</span>
+          <div class="vo" id="vo-${scene.number}">
+            ${escapeHTML(scene.vo)}
+          </div>
+          <div class="button-row">
+            <button class="btn" onclick="copySceneVO(${scene.number})">
+              Copy Voice-over
+            </button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Visual Direction</span>
+          <div class="visual">${escapeHTML(scene.visual)}</div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Camera Direction</span>
+          <div class="visual">${escapeHTML(scene.camera)}</div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">AI Image Generation Prompt</span>
+          <div class="prompt" id="prompt-${scene.number}">${escapeHTML(scene.prompt)}</div>
+          <div class="button-row">
+            <button class="btn primary" onclick="copyScenePrompt(${scene.number})">
+              Copy Image Prompt
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+  `).join("");
+    }
+
+    function copyText(id) {
+      const el = document.getElementById(id);
+      return copyValue(el.innerText || el.textContent);
+    }
+
+    function copyValue(value) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(value)
+          .then(showToast)
+          .catch(() => fallbackCopy(value));
+      } else {
+        fallbackCopy(value);
+      }
+    }
+
+    function fallbackCopy(value) {
+      const area = document.createElement("textarea");
+      area.value = value;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+
+      try {
+        document.execCommand("copy");
+        showToast();
+      } catch {
+        showToast("Copy failed. Please select the text manually.");
+      }
+
+      area.remove();
+    }
+
+    function copySceneVO(number) {
+      const scene = content.scenes.find(s => s.number === number);
+      if (scene) copyValue(scene.vo);
+    }
+
+    function copyScenePrompt(number) {
+      const scene = content.scenes.find(s => s.number === number);
+      if (scene) copyValue(scene.prompt);
+    }
+
+    function copyNarration() {
+      copyValue(content.scenes.map(s => s.vo).join("\n\n"));
+    }
+
+    let toastTimer;
+
+    function showToast(message = "Copied to clipboard!") {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2000);
+    }
+
+    // Theme
+    function setTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      localStorage.setItem(THEME_KEY, theme);
+
+      document.getElementById("themeToggle").textContent =
+        theme === "dark" ? "☀ Light" : "☾ Dark";
+    }
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const current = document.documentElement.dataset.theme || "light";
+      setTheme(current === "light" ? "dark" : "light");
+    });
+
+    // Checklist persistence
+    function initChecklist() {
+      let saved = {};
+
+      try {
+        saved = JSON.parse(localStorage.getItem(CHECKLIST_KEY) || "{}");
+      } catch {
+        saved = {};
+      }
+
+      document.querySelectorAll("#checklist input").forEach(input => {
+        input.checked = Boolean(saved[input.id]);
+
+        input.addEventListener("change", () => {
+          saved[input.id] = input.checked;
+          localStorage.setItem(CHECKLIST_KEY, JSON.stringify(saved));
+        });
+      });
+    }
+
+    // Full narration
+    function initNarration() {
+      document.getElementById("fullNarration").textContent =
+        content.scenes.map(scene => scene.vo).join("\n\n");
+    }
+
+    renderScenes();
+    initNarration();
+    initChecklist();
+    setTheme(localStorage.getItem(THEME_KEY) || "light");
+  </script>
+</body>
+
+</html>
