@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Everyday Mysteries — Why Do Bridges Have Gaps?</title>
+    <style>
+        :root {
+            --bg: #f7f5ef;
+            --surface: #fffefa;
+            --text: #242424;
+            --muted: #77746e;
+            --line: #e7e2d8;
+            --accent: #f5a524;
+            --soft: #fff3d9;
+            --shadow: 0 8px 28px rgba(30, 25, 15, .06)
+        }
+
+        [data-theme="dark"] {
+            --bg: #191919;
+            --surface: #242424;
+            --text: #f3f0e8;
+            --muted: #aaa69d;
+            --line: #3a3935;
+            --accent: #f5a524;
+            --soft: #393023;
+            --shadow: 0 8px 28px rgba(0, 0, 0, .18)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Inter, system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            transition: .2s
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer
+        }
+
+        .container {
+            width: min(980px, calc(100% - 32px));
+            margin: auto
+        }
+
+        header {
+            padding: 28px 0 22px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px
+        }
+
+        .brand {
+            font-weight: 850;
+            letter-spacing: -.5px;
+            font-size: 19px
+        }
+
+        .brand span {
+            color: var(--accent)
+        }
+
+        .eyebrow {
+            color: var(--muted);
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 750
+        }
+
+        h1 {
+            font-size: clamp(30px, 6vw, 52px);
+            line-height: 1.08;
+            letter-spacing: -1.8px;
+            margin: 18px 0 12px
+        }
+
+        h2 {
+            font-size: 23px;
+            letter-spacing: -.5px;
+            margin: 0 0 14px
+        }
+
+        h3 {
+            font-size: 17px;
+            margin: 0 0 8px
+        }
+
+        p {
+            margin: 8px 0
+        }
+
+        .sub {
+            color: var(--muted);
+            max-width: 680px
+        }
+
+        .meta {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 18px
+        }
+
+        .pill {
+            border: 1px solid var(--line);
+            border-radius: 99px;
+            padding: 5px 11px;
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        .accent-pill {
+            background: var(--soft);
+            border-color: transparent;
+            color: var(--text)
+        }
+
+        section {
+            margin: 30px 0
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: var(--shadow)
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px
+        }
+
+        .btn {
+            border: 1px solid var(--line);
+            background: var(--surface);
+            color: var(--text);
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-size: 13px;
+            font-weight: 650
+        }
+
+        .btn:hover {
+            border-color: var(--accent)
+        }
+
+        .btn.primary {
+            background: var(--accent);
+            color: #242424;
+            border-color: var(--accent)
+        }
+
+        .theme-btn {
+            white-space: nowrap
+        }
+
+        .prompt {
+            white-space: pre-wrap;
+            background: var(--bg);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 15px;
+            font-size: 13px;
+            color: var(--text);
+            overflow-wrap: anywhere
+        }
+
+        .scene {
+            padding: 20px 0;
+            border-top: 1px solid var(--line)
+        }
+
+        .scene:first-child {
+            border-top: 0;
+            padding-top: 0
+        }
+
+        .scene-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 8px
+        }
+
+        .scene-num {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--accent);
+            letter-spacing: 1px
+        }
+
+        .time {
+            font-size: 12px;
+            color: var(--muted);
+            font-variant-numeric: tabular-nums
+        }
+
+        .scene h3 {
+            margin: 4px 0 10px
+        }
+
+        .vo {
+            font-size: 16px;
+            font-weight: 650;
+            line-height: 1.55
+        }
+
+        .visual {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 10px 0
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 12px
+        }
+
+        .checklist {
+            display: grid;
+            gap: 11px
+        }
+
+        .check {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start
+        }
+
+        .check input {
+            accent-color: var(--accent);
+            width: 17px;
+            height: 17px;
+            margin-top: 4px
+        }
+
+        .check label {
+            cursor: pointer
+        }
+
+        .kit {
+            display: grid;
+            gap: 16px
+        }
+
+        .kit-item {
+            border-top: 1px solid var(--line);
+            padding-top: 14px
+        }
+
+        .kit-item:first-child {
+            border: 0;
+            padding-top: 0
+        }
+
+        .source-list {
+            padding-left: 20px
+        }
+
+        .source-list li {
+            margin: 9px 0
+        }
+
+        a {
+            color: var(--text);
+            text-decoration-color: var(--accent);
+            text-underline-offset: 3px
+        }
+
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 24px 0 40px;
+            color: var(--muted);
+            font-size: 12px
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #242424;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            opacity: 0;
+            pointer-events: none;
+            transition: .2s
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0)
+        }
+
+        .note {
+            background: var(--soft);
+            padding: 14px 16px;
+            border-radius: 12px;
+            font-size: 14px
+        }
+
+        @media(max-width:600px) {
+            .card {
+                padding: 17px
+            }
+
+            .section-head {
+                align-items: flex-start;
+                flex-direction: column
+            }
+
+            .top {
+                align-items: flex-start
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <header>
+            <div class="top">
+                <div class="brand">Everyday <span>Mysteries</span> / Hiro</div>
+                <button class="btn theme-btn" id="themeToggle">☾ Toggle theme</button>
+            </div>
+
+            <div class="eyebrow" style="margin-top:28px">
+                Episode 41 · Everyday Engineering & Physics
+            </div>
+
+            <h1>Why Do Bridges Have Gaps?</h1>
+
+            <p class="sub">
+                Those strange gaps across bridges aren't construction mistakes.
+                They're there because bridges need room to move.
+            </p>
+
+            <div class="meta">
+                <span class="pill accent-pill">50–55 seconds</span>
+                <span class="pill">6 scenes</span>
+                <span class="pill">9:16 vertical</span>
+                <span class="pill">English narration</span>
+            </div>
+        </header>
+
+        <section>
+            <div class="section-head">
+                <h2>Character reference</h2>
+                <button class="btn" data-copy="character">Copy character prompt</button>
+            </div>
+            <div class="card">
+                <p class="prompt" id="characterPrompt">Hiro is a minimalist, friendly stick figure character. A round
+                    white head with a thick black outline, tiny expressive black eyes, a simple mouth, and thin black
+                    line arms and legs. Consistent proportions and facial design in every image. Flat 2D illustration,
+                    pale warm cream background, clean black line art, amber-orange accent color #F5A524. Simple readable
+                    compositions, charming expressions, subtle visual storytelling. No gradients, no shadows, no 3D, no
+                    text, no letters, no watermark.</p>
+            </div>
+        </section>
+
+        <section id="scenes">
+            <div class="section-head">
+                <h2>Scene-by-scene storyboard</h2>
+                <span class="pill">6 scenes · ~53 sec</span>
+            </div>
+            <div class="card" id="sceneContainer"></div>
+        </section>
+
+        <section>
+            <div class="section-head">
+                <h2>Full narration</h2>
+                <button class="btn primary" data-copy="narration">Copy full narration</button>
+            </div>
+            <div class="card">
+                <p class="prompt" id="narrationText"></p>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-head">
+                <h2>CapCut production checklist</h2>
+            </div>
+            <div class="card">
+                <div class="checklist" id="checklist">
+                    <div class="check"><input type="checkbox" id="c1"><label for="c1">Generate all 6 consistent Hiro
+                            images</label></div>
+                    <div class="check"><input type="checkbox" id="c2"><label for="c2">Set project to 9:16 ·
+                            1080×1920</label></div>
+                    <div class="check"><input type="checkbox" id="c3"><label for="c3">Record or generate English
+                            voice-over</label></div>
+                    <div class="check"><input type="checkbox" id="c4"><label for="c4">Add accurate English
+                            subtitles</label></div>
+                    <div class="check"><input type="checkbox" id="c5"><label for="c5">Add camera movement and smooth
+                            transitions</label></div>
+                    <div class="check"><input type="checkbox" id="c6"><label for="c6">Add subtle traffic ambience and
+                            bridge sound effects</label></div>
+                    <div class="check"><input type="checkbox" id="c7"><label for="c7">Create a final visual loop back to
+                            the opening</label></div>
+                    <div class="check"><input type="checkbox" id="c8"><label for="c8">Export and review the final
+                            1080×1920 video</label></div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-head">
+                <h2>Publishing kit</h2>
+            </div>
+            <div class="card kit">
+                <div class="kit-item">
+                    <h3>YouTube Shorts title</h3>
+                    <p id="pubTitle">Why Do Bridges Have Gaps? 🌉</p>
+                    <button class="btn" data-copy="pubTitle">Copy title</button>
+                </div>
+
+                <div class="kit-item">
+                    <h3>Caption</h3>
+                    <p id="pubCaption">Ever wondered why bridges have gaps in the road? Bridges expand when they get
+                        warmer and contract when they cool down. Expansion joints give these massive structures room to
+                        move, helping prevent damage. Engineering is full of clever little details! 🌉</p>
+                    <button class="btn" data-copy="pubCaption">Copy caption</button>
+                </div>
+
+                <div class="kit-item">
+                    <h3>Hashtags</h3>
+                    <p id="pubTags">#EverydayMysteries #EngineeringFacts #BridgeEngineering #PhysicsExplained
+                        #ScienceShorts #HowThingsWork</p>
+                    <button class="btn" data-copy="pubTags">Copy hashtags</button>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-head">
+                <h2>Scientific notes & sources</h2>
+            </div>
+
+            <div class="card">
+                <h3>What the episode explains</h3>
+                <ul>
+                    <li>Bridge materials change dimensions as their temperature changes.</li>
+                    <li>When a bridge gets warmer, its structural elements generally expand. When they cool, they
+                        contract.</li>
+                    <li>Expansion joints are designed to accommodate this movement between sections of a bridge or
+                        between a bridge and its approach.</li>
+                    <li>Bridge movement can also result from traffic loads, concrete shrinkage and creep, settlement,
+                        and other structural effects.</li>
+                    <li>Modern bridges may use different structural designs. Some are designed with fewer or no
+                        conventional expansion joints and accommodate movement in other ways.</li>
+                    <li>Joints also need maintenance because water, debris and corrosive materials can damage nearby
+                        bridge components if seals fail.</li>
+                </ul>
+
+                <div class="note">
+                    <b>Accuracy note:</b> Don't imply every bridge has visible open gaps. Many expansion joints are
+                    covered or sealed with flexible materials. Also, temperature is a major cause of bridge movement,
+                    but not the only one.
+                </div>
+
+                <h3 style="margin-top:22px">References</h3>
+                <ol class="source-list">
+                    <li>
+                        <a href="https://www.fdot.gov/docs/default-source/maintenance/STR/BI/Reference-Manual/BMRM-Chapter-8.pdf"
+                            target="_blank" rel="noopener">
+                            Florida Department of Transportation — Bridge Maintenance Course, Chapter 8: Deck Expansion
+                            Joints
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.txdot.gov/content/dam/docs/division/brg/bridge-preservation-guide.pdf"
+                            target="_blank" rel="noopener">
+                            Texas Department of Transportation — Bridge Preservation Guide, Chapter 3: Bridge Joints
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.codot.gov/programs/bridge/bridge-manuals/design_manual/cdot_bridge_design_manual_2024_02.pdf"
+                            target="_blank" rel="noopener">
+                            Colorado Department of Transportation — Bridge Design Manual, Section 14: Joints and
+                            Bearings
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.transportation.gov/utc/design-integral-abutment-bridges-extreme-climates"
+                            target="_blank" rel="noopener">
+                            U.S. Department of Transportation — Design of Integral Abutment Bridges for Extreme Climates
+                        </a>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <footer>
+            <b>Everyday Mysteries / Hiro</b><br>
+            Episode 41 · Made for curious minds.<br>
+            Keep asking why.
+        </footer>
+
+    </div>
+
+    <div class="toast" id="toast">Copied to clipboard!</div>
+
+    <script id="content" type="application/json">
+{
+  "scenes": [
+    {
+      "time":"00:00–00:07",
+      "title":"The strange gap",
+      "vo":"Ever driven over a bridge and noticed a strange gap across the road? It might look like a mistake. But it's actually there on purpose.",
+      "visual":"Show a close-up of a bridge expansion joint across the road. Hiro stands beside it, looking down with a confused expression. A car passes safely in the background.",
+      "prompt":"Hiro is the same minimalist friendly stick figure with a round white head, thick black outline, tiny expressive eyes, simple mouth and thin black line arms and legs. Hiro stands beside a visible expansion joint running across a modern road bridge, looking down at it with curiosity and surprise. Show the joint clearly as a narrow engineered gap with metal or rubber detailing, not a broken road. A small car passes safely in the background. Pale warm cream sky, clean flat 2D educational illustration, black line art, amber-orange #F5A524 accents, vertical 9:16. No text, no letters, no watermark, no gradients, no shadows, no 3D."
+    },
+    {
+      "time":"00:07–00:15",
+      "title":"Bridges change with temperature",
+      "vo":"Here's why: bridges are made of materials like steel and concrete. And just like many materials, they expand when heated and contract when cooled.",
+      "visual":"Show a simple steel bridge in two side-by-side conditions: warm sunny day and cool blue evening. Hiro points at the bridge in both conditions. Use subtle arrows to show the change.",
+      "prompt":"Hiro, identical minimalist friendly stick figure character, stands between two simple illustrations of the same bridge. On one side, a warm sunny day shows the bridge slightly expanding with small outward arrows. On the other side, a cool evening shows the bridge slightly contracting with inward arrows. Keep the bridge structure visually consistent and the movement subtle but understandable. Flat 2D educational illustration, pale warm cream background, clean black outlines, amber-orange #F5A524 for warmth and muted cool blue accents, vertical 9:16. No text, no labels, no letters, no watermark, no gradients, no shadows, no 3D."
+    },
+    {
+      "time":"00:15–00:24",
+      "title":"Imagine a bridge with no room",
+      "vo":"Imagine a long bridge with no room to move. As its materials expand, they can push against connected parts and create unwanted stress.",
+      "visual":"Show a simplified bridge deck between two fixed ends. As the deck expands, it presses against the ends. Hiro reacts with concern. Keep it educational rather than depicting a catastrophic collapse.",
+      "prompt":"Hiro, same consistent minimalist stick figure, watches a simplified engineering diagram of a long bridge deck between two fixed supporting ends. Show the bridge deck becoming slightly longer as temperature rises, with outward movement arrows and the ends resisting the movement. Illustrate stress building at the connection points using restrained amber-orange highlights, but do not show a collapse or dramatic destruction. Clear educational visual, pale warm cream background, black line art, flat 2D, vertical 9:16. No text, no letters, no watermark, no gradients, no shadows, no 3D."
+    },
+    {
+      "time":"00:24–00:34",
+      "title":"Meet the expansion joint",
+      "vo":"That's where expansion joints come in. They're specially designed sections that let parts of a bridge move without damaging the structure.",
+      "visual":"Zoom into the gap. Show a simple expansion joint assembly with flexible material and metal edges. Hiro points at the joint while the two sides move slightly apart and together.",
+      "prompt":"Hiro, identical minimalist stick figure, points toward a large close-up cross-section of a modern bridge expansion joint. Show two concrete bridge deck sections with a carefully engineered joint between them, including a flexible rubber seal and metal edge components. Demonstrate that the joint can open and close slightly as the bridge moves. The assembly should look intentional and engineered, not damaged. Clean flat 2D educational diagram, pale warm cream background, black outlines, amber-orange #F5A524 accents, vertical 9:16. No text, no letters, no watermark, no gradients, no shadows, no 3D."
+    },
+    {
+      "time":"00:34–00:44",
+      "title":"Room to move",
+      "vo":"On hot days, the joint can close a little. On colder days, it can open again. It gives the bridge the flexibility it needs.",
+      "visual":"Create a clear before-and-after animation concept: hot bridge with a smaller joint gap, cold bridge with a wider gap. Hiro observes the movement. Make the two states easy to compare.",
+      "prompt":"Hiro, same minimalist friendly stick figure, stands beside two side-by-side close-up diagrams of the same bridge expansion joint. In the warm condition, the two bridge sections have moved slightly toward each other and the joint gap is smaller. In the cool condition, the bridge sections have moved slightly apart and the joint gap is wider. Use clear opposing arrows and warm versus cool environmental cues. Keep the movement subtle and technically understandable. Flat 2D science illustration, pale warm cream background, black outlines, amber-orange #F5A524 and muted blue accents, vertical 9:16. No text, no labels, no letters, no watermark, no gradients, no shadows, no 3D."
+    },
+    {
+      "time":"00:44–00:53",
+      "title":"A gap that protects",
+      "vo":"So that little gap isn't a flaw. It's a clever safety feature that helps bridges handle changing temperatures and keep carrying traffic.",
+      "visual":"Return to the opening composition. Hiro now smiles and points at the joint as a car drives smoothly over the bridge. Match the opening framing to create a seamless loop.",
+      "prompt":"Recreate the opening composition with Hiro, the same minimalist friendly stick figure, standing beside the same visible bridge expansion joint. This time Hiro smiles knowingly and points toward the joint while a car drives smoothly across the bridge. The gap looks like an intentional engineered feature, not damage. Match the opening camera angle and character placement for a seamless visual loop. Pale warm cream sky, clean flat 2D illustration, black line art, amber-orange #F5A524 accents, vertical 9:16. No text, no letters, no watermark, no gradients, no shadows, no 3D."
+    }
+  ]
+}
+</script>
+
+    <script>
+        const episode = 41;
+        const data = JSON.parse(document.getElementById('content').textContent);
+        const sceneContainer = document.getElementById('sceneContainer');
+
+        function escapeHTML(value) {
+            return value.replace(/[&<>"']/g, char => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            })[char]);
+        }
+
+        data.scenes.forEach((scene, index) => {
+            const article = document.createElement('article');
+            article.className = 'scene';
+            article.innerHTML = `
+    <div class="scene-top">
+      <span class="scene-num">SCENE ${String(index + 1).padStart(2, '0')}</span>
+      <span class="time">${escapeHTML(scene.time)}</span>
+    </div>
+    <h3>${escapeHTML(scene.title)}</h3>
+    <p class="vo">“${escapeHTML(scene.vo)}”</p>
+    <p class="visual"><b>Visual direction:</b> ${escapeHTML(scene.visual)}</p>
+    <div class="actions">
+      <button class="btn" data-scene-prompt="${index}">Copy image prompt</button>
+      <button class="btn" data-scene-vo="${index}">Copy voice-over</button>
+    </div>`;
+            sceneContainer.appendChild(article);
+        });
+
+        const narration = data.scenes.map(scene => scene.vo).join('\n\n');
+        document.getElementById('narrationText').textContent = narration;
+
+        const characterPrompt = document.getElementById('characterPrompt').textContent;
+
+        const copyMap = {
+            character: () => characterPrompt,
+            narration: () => narration,
+            pubTitle: () => document.getElementById('pubTitle').textContent,
+            pubCaption: () => document.getElementById('pubCaption').textContent,
+            pubTags: () => document.getElementById('pubTags').textContent
+        };
+
+        async function copyText(text) {
+            try {
+                await navigator.clipboard.writeText(text);
+                showToast('Copied to clipboard!');
+            } catch {
+                const area = document.createElement('textarea');
+                area.value = text;
+                document.body.appendChild(area);
+                area.select();
+                document.execCommand('copy');
+                area.remove();
+                showToast('Copied!');
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+        }
+
+        document.addEventListener('click', event => {
+            const button = event.target.closest('button');
+            if (!button) return;
+
+            if (button.dataset.copy) {
+                const getter = copyMap[button.dataset.copy];
+                if (getter) copyText(getter());
+            }
+
+            if (button.dataset.scenePrompt !== undefined) {
+                const index = Number(button.dataset.scenePrompt);
+                copyText(characterPrompt + '\n\n' + data.scenes[index].prompt);
+            }
+
+            if (button.dataset.sceneVo !== undefined) {
+                const index = Number(button.dataset.sceneVo);
+                copyText(data.scenes[index].vo);
+            }
+        });
+
+        const themeKey = `hiro-episode-${episode}-theme`;
+        const checklistKey = `hiro-episode-${episode}-checklist`;
+
+        function applyTheme(theme) {
+            document.documentElement.dataset.theme = theme;
+            document.getElementById('themeToggle').textContent =
+                theme === 'dark' ? '☀ Light mode' : '☾ Dark mode';
+        }
+
+        applyTheme(localStorage.getItem(themeKey) || 'light');
+
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+            applyTheme(next);
+            localStorage.setItem(themeKey, next);
+        });
+
+        const savedChecklist = JSON.parse(localStorage.getItem(checklistKey) || '{}');
+
+        document.querySelectorAll('#checklist input[type="checkbox"]').forEach(input => {
+            input.checked = Boolean(savedChecklist[input.id]);
+
+            input.addEventListener('change', () => {
+                const current = {};
+                document.querySelectorAll('#checklist input[type="checkbox"]').forEach(item => {
+                    current[item.id] = item.checked;
+                });
+                localStorage.setItem(checklistKey, JSON.stringify(current));
+            });
+        });
+    </script>
+</body>
+
+</html>
